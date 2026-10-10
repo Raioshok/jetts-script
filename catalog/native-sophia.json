@@ -1,0 +1,832 @@
+{
+  "source": "Sophia Script",
+  "revision": "b64cbda7a7f374348599f262278da29245b2be0e",
+  "entries": [
+    {
+      "id": "Logging",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:logging"
+    },
+    {
+      "id": "CreateRestorePoint",
+      "defaultInvocation": "CreateRestorePoint",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:create-restore-point"
+    },
+    {
+      "id": "DiagTrackService",
+      "defaultInvocation": "DiagTrackService -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:diag-track-service"
+    },
+    {
+      "id": "DiagnosticDataLevel",
+      "defaultInvocation": "DiagnosticDataLevel -Minimal",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:diagnostic-data-level"
+    },
+    {
+      "id": "ErrorReporting",
+      "defaultInvocation": "ErrorReporting -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:error-reporting"
+    },
+    {
+      "id": "FeedbackFrequency",
+      "defaultInvocation": "FeedbackFrequency -Never",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:feedback-frequency"
+    },
+    {
+      "id": "ScheduledTasks",
+      "defaultInvocation": "ScheduledTasks -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:scheduled-tasks"
+    },
+    {
+      "id": "SigninInfo",
+      "defaultInvocation": "SigninInfo -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:signin-info"
+    },
+    {
+      "id": "LanguageListAccess",
+      "defaultInvocation": "LanguageListAccess -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:language-list-access"
+    },
+    {
+      "id": "AdvertisingID",
+      "defaultInvocation": "AdvertisingID -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:advertising-id"
+    },
+    {
+      "id": "WindowsWelcomeExperience",
+      "defaultInvocation": "WindowsWelcomeExperience -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:windows-welcome-experience"
+    },
+    {
+      "id": "WindowsTips",
+      "defaultInvocation": "WindowsTips -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:windows-tips"
+    },
+    {
+      "id": "SettingsSuggestedContent",
+      "defaultInvocation": "SettingsSuggestedContent -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:settings-suggested-content"
+    },
+    {
+      "id": "AppsSilentInstalling",
+      "defaultInvocation": "AppsSilentInstalling -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:apps-silent-installing"
+    },
+    {
+      "id": "WhatsNewInWindows",
+      "defaultInvocation": "WhatsNewInWindows -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:whats-new-in-windows"
+    },
+    {
+      "id": "TailoredExperiences",
+      "defaultInvocation": "TailoredExperiences -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:tailored-experiences"
+    },
+    {
+      "id": "BingSearch",
+      "defaultInvocation": "BingSearch -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:bing-search"
+    },
+    {
+      "id": "ThisPC",
+      "defaultInvocation": "ThisPC -Show",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:this-pc"
+    },
+    {
+      "id": "CheckBoxes",
+      "defaultInvocation": "CheckBoxes -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:check-boxes"
+    },
+    {
+      "id": "HiddenItems",
+      "defaultInvocation": "HiddenItems -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:hidden-items"
+    },
+    {
+      "id": "FileExtensions",
+      "defaultInvocation": "FileExtensions -Show",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:file-extensions"
+    },
+    {
+      "id": "MergeConflicts",
+      "defaultInvocation": "MergeConflicts -Show",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:merge-conflicts"
+    },
+    {
+      "id": "OpenFileExplorerTo",
+      "defaultInvocation": "OpenFileExplorerTo -ThisPC",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:open-file-explorer-to"
+    },
+    {
+      "id": "FileExplorerCompactMode",
+      "defaultInvocation": "FileExplorerCompactMode -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:file-explorer-compact-mode"
+    },
+    {
+      "id": "OneDriveFileExplorerAd",
+      "defaultInvocation": "OneDriveFileExplorerAd -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:one-drive-file-explorer-ad"
+    },
+    {
+      "id": "SnapAssist",
+      "defaultInvocation": "SnapAssist -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:snap-assist"
+    },
+    {
+      "id": "FileTransferDialog",
+      "defaultInvocation": "FileTransferDialog -Detailed",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:file-transfer-dialog"
+    },
+    {
+      "id": "RecycleBinDeleteConfirmation",
+      "defaultInvocation": "RecycleBinDeleteConfirmation -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:recycle-bin-delete-confirmation"
+    },
+    {
+      "id": "QuickAccessRecentFiles",
+      "defaultInvocation": "QuickAccessRecentFiles -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:quick-access-recent-files"
+    },
+    {
+      "id": "QuickAccessFrequentFolders",
+      "defaultInvocation": "QuickAccessFrequentFolders -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:quick-access-frequent-folders"
+    },
+    {
+      "id": "TaskbarAlignment",
+      "defaultInvocation": "TaskbarAlignment -Center",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:taskbar-alignment"
+    },
+    {
+      "id": "TaskbarWidgets",
+      "defaultInvocation": "TaskbarWidgets -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:taskbar-widgets"
+    },
+    {
+      "id": "TaskbarSearch",
+      "defaultInvocation": "TaskbarSearch -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:taskbar-search"
+    },
+    {
+      "id": "SearchHighlights",
+      "defaultInvocation": "SearchHighlights -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:search-highlights"
+    },
+    {
+      "id": "TaskViewButton",
+      "defaultInvocation": "TaskViewButton -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:task-view-button"
+    },
+    {
+      "id": "SecondsInSystemClock",
+      "defaultInvocation": "SecondsInSystemClock -Show",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:seconds-in-system-clock"
+    },
+    {
+      "id": "ClockInNotificationCenter",
+      "defaultInvocation": "ClockInNotificationCenter -Show",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:clock-in-notification-center"
+    },
+    {
+      "id": "TaskbarCombine",
+      "defaultInvocation": "TaskbarCombine -Always",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:taskbar-combine"
+    },
+    {
+      "id": "UnpinTaskbarShortcuts",
+      "defaultInvocation": "UnpinTaskbarShortcuts -Shortcuts Edge, Store, Outlook",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:unpin-taskbar-shortcuts"
+    },
+    {
+      "id": "TaskbarEndTask",
+      "defaultInvocation": "TaskbarEndTask -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:taskbar-end-task"
+    },
+    {
+      "id": "ControlPanelView",
+      "defaultInvocation": "ControlPanelView -LargeIcons",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:control-panel-view"
+    },
+    {
+      "id": "WindowsColorMode",
+      "defaultInvocation": "WindowsColorMode -Dark",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:windows-color-mode"
+    },
+    {
+      "id": "AppColorMode",
+      "defaultInvocation": "AppColorMode -Dark",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:app-color-mode"
+    },
+    {
+      "id": "FirstLogonAnimation",
+      "defaultInvocation": "FirstLogonAnimation -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:first-logon-animation"
+    },
+    {
+      "id": "JPEGWallpapersQuality",
+      "defaultInvocation": "JPEGWallpapersQuality -Max",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:jpeg-wallpapers-quality"
+    },
+    {
+      "id": "ShortcutsSuffix",
+      "defaultInvocation": "ShortcutsSuffix -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:shortcuts-suffix"
+    },
+    {
+      "id": "PrtScnSnippingTool",
+      "defaultInvocation": "PrtScnSnippingTool -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:prt-scn-snipping-tool"
+    },
+    {
+      "id": "AppsLanguageSwitch",
+      "defaultInvocation": "AppsLanguageSwitch -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:apps-language-switch"
+    },
+    {
+      "id": "AeroShaking",
+      "defaultInvocation": "AeroShaking -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:aero-shaking"
+    },
+    {
+      "id": "Install-Cursors",
+      "defaultInvocation": "Install-Cursors -Dark",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:install-cursors"
+    },
+    {
+      "id": "FolderGroupBy",
+      "defaultInvocation": "FolderGroupBy -None",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:folder-group-by"
+    },
+    {
+      "id": "NavigationPaneExpand",
+      "defaultInvocation": "NavigationPaneExpand -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:navigation-pane-expand"
+    },
+    {
+      "id": "RecentlyAddedStartApps",
+      "defaultInvocation": "RecentlyAddedStartApps -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:recently-added-start-apps"
+    },
+    {
+      "id": "UnpinAllStartTiles",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:unpin-all-start-tiles"
+    },
+    {
+      "id": "StartAppsView",
+      "defaultInvocation": "StartAppsView -List",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:start-apps-view"
+    },
+    {
+      "id": "MostUsedStartApps",
+      "defaultInvocation": "MostUsedStartApps -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:most-used-start-apps"
+    },
+    {
+      "id": "StartRecommendedSection",
+      "defaultInvocation": "StartRecommendedSection -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:start-recommended-section"
+    },
+    {
+      "id": "StartRecommendationsTips",
+      "defaultInvocation": "StartRecommendationsTips -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:start-recommendations-tips"
+    },
+    {
+      "id": "StartAccountNotifications",
+      "defaultInvocation": "StartAccountNotifications -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:start-account-notifications"
+    },
+    {
+      "id": "OneDrive",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:one-drive"
+    },
+    {
+      "id": "StorageSense",
+      "defaultInvocation": "StorageSense -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:storage-sense"
+    },
+    {
+      "id": "Hibernation",
+      "defaultInvocation": "Hibernation -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:hibernation"
+    },
+    {
+      "id": "Win32LongPathsSupport",
+      "defaultInvocation": "Win32LongPathsSupport -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:win32-long-paths-support"
+    },
+    {
+      "id": "BSoDStopError",
+      "defaultInvocation": "BSoDStopError -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:b-so-d-stop-error"
+    },
+    {
+      "id": "AdminApprovalMode",
+      "defaultInvocation": "AdminApprovalMode -Never",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:admin-approval-mode"
+    },
+    {
+      "id": "DeliveryOptimization",
+      "defaultInvocation": "DeliveryOptimization -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:delivery-optimization"
+    },
+    {
+      "id": "WindowsManageDefaultPrinter",
+      "defaultInvocation": "WindowsManageDefaultPrinter -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:windows-manage-default-printer"
+    },
+    {
+      "id": "WindowsFeatures",
+      "defaultInvocation": "WindowsFeatures -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:windows-features"
+    },
+    {
+      "id": "WindowsCapabilities",
+      "defaultInvocation": "WindowsCapabilities -Uninstall",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:windows-capabilities"
+    },
+    {
+      "id": "UpdateMicrosoftProducts",
+      "defaultInvocation": "UpdateMicrosoftProducts -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:update-microsoft-products"
+    },
+    {
+      "id": "RestartNotification",
+      "defaultInvocation": "RestartNotification -Show",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:restart-notification"
+    },
+    {
+      "id": "RestartDeviceAfterUpdate",
+      "defaultInvocation": "RestartDeviceAfterUpdate -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:restart-device-after-update"
+    },
+    {
+      "id": "ActiveHours",
+      "defaultInvocation": "ActiveHours -Automatically",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:active-hours"
+    },
+    {
+      "id": "WindowsLatestUpdate",
+      "defaultInvocation": "WindowsLatestUpdate -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:windows-latest-update"
+    },
+    {
+      "id": "PowerPlan",
+      "defaultInvocation": "PowerPlan -High",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:power-plan"
+    },
+    {
+      "id": "NetworkAdaptersSavePower",
+      "defaultInvocation": "NetworkAdaptersSavePower -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:network-adapters-save-power"
+    },
+    {
+      "id": "InputMethod",
+      "defaultInvocation": "InputMethod -English",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:input-method"
+    },
+    {
+      "id": "Set-UserShellFolderLocation",
+      "defaultInvocation": "Set-UserShellFolderLocation -Root",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:set-user-shell-folder-location"
+    },
+    {
+      "id": "WinPrtScrFolder",
+      "defaultInvocation": "WinPrtScrFolder -Desktop",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:win-prt-scr-folder"
+    },
+    {
+      "id": "RecommendedTroubleshooting",
+      "defaultInvocation": "RecommendedTroubleshooting -Automatically",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:recommended-troubleshooting"
+    },
+    {
+      "id": "ReservedStorage",
+      "defaultInvocation": "ReservedStorage -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:reserved-storage"
+    },
+    {
+      "id": "F1HelpPage",
+      "defaultInvocation": "F1HelpPage -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:f1-help-page"
+    },
+    {
+      "id": "NumLock",
+      "defaultInvocation": "NumLock -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:num-lock"
+    },
+    {
+      "id": "CapsLock",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:caps-lock"
+    },
+    {
+      "id": "StickyShift",
+      "defaultInvocation": "StickyShift -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:sticky-shift"
+    },
+    {
+      "id": "Autoplay",
+      "defaultInvocation": "Autoplay -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:autoplay"
+    },
+    {
+      "id": "ThumbnailCacheRemoval",
+      "defaultInvocation": "ThumbnailCacheRemoval -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:thumbnail-cache-removal"
+    },
+    {
+      "id": "SaveRestartableApps",
+      "defaultInvocation": "SaveRestartableApps -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:save-restartable-apps"
+    },
+    {
+      "id": "RestorePreviousFolders",
+      "defaultInvocation": "RestorePreviousFolders -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:restore-previous-folders"
+    },
+    {
+      "id": "Set-Association",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:set-association"
+    },
+    {
+      "id": "Export-Associations",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:export-associations"
+    },
+    {
+      "id": "Import-Associations",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:import-associations"
+    },
+    {
+      "id": "DefaultTerminalApp",
+      "defaultInvocation": "DefaultTerminalApp -WindowsTerminal",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:default-terminal-app"
+    },
+    {
+      "id": "Install-VCRedist",
+      "defaultInvocation": "Install-VCRedist",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:install-vc-redist"
+    },
+    {
+      "id": "Install-DotNetRuntimes",
+      "defaultInvocation": "Install-DotNetRuntimes -Runtimes NET8, NET9, NET10",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:install-dot-net-runtimes"
+    },
+    {
+      "id": "PreventEdgeShortcutCreation",
+      "defaultInvocation": "PreventEdgeShortcutCreation -Channels Stable, Beta, Dev, Canary",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:prevent-edge-shortcut-creation"
+    },
+    {
+      "id": "RegistryBackup",
+      "defaultInvocation": "RegistryBackup -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:registry-backup"
+    },
+    {
+      "id": "WindowsAI",
+      "defaultInvocation": "WindowsAI -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:windows-ai"
+    },
+    {
+      "id": "Install-WSL",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:install-wsl"
+    },
+    {
+      "id": "Uninstall-UWPApps",
+      "defaultInvocation": "Uninstall-UWPApps",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:uninstall-uwp-apps"
+    },
+    {
+      "id": "XBOXGameBar",
+      "defaultInvocation": "XBOXGameBar -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:xbox-game-bar"
+    },
+    {
+      "id": "XBOXGameTips",
+      "defaultInvocation": "XBOXGameTips -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:xbox-game-tips"
+    },
+    {
+      "id": "GPUScheduling",
+      "defaultInvocation": "GPUScheduling -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:gpu-scheduling"
+    },
+    {
+      "id": "CleanupTask",
+      "defaultInvocation": "CleanupTask -Register",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:cleanup-task"
+    },
+    {
+      "id": "SoftwareDistributionTask",
+      "defaultInvocation": "SoftwareDistributionTask -Register",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:software-distribution-task"
+    },
+    {
+      "id": "TempTask",
+      "defaultInvocation": "TempTask -Register",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:temp-task"
+    },
+    {
+      "id": "NetworkProtection",
+      "defaultInvocation": "NetworkProtection -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:network-protection"
+    },
+    {
+      "id": "PUAppsDetection",
+      "defaultInvocation": "PUAppsDetection -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:pu-apps-detection"
+    },
+    {
+      "id": "DefenderSandbox",
+      "defaultInvocation": "DefenderSandbox -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:defender-sandbox"
+    },
+    {
+      "id": "EventViewerCustomView",
+      "defaultInvocation": "EventViewerCustomView -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:event-viewer-custom-view"
+    },
+    {
+      "id": "AppsSmartScreen",
+      "defaultInvocation": "AppsSmartScreen -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:apps-smart-screen"
+    },
+    {
+      "id": "SaveZoneInformation",
+      "defaultInvocation": "SaveZoneInformation -Disable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:save-zone-information"
+    },
+    {
+      "id": "WindowsSandbox",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:windows-sandbox"
+    },
+    {
+      "id": "DNSoverHTTPS",
+      "defaultInvocation": "DNSoverHTTPS -Cloudflare",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:dn-sover-https"
+    },
+    {
+      "id": "LocalSecurityAuthority",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:local-security-authority"
+    },
+    {
+      "id": "MSIExtractContext",
+      "defaultInvocation": "MSIExtractContext -Show",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:msi-extract-context"
+    },
+    {
+      "id": "CABInstallContext",
+      "defaultInvocation": "CABInstallContext -Show",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:cab-install-context"
+    },
+    {
+      "id": "UseStoreOpenWith",
+      "defaultInvocation": "UseStoreOpenWith -Hide",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:use-store-open-with"
+    },
+    {
+      "id": "OpenWindowsTerminalAdminContext",
+      "defaultInvocation": "OpenWindowsTerminalAdminContext -Enable",
+      "requiresArguments": false,
+      "jettsId": "jetts:settings:open-windows-terminal-admin-context"
+    },
+    {
+      "id": "ScanRegistryPolicies",
+      "defaultInvocation": "",
+      "requiresArguments": true,
+      "jettsId": "jetts:settings:scan-registry-policies"
+    }
+  ],
+  "vendoredFiles": [
+    {
+      "path": "Module/Localizations/de-DE/Sophia.psd1",
+      "sha256": "4aa790be9c39a327bb84f5cab71581761bc6ae0eeff67f2cc3cfbcd331acdd54"
+    },
+    {
+      "path": "Module/Localizations/en-US/Sophia.psd1",
+      "sha256": "76259d01f297ea75bfe8a0daf342f92a644ec5487b27d2a6c7a954a7aa4a9b6f"
+    },
+    {
+      "path": "Module/Localizations/es-ES/Sophia.psd1",
+      "sha256": "327ebb5d8fc25da1a925e40e75a0d84d96bc3ffa75d660427e338a730504a941"
+    },
+    {
+      "path": "Module/Localizations/fr-FR/Sophia.psd1",
+      "sha256": "ba74749ee5af9847e562daa65c4d7daa73d6cfc7964d8c9741a860a4b0ef08cd"
+    },
+    {
+      "path": "Module/Localizations/hu-HU/Sophia.psd1",
+      "sha256": "580b35a4f3a0137b25f90f965a2d70f09ccf6eca3ed3b4c60afbf353a4ff7c6a"
+    },
+    {
+      "path": "Module/Localizations/it-IT/Sophia.psd1",
+      "sha256": "27c0074efdc50a275463fcc0038af3813d0dd5c89d7a44d2e757b53a19f235e4"
+    },
+    {
+      "path": "Module/Localizations/pl-PL/Sophia.psd1",
+      "sha256": "513337bdfc56b879f4e4d45248defa29dfd289474ea3df14780ca3e44f58b604"
+    },
+    {
+      "path": "Module/Localizations/pt-BR/Sophia.psd1",
+      "sha256": "8f990db34b72935cd0f4cede8f481f91b00874325bfc7ee812efce6be18de9fa"
+    },
+    {
+      "path": "Module/Localizations/ru-RU/Sophia.psd1",
+      "sha256": "317b8f5c06116a375e1bf7628d7688ee61369b6e2644e6028dc95eba12454f2a"
+    },
+    {
+      "path": "Module/Localizations/tr-TR/Sophia.psd1",
+      "sha256": "bd9add48c2c02d4295b8de54e530ee43928b2d77a8c02fade4df7573e0eba1a0"
+    },
+    {
+      "path": "Module/Localizations/uk-UA/Sophia.psd1",
+      "sha256": "65c0d61674da00551adac97c3631b249ad20e1cfa507fb09b2a506666e46f95d"
+    },
+    {
+      "path": "Module/Localizations/zh-CN/Sophia.psd1",
+      "sha256": "24b479ca99b7ab5808035805f21a5f306f3d1c6460670fb5b7966993dbd3ea88"
+    },
+    {
+      "path": "Module/Manifest/SophiaScript.psd1",
+      "sha256": "34091831347f265a796abf9d06bfa444fe2b9175e6a0ccd43fc7705e3320a24d"
+    },
+    {
+      "path": "Module/Private/Add-Policy.ps1",
+      "sha256": "cd0e9ddf5f1890637c6893f228ead25921ec338e6c0ffcc7daf6a77c2d16cab5"
+    },
+    {
+      "path": "Module/Private/Get-Hash.ps1",
+      "sha256": "bfbe0d52e58f33e338c8ab3d660d1415b6cd160b9e213dd42e183339f875f7fe"
+    },
+    {
+      "path": "Module/Private/InitialActions.ps1",
+      "sha256": "82d94a195de6fd51b01aae4cbcdaa05baad2bf08bcd3a57da1a76525cdfe4ebb"
+    },
+    {
+      "path": "Module/Private/PostActions.ps1",
+      "sha256": "f9826a146e995b8cb8a2f3ed0714666d4f2bb35150c28b79d6a765b69d8e58c7"
+    },
+    {
+      "path": "Module/Private/Remove-Policy.ps1",
+      "sha256": "36e61dc40d2a10174ddab93f2016ac82208afd3fcbb7d4b1a2863b01efcb00c1"
+    },
+    {
+      "path": "Module/Private/Send-ConsoleBackspace.ps1",
+      "sha256": "25f627243706a5d8dab923330749b5ac99a1bc18817e21971230e89810defa6b"
+    },
+    {
+      "path": "Module/Private/Set-KnownFolderPath.ps1",
+      "sha256": "873e69a0b267b1f0da1136620759743077730b1088e89459c1fd54abab300379"
+    },
+    {
+      "path": "Module/Private/Set-UserShellFolder.ps1",
+      "sha256": "d11c1689ca24f77397baa282fe4c32b64569a3d378e539406c710676dfa2a15d"
+    },
+    {
+      "path": "Module/Private/Show-Menu.ps1",
+      "sha256": "62c55b8db0457b1868e1502985e783094ee2357b413ec47a23e6faf088b22cee"
+    },
+    {
+      "path": "Module/Private/WinAPI.ps1",
+      "sha256": "f25a59931aece6483bce93bc9f5b952c30df7e36d3dab39a3aa1ee80a9188d51"
+    },
+    {
+      "path": "Module/Private/Write-ExtensionKeys.ps1",
+      "sha256": "c243400c19f2d09350bbec4464f6087d3b123611e7458599d292e0205ab16e2c"
+    },
+    {
+      "path": "Module/Sophia.psm1",
+      "sha256": "3008b2bdb55651f392c45263be13aa21726152e984a744887cb460ec144068bd"
+    },
+    {
+      "path": "Sophia.ps1",
+      "sha256": "cc88b7ae8295984c9cdfbe007f1ab964262405a7c4d8851583fd38a02f0c98ee"
+    }
+  ]
+}

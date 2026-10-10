@@ -1,0 +1,1881 @@
+{
+  "source": "Jetts",
+  "revision": "07ccd8e2e755a706f31569808b31f5b77acad6a9",
+  "sourceSha256": "983e31c23c4c6aa576891d07a048b490fb213882ca92277ac274a4352f5253f4",
+  "entries": [
+    {
+      "id": "WPFTweaksActivity",
+      "title": "Activity History - Disable",
+      "description": "Stops Windows from publishing or uploading user activities while preserving clipboard history.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "Name": "EnableActivityFeed",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "Name": "PublishUserActivities",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "Name": "UploadUserActivities",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:activity"
+    },
+    {
+      "id": "WPFTweaksHiber",
+      "title": "Hibernation - Disable",
+      "description": "Hibernation is really meant for laptops as it saves what's in memory before turning the PC off. It really should never be used.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\System\\CurrentControlSet\\Control\\Session Manager\\Power",
+          "Name": "HibernateEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings",
+          "Name": "ShowHibernateOption",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "powercfg.exe /hibernate off"
+      ],
+      "undoScript": [
+        "powercfg.exe /hibernate on"
+      ],
+      "jettsId": "jetts:system:hiber"
+    },
+    {
+      "id": "WPFTweaksWidget",
+      "title": "Widgets - Remove",
+      "description": "Removes the annoying widgets in the bottom left of the Taskbar.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      # Sometimes if you dont stop the Widgets process the removal may fail\n\n      Get-Process *Widget* | Stop-Process\n      Get-AppxPackage Microsoft.WidgetsPlatformRuntime -AllUsers | Remove-AppxPackage -AllUsers\n      Get-AppxPackage MicrosoftWindows.Client.WebExperience -AllUsers | Remove-AppxPackage -AllUsers\n\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      Write-Host \"Removed widgets\"\n      "
+      ],
+      "undoScript": [],
+      "jettsId": "jetts:system:widget"
+    },
+    {
+      "id": "WPFTweaksRevertStartMenu",
+      "title": "Start Menu Previous Layout - Enable",
+      "description": "Bring back the old Start Menu layout from before the gradual rollout of the new one in 25H2. On newer versions of Windows !!THIS TWEAK WILL NOT WORK!!",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\ControlSet001\\Control\\FeatureManagement\\Overrides\\8\\3036241548",
+          "Name": "EnabledState",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:revert-start-menu"
+    },
+    {
+      "id": "WPFTweaksDisableStoreSearch",
+      "title": "Microsoft Store Recommended Search Results - Disable",
+      "description": "Will not display recommended Microsoft Store apps when searching for apps in the Start menu.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "icacls \"$Env:LocalAppData\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\store.db\" /deny *S-1-1-0:F"
+      ],
+      "undoScript": [
+        "icacls \"$Env:LocalAppData\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\store.db\" /grant *S-1-1-0:F"
+      ],
+      "jettsId": "jetts:system:disable-store-search"
+    },
+    {
+      "id": "WPFTweaksLocation",
+      "title": "Location Tracking - Disable",
+      "description": "Disables Location Tracking.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+          "Name": "Value",
+          "Value": "Deny",
+          "Type": "String",
+          "OriginalValue": "Allow"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+          "Name": "SensorPermissionState",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKLM:\\SYSTEM\\Maps",
+          "Name": "AutoUpdateEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        }
+      ],
+      "service": [
+        {
+          "Name": "lfsvc",
+          "StartupType": "Disabled",
+          "OriginalType": "Manual"
+        }
+      ],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:location"
+    },
+    {
+      "id": "WPFTweaksServices",
+      "title": "Services - Set to Manual",
+      "description": "Sets some services to Manual startup and adjusts the SvcHostSplitThresholdInKB registry value to better match system memory, which can significantly reduce the number of svchost.exe processes.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [],
+      "service": [
+        {
+          "Name": "CscService",
+          "StartupType": "Disabled",
+          "OriginalType": "Manual"
+        },
+        {
+          "Name": "DiagTrack",
+          "StartupType": "Disabled",
+          "OriginalType": "Automatic"
+        },
+        {
+          "Name": "MapsBroker",
+          "StartupType": "Manual",
+          "OriginalType": "Automatic"
+        },
+        {
+          "Name": "StorSvc",
+          "StartupType": "Manual",
+          "OriginalType": "Automatic"
+        },
+        {
+          "Name": "SharedAccess",
+          "StartupType": "Disabled",
+          "OriginalType": "Automatic"
+        }
+      ],
+      "invokeScript": [
+        "\n      $Memory = (Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1KB\n      Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name SvcHostSplitThresholdInKB -Value $Memory\n      "
+      ],
+      "undoScript": [],
+      "jettsId": "jetts:system:services"
+    },
+    {
+      "id": "WPFTweaksBraveDebloat",
+      "title": "Brave Browser - Debloat",
+      "description": "Disables various annoyances like Brave Rewards, Leo AI, Crypto Wallet and VPN.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "BraveRewardsDisabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "BraveWalletDisabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "BraveVPNDisabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "BraveAIChatEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "BraveStatsPingEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "BraveNewsDisabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "BraveTalkDisabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "TorDisabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "BraveP3AEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "UrlKeyedAnonymizedDataCollectionEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "SafeBrowsingExtendedReportingEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+          "Name": "MetricsReportingEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:brave-debloat"
+    },
+    {
+      "id": "WPFTweaksDisableWarningForUnsignedRdp",
+      "title": "RDP Unsigned File Warnings - Disable",
+      "description": "Disables warnings shown when launching unsigned RDP files introduced with the latest Windows 10 and 11 updates.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services\\Client",
+          "Name": "RedirectionWarningDialogVersion",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\SOFTWARE\\Microsoft\\Terminal Server Client",
+          "Name": "RdpLaunchConsentAccepted",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:disable-warning-for-unsigned-rdp"
+    },
+    {
+      "id": "WPFTweaksEdgeDebloat",
+      "title": "Microsoft Edge - Debloat",
+      "description": "Disables various telemetry options, popups, and other annoyances in Edge.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\EdgeUpdate",
+          "Name": "CreateDesktopShortcutDefault",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "PersonalizationReportingEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge\\ExtensionInstallBlocklist",
+          "Name": "1",
+          "Value": "ofefcgjbeghpigppfmkologfjadafddi",
+          "Type": "String",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "ShowRecommendationsEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "HideFirstRunExperience",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "UserFeedbackAllowed",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "ConfigureDoNotTrack",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "AlternateErrorPagesEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "EdgeCollectionsEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "EdgeShoppingAssistantEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "MicrosoftEdgeInsiderPromotionEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "ShowMicrosoftRewards",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "WebWidgetAllowed",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "DiagnosticData",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "EdgeAssetDeliveryServiceEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "WalletDonationEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge",
+          "Name": "DefaultBrowserSettingsCampaignEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:edge-debloat"
+    },
+    {
+      "id": "WPFTweaksConsumerFeatures",
+      "title": "ConsumerFeatures - Disable",
+      "description": "Stops promoted app installs and reduces app suggestions from Microsoft Store content.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "Name": "DisableWindowsConsumerFeatures",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:consumer-features"
+    },
+    {
+      "id": "WPFTweaksTelemetry",
+      "title": "Telemetry - Disable",
+      "description": "Disables Microsoft Telemetry.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "Name": "Enabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "Name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+          "Name": "HasAccepted",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Input\\TIPC",
+          "Name": "Enabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+          "Name": "RestrictImplicitInkCollection",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\InputPersonalization",
+          "Name": "RestrictImplicitTextCollection",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+          "Name": "HarvestContacts",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Personalization\\Settings",
+          "Name": "AcceptedPrivacyPolicy",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+          "Name": "AllowTelemetry",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "Start_TrackProgs",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "Name": "PublishUserActivities",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules",
+          "Name": "NumberOfSIUFInPeriod",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      # Disable Defender Auto Sample Submission\n      Set-MpPreference -SubmitSamplesConsent 2\n\n      # Disable (Connected User Experiences and Telemetry) Service\n      Set-Service -Name diagtrack -StartupType Disabled\n\n      # Disable (Windows Error Reporting Manager) Service\n      Set-Service -Name wermgr -StartupType Disabled\n\n      # Disable PowerShell 7 telemetry\n      [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'Machine')\n\n      Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Siuf\\Rules\" -Name PeriodInNanoSeconds\n      "
+      ],
+      "undoScript": [
+        "\n      # Enable Defender Auto Sample Submission\n      Set-MpPreference -SubmitSamplesConsent 1\n\n      # Enable (Connected User Experiences and Telemetry) Service\n      Set-Service -Name diagtrack -StartupType Automatic\n\n      # Enable (Windows Error Reporting Manager) Service\n      Set-Service -Name wermgr -StartupType Automatic\n\n      # Enable PowerShell 7 telemetry\n      [Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '', 'Machine')\n      "
+      ],
+      "jettsId": "jetts:system:telemetry"
+    },
+    {
+      "id": "WPFTweaksDeliveryOptimization",
+      "title": "Delivery Optimization - Disable",
+      "description": "Stops Windows from using your bandwidth to upload updates to other PCs on the internet or local network.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+          "Name": "DODownloadMode",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:delivery-optimization"
+    },
+    {
+      "id": "WPFTweaksRemoveEdge",
+      "title": "Microsoft Edge - Remove",
+      "description": "Uninstalls Microsoft Edge by creating dummy MicrosoftEdge.exe file in the legacy Edge folder. This tricks Windows into unlocking the official Edge uninstaller allowing for a system-level removal.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      $Path = Resolve-Path -Path \"$Env:ProgramFiles (x86)\\Microsoft\\Edge\\Application\\*\\Installer\\setup.exe\" | Select-Object -Last 1\n\n      if (Test-Path $Path) {\n          New-Item -Path \"$Env:SystemRoot\\SystemApps\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\\MicrosoftEdge.exe\" -Force\n          Start-Process -FilePath $Path -ArgumentList \"--uninstall --system-level --force-uninstall --delete-profile\" -Wait\n          Write-Host \"Microsoft Edge was removed\"\n      } else {\n          Write-Host \"Microsoft Edge is not installed\"\n      }\n      "
+      ],
+      "undoScript": [
+        "\n      Write-Host \"Installing Microsoft Edge...\"\n      winget install Microsoft.Edge --source winget\n      "
+      ],
+      "jettsId": "jetts:system:remove-edge"
+    },
+    {
+      "id": "WPFTweaksDisableBitLocker",
+      "title": "BitLocker - Disable",
+      "description": "Disables BitLocker.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "Disable-BitLocker -MountPoint $Env:SystemDrive"
+      ],
+      "undoScript": [
+        "Enable-BitLocker -MountPoint $Env:SystemDrive"
+      ],
+      "jettsId": "jetts:system:disable-bit-locker"
+    },
+    {
+      "id": "WPFTweaksUTC",
+      "title": "Date & Time - Set Time to UTC",
+      "description": "Essential for computers that are dual booting. Fixes the time sync with Linux systems.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+          "Name": "RealTimeIsUniversal",
+          "Value": "1",
+          "Type": "QWord",
+          "OriginalValue": "0"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:utc"
+    },
+    {
+      "id": "WPFTweaksRemoveOneDrive",
+      "title": "Microsoft OneDrive - Remove",
+      "description": "Denies permission to remove OneDrive user files, then uses its own uninstaller to remove it and restores the original permission afterward.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      # Deny permission to remove OneDrive folder\n      icacls $Env:OneDrive /deny \"*S-1-5-32-544:(D,DC)\"\n\n      Write-Host \"Uninstalling OneDrive...\"\n      Start-Process -FilePath (Join-Path $Env:SystemRoot \"System32\\OneDriveSetup.exe\") -ArgumentList '/uninstall' -Wait\n\n      # Some of OneDrive files use explorer, and OneDrive uses FileCoAuth\n      Write-Host \"Removing leftover OneDrive Files...\"\n\n      Stop-Process -Name FileCoAuth,Explorer\n\n      Remove-Item \"$Env:LocalAppData\\Microsoft\\OneDrive\" -Recurse -Force\n      Remove-Item \"$Env:ProgramData\\Microsoft OneDrive\" -Recurse -Force\n\n      # Grant back permission to access OneDrive folder\n      icacls $Env:OneDrive /grant \"*S-1-5-32-544:(D,DC)\"\n\n      if (-not (Get-ChildItem -Path $Env:OneDrive)) {\n          Remove-Item -Path $Env:OneDrive -Recurse\n          [Environment]::SetEnvironmentVariable('OneDrive', $null, 'User')\n      }\n\n      # Disable OneSyncSvc\n      Set-Service -Name OneSyncSvc -StartupType Disabled\n      "
+      ],
+      "undoScript": [
+        "\n      Write-Host \"Installing OneDrive\"\n      winget install Microsoft.Onedrive --source winget\n\n      # Enabled OneSyncSvc\n      Set-Service -Name OneSyncSvc -StartupType Automatic\n      "
+      ],
+      "jettsId": "jetts:system:remove-one-drive"
+    },
+    {
+      "id": "WPFTweaksRemoveHomeAndGallery",
+      "title": "File Explorer Home and Gallery - Disable",
+      "description": "Removes the Home and Gallery from Explorer and sets This PC as default.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+          "Name": "System.IsPinnedToNameSpaceTree",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+          "Name": "System.IsPinnedToNameSpaceTree",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "LaunchTo",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:remove-home-and-gallery"
+    },
+    {
+      "id": "WPFTweaksDisplay",
+      "title": "Visual Effects - Set to Best Performance",
+      "description": "Sets the system preferences to performance. You can do this manually with sysdm.cpl as well.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKCU:\\Control Panel\\Desktop",
+          "Name": "DragFullWindows",
+          "Value": "0",
+          "Type": "String",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Control Panel\\Desktop",
+          "Name": "MenuShowDelay",
+          "Value": "200",
+          "Type": "String",
+          "OriginalValue": "400"
+        },
+        {
+          "Path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics",
+          "Name": "MinAnimate",
+          "Value": "0",
+          "Type": "String",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Control Panel\\Keyboard",
+          "Name": "KeyboardDelay",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "ListviewAlphaSelect",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "ListviewShadow",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "TaskbarAnimations",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+          "Name": "VisualFXSetting",
+          "Value": "3",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\DWM",
+          "Name": "EnableAeroPeek",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "TaskbarMn",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "ShowTaskViewButton",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "Name": "SearchboxTaskbarMode",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "Set-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name \"UserPreferencesMask\" -Type Binary -Value ([byte[]](144,18,3,128,16,0,0,0))"
+      ],
+      "undoScript": [
+        "Remove-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\" -Name \"UserPreferencesMask\""
+      ],
+      "jettsId": "jetts:system:display"
+    },
+    {
+      "id": "WPFTweaksReservedStorage",
+      "title": "Disable Reserved Storage",
+      "description": "Disables Windows Reserved Storage (7-10 GB held for updates/temp files). Recommended only on small drives. Re-enable before major Windows feature updates to avoid installation failures.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "DISM /Online /Set-ReservedStorageState /State:Disabled"
+      ],
+      "undoScript": [
+        "DISM /Online /Set-ReservedStorageState /State:Enabled"
+      ],
+      "jettsId": "jetts:system:reserved-storage"
+    },
+    {
+      "id": "WPFTweaksRestorePoint",
+      "title": "Restore Point - Create",
+      "description": "Creates a restore point at runtime in case a revert is needed from Jetts modifications.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SystemRestore",
+          "Name": "SystemRestorePointCreationFrequency",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1440"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      if (-not (Get-ComputerRestorePoint)) {\n          Enable-ComputerRestore -Drive $Env:SystemDrive\n      }\n\n      Checkpoint-Computer -Description \"System Restore Point created by Jetts\" -RestorePointType MODIFY_SETTINGS\n      Write-Host \"System Restore Point Created Successfully\" -ForegroundColor Green\n      "
+      ],
+      "undoScript": [],
+      "jettsId": "jetts:system:restore-point"
+    },
+    {
+      "id": "WPFTweaksEndTaskOnTaskbar",
+      "title": "End Task With Right Click - Enable",
+      "description": "Enables option to end task when right-clicking a program in the taskbar.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "Name": "TaskbarEndTask",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:end-task-on-taskbar"
+    },
+    {
+      "id": "WPFTweaksStorage",
+      "title": "Storage Sense - Disable",
+      "description": "Storage Sense deletes temp files automatically.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+          "Name": "01",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:storage"
+    },
+    {
+      "id": "WPFTweaksWindowsAI",
+      "title": "Windows AI - Disable And Remove",
+      "description": "Removes and disables all AI features/packages",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "Name": "SettingsPageVisibility",
+          "Value": "hide:aicomponents",
+          "Type": "String",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\WindowsNotepad",
+          "Name": "DisableAIFeatures",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      $Appx = (Get-AppxPackage MicrosoftWindows.Client.CoreAI).PackageFullName\n      $Sid = (Get-LocalUser $Env:UserName).Sid.Value\n\n      New-Item \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Appx\\AppxAllUserStore\\EndOfLife\\$Sid\\$Appx\" -Force\n\n      Get-AppxPackage -AllUsers \"*Copilot*\" | Remove-AppxPackage -AllUsers\n      winget uninstall -e --name \"Copilot\" --silent --force --accept-source-agreements 2>$null\n      Get-AppxPackage -AllUsers Microsoft.MicrosoftOfficeHub | Remove-AppxPackage -AllUsers\n\n      if ($Appx) {\n          Remove-AppxPackage $Appx\n      }\n\n      Set-Service -Name WSAIFabricSvc -StartupType Disabled\n      Disable-WindowsOptionalFeature -FeatureName Recall -Online -NoRestart\n\n      Write-Host \"Windows AI Disabled\"\n      "
+      ],
+      "undoScript": [],
+      "jettsId": "jetts:system:windows-ai"
+    },
+    {
+      "id": "WPFTweaksWPBT",
+      "title": "Windows Platform Binary Table (WPBT) - Disable",
+      "description": "If enabled, WPBT allows your computer vendor to execute programs at boot time, such as anti-theft software, software drivers, as well as force install software without user consent. Poses potential security risk.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+          "Name": "DisableWpbtExecution",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:wpbt"
+    },
+    {
+      "id": "WPFTweaksPreventDeviceMetadataFromNetwork",
+      "title": "Prevent Device Companion Apps",
+      "description": "Prevents additional software from being installed when plugging in devices (e.g. Ads when plugging in a monitor). Poses potential security risk.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+          "Name": "PreventDeviceMetadataFromNetwork",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:prevent-device-metadata-from-network"
+    },
+    {
+      "id": "WPFTweaksRazerBlock",
+      "title": "Razer Software Auto-Install - Disable",
+      "description": "Blocks ALL Razer Software installations. The hardware works fine without any software.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+          "Name": "SearchOrderConfig",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Device Installer",
+          "Name": "DisableCoInstallers",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      $RazerPath = \"$Env:SystemRoot\\Installer\\Razer\"\n\n      if (Test-Path $RazerPath) {\n        Remove-Item $RazerPath\\* -Recurse -Force\n      } else {\n        New-Item -Path $RazerPath -ItemType Directory\n      }\n\n      icacls $RazerPath /deny \"*S-1-1-0:(W)\"\n      "
+      ],
+      "undoScript": [
+        "\n      icacls \"$Env:SystemRoot\\Installer\\Razer\" /remove:d *S-1-1-0\n      "
+      ],
+      "jettsId": "jetts:system:razer-block"
+    },
+    {
+      "id": "WPFTweaksLogiBlock",
+      "title": "Logitech Download Assistant Auto-Install - Disable",
+      "description": "Blocks the Logi Download Assistant that Windows Update keeps reinstalling with Logitech device drivers. Logitech hardware keeps working without it.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      Stop-Process -Name \"logi_download_assistant\" -Force -ErrorAction SilentlyContinue\n\n      $ProgramFiles64 = if ($Env:ProgramW6432) { $Env:ProgramW6432 } else { $Env:ProgramFiles }\n      $LogiPath = \"$ProgramFiles64\\LogiDownloadAssistant\"\n\n      if (Test-Path $LogiPath) {\n        Remove-Item $LogiPath\\* -Recurse -Force\n      } else {\n        New-Item -Path $LogiPath -ItemType Directory\n      }\n\n      icacls $LogiPath /deny \"*S-1-1-0:(W)\"\n      if ($LASTEXITCODE -ne 0) { throw \"icacls failed to deny write access on $LogiPath (exit code $LASTEXITCODE)\" }\n      "
+      ],
+      "undoScript": [
+        "\n      $ProgramFiles64 = if ($Env:ProgramW6432) { $Env:ProgramW6432 } else { $Env:ProgramFiles }\n      $LogiPath = \"$ProgramFiles64\\LogiDownloadAssistant\"\n\n      if (Test-Path $LogiPath) {\n        icacls $LogiPath /remove:d \"*S-1-1-0\"\n        if ($LASTEXITCODE -ne 0) { throw \"icacls failed to remove the write-deny rule on $LogiPath (exit code $LASTEXITCODE)\" }\n      }\n      "
+      ],
+      "jettsId": "jetts:system:logi-block"
+    },
+    {
+      "id": "WPFTweaksDisableNotifications",
+      "title": "System Tray Notifications & Calendar - Disable",
+      "description": "Disables all Notifications INCLUDING Calendar.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "Name": "DisableNotificationCenter",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+          "Name": "ToastEnabled",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:disable-notifications"
+    },
+    {
+      "id": "WPFTweaksBlockAdobeNet",
+      "title": "Adobe URL Block List - Enable",
+      "description": "Reduces user interruptions by selectively blocking connections to Adobe's activation and telemetry servers. Credit: Ruddernation-Designs",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      $hostsUrl = Invoke-RestMethod -Uri https://github.com/Ruddernation-Designs/Adobe-URL-Block-List/raw/refs/heads/master/hosts\n      Add-Content -Path \"$Env:SystemRoot\\System32\\drivers\\etc\\hosts\" -Value $hostsUrl\n\n      ipconfig /flushdns\n      Write-Host 'Added Adobe url block list from host file'\n      "
+      ],
+      "undoScript": [
+        "\n      Set-Content \"$Env:SystemRoot\\System32\\drivers\\etc\\hosts\" (\n          (Get-Content \"$Env:SystemRoot\\System32\\drivers\\etc\\hosts\") -join \"`n\" -replace '(?s)#New Ver.*', ''\n      )\n\n      ipconfig /flushdns\n      Write-Host 'Removed Adobe url block list from host file'\n      "
+      ],
+      "jettsId": "jetts:system:block-adobe-net"
+    },
+    {
+      "id": "WPFTweaksRightClickMenu",
+      "title": "Right-Click Menu Previous Layout - Enable",
+      "description": "Restores the classic context menu when right-clicking in File Explorer, replacing the simplified Windows 11 version.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      New-Item -Path \"HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\" -Name InprocServer32 -Value \"\" -Force\n      Stop-Process -Name explorer\n      "
+      ],
+      "undoScript": [
+        "Remove-Item -Path \"HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\" -Recurse"
+      ],
+      "jettsId": "jetts:system:right-click-menu"
+    },
+    {
+      "id": "WPFTweaksDiskCleanup",
+      "title": "Disk Cleanup - Run",
+      "description": "Runs Disk Cleanup on Drive C: and removes old Windows Updates.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      cleanmgr.exe /d C: /VERYLOWDISK\n      Dism.exe /online /Cleanup-Image /StartComponentCleanup /ResetBase\n      "
+      ],
+      "undoScript": [],
+      "jettsId": "jetts:system:disk-cleanup"
+    },
+    {
+      "id": "WPFTweaksDeleteTempFiles",
+      "title": "Temporary Files - Remove",
+      "description": "Erases TEMP Folders.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      # A temp folder always holds files something has open, including this run's own, and\n      # the job layer counts a logged error as a failed step\n      Remove-Item -Path \"$Env:Temp\\*\" -Recurse -Force -ErrorAction SilentlyContinue\n      Remove-Item -Path \"$Env:SystemRoot\\Temp\\*\" -Recurse -Force -ErrorAction SilentlyContinue\n      "
+      ],
+      "undoScript": [],
+      "jettsId": "jetts:system:delete-temp-files"
+    },
+    {
+      "id": "WPFTweaksIPv46",
+      "title": "IPv6 - Set IPv4 as Preferred",
+      "description": "Setting the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+          "Name": "DisabledComponents",
+          "Value": "32",
+          "Type": "DWord",
+          "OriginalValue": "0"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:i-pv46"
+    },
+    {
+      "id": "WPFTweaksTeredo",
+      "title": "Teredo - Disable",
+      "description": "Teredo network tunneling is an IPv6 feature that can cause additional latency, but may cause problems with some games.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+          "Name": "DisabledComponents",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "netsh interface teredo set state disabled"
+      ],
+      "undoScript": [
+        "netsh interface teredo set state default"
+      ],
+      "jettsId": "jetts:system:teredo"
+    },
+    {
+      "id": "WPFTweaksDisableIPv6",
+      "title": "IPv6 - Disable",
+      "description": "Disables IPv6.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+          "Name": "DisabledComponents",
+          "Value": "255",
+          "Type": "DWord",
+          "OriginalValue": "0"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "Disable-NetAdapterBinding -Name * -ComponentID ms_tcpip6"
+      ],
+      "undoScript": [
+        "Enable-NetAdapterBinding -Name * -ComponentID ms_tcpip6"
+      ],
+      "jettsId": "jetts:system:disable-i-pv6"
+    },
+    {
+      "id": "WPFTweaksDisableBGapps",
+      "title": "Background Apps - Disable",
+      "description": "Disables all Microsoft Store apps from running in the background, which has to be done individually since Windows 11.",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+          "Name": "GlobalUserDisabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:disable-b-gapps"
+    },
+    {
+      "id": "WPFTweaksDisableExplorerAutoDiscovery",
+      "title": "File Explorer Automatic Folder Discovery - Disable",
+      "description": "Windows Explorer automatically tries to guess the type of the folder based on its contents, slowing down the browsing experience. WARNING! Will disable File Explorer grouping.",
+      "category": "Essential Tweaks",
+      "type": "",
+      "registry": [],
+      "service": [],
+      "invokeScript": [
+        "\n      # Previously detected folders\n      $bags = \"HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\"\n\n      # Folder types lookup table\n      $bagMRU = \"HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\BagMRU\"\n\n      # Flush Explorer view database\n      Remove-Item -Path $bags -Recurse -Force\n      Write-Host \"Removed $bags\"\n\n      Remove-Item -Path $bagMRU -Recurse -Force\n      Write-Host \"Removed $bagMRU\"\n\n      # Every folder\n      $allFolders = \"HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell\"\n\n      if (!(Test-Path $allFolders)) {\n        New-Item -Path $allFolders -Force\n        Write-Host \"Created $allFolders\"\n      }\n\n      # Generic view\n      New-ItemProperty -Path $allFolders -Name \"FolderType\" -Value \"NotSpecified\" -PropertyType String -Force\n      Write-Host \"Set FolderType to NotSpecified\"\n\n      Write-Host Please sign out and back in, or restart your computer to apply the changes!\n      "
+      ],
+      "undoScript": [
+        "\n      # Previously detected folders\n      $bags = \"HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\"\n\n      # Folder types lookup table\n      $bagMRU = \"HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\BagMRU\"\n\n      # Flush Explorer view database\n      Remove-Item -Path $bags -Recurse -Force\n      Write-Host \"Removed $bags\"\n\n      Remove-Item -Path $bagMRU -Recurse -Force\n      Write-Host \"Removed $bagMRU\"\n\n      Write-Host Please sign out and back in, or restart your computer to apply the changes!\n      "
+      ],
+      "jettsId": "jetts:system:disable-explorer-auto-discovery"
+    },
+    {
+      "id": "WPFToggleDetailedBSoD",
+      "title": "BSoD Verbose Mode",
+      "description": "Gives more information when you blue screen.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+          "Name": "DisplayParameters",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "false"
+        },
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+          "Name": "DisableEmoticon",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:detailed-b-so-d"
+    },
+    {
+      "id": "WPFToggleBatteryPercentage",
+      "title": "System Tray Battery Percentage",
+      "description": "Shows numeric battery percentage next to the battery icon in the system tray.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "IsBatteryPercentageEnabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:battery-percentage"
+    },
+    {
+      "id": "WPFToggleDarkMode",
+      "title": "Dark Theme for Windows",
+      "description": "Dark Mode for the system and applications.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "Name": "AppsUseLightTheme",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "false"
+        },
+        {
+          "Path": "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "Name": "SystemUsesLightTheme",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      Invoke-JettsExplorerUpdate\n      if ($sync.ThemeButton.Content -eq [char]0xF08C) {\n        Invoke-JettsThemeChange -theme \"Auto\"\n      }\n      "
+      ],
+      "undoScript": [
+        "\n      Invoke-JettsExplorerUpdate\n      if ($sync.ThemeButton.Content -eq [char]0xF08C) {\n        Invoke-JettsThemeChange -theme \"Auto\"\n      }\n      "
+      ],
+      "jettsId": "jetts:system:dark-mode"
+    },
+    {
+      "id": "WPFToggleShowExt",
+      "title": "File Explorer File Extensions",
+      "description": "Shows .file extensions in Explorer (.exe, .png, etc.)",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "HideFileExt",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      "
+      ],
+      "undoScript": [
+        "\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      "
+      ],
+      "jettsId": "jetts:system:show-ext"
+    },
+    {
+      "id": "WPFToggleHiddenFiles",
+      "title": "File Explorer Hidden Files",
+      "description": "Reveals hidden files in Explorer.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "Hidden",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      "
+      ],
+      "undoScript": [
+        "\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      "
+      ],
+      "jettsId": "jetts:system:hidden-files"
+    },
+    {
+      "id": "WPFToggleVerboseLogon",
+      "title": "Logon Verbose Mode",
+      "description": "Show detailed messages during startup/shutdown.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "Name": "VerboseStatus",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:verbose-logon"
+    },
+    {
+      "id": "WPFToggleNewOutlook",
+      "title": "Microsoft Outlook New Version",
+      "description": "This will ensure the new Outlook application is used.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\SOFTWARE\\Microsoft\\Office\\16.0\\Outlook\\Preferences",
+          "Name": "UseNewOutlook",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Office\\16.0\\Outlook\\Options\\General",
+          "Name": "HideNewOutlookToggle",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "true"
+        },
+        {
+          "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook\\Options\\General",
+          "Name": "DoNewOutlookAutoMigration",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "false"
+        },
+        {
+          "Path": "HKCU:\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook\\Preferences",
+          "Name": "NewOutlookMigrationUserSetting",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:new-outlook"
+    },
+    {
+      "id": "WPFToggleScrollbars",
+      "title": "Scrollbars Always Visible",
+      "description": "If enabled, scrollbars will always be visible. If disabled, Windows will automatically hide scrollbars when not in use.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Control Panel\\Accessibility",
+          "Name": "DynamicScrollbars",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:scrollbars"
+    },
+    {
+      "id": "WPFMultiplaneOverlay",
+      "title": "Multiplane Overlay",
+      "description": "Multiplane Overlay composes multiple image layers, which can sometimes cause issues with graphics cards. Changes to this preference are applied immediately.",
+      "category": "Customize Preferences",
+      "type": "Combobox",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+          "Name": "OverlayTestMode",
+          "Type": "DWord",
+          "DefaultValue": "0",
+          "Values": {
+            "Enabled": "<RemoveEntry>",
+            "Disabled (Compatibility)": "5",
+            "Fully Disabled": "5"
+          }
+        },
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "Name": "DisableOverlays",
+          "Type": "DWord",
+          "DefaultValue": "0",
+          "Values": {
+            "Enabled": "<RemoveEntry>",
+            "Disabled (Compatibility)": "<RemoveEntry>",
+            "Fully Disabled": "1"
+          }
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:multiplane-overlay"
+    },
+    {
+      "id": "WPFToggleMouseAcceleration",
+      "title": "Mouse Acceleration",
+      "description": "Makes it so Cursor movement is affected by the speed of your physical mouse movements.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Control Panel\\Mouse",
+          "Name": "MouseSpeed",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        },
+        {
+          "Path": "HKCU:\\Control Panel\\Mouse",
+          "Name": "MouseThreshold1",
+          "Value": "6",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        },
+        {
+          "Path": "HKCU:\\Control Panel\\Mouse",
+          "Name": "MouseThreshold2",
+          "Value": "10",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:mouse-acceleration"
+    },
+    {
+      "id": "WPFToggleNumLock",
+      "title": "Num Lock on Startup",
+      "description": "Toggle the Num Lock key state when your computer starts.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKU:\\.Default\\Control Panel\\Keyboard",
+          "Name": "InitialKeyboardIndicators",
+          "Value": "2",
+          "Type": "String",
+          "OriginalValue": "0",
+          "DefaultState": "false"
+        },
+        {
+          "Path": "HKCU:\\Control Panel\\Keyboard",
+          "Name": "InitialKeyboardIndicators",
+          "Value": "2",
+          "Type": "String",
+          "OriginalValue": "0",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:num-lock"
+    },
+    {
+      "id": "WPFToggleWindowSnapping",
+      "title": "Window Snapping",
+      "description": "Toggles the window snapping feature when dragging windows.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Control Panel\\Desktop",
+          "Name": "WindowArrangementActive",
+          "Value": "1",
+          "Type": "String",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:window-snapping"
+    },
+    {
+      "id": "WPFToggleStandbyFix",
+      "title": "S0 Sleep Network Connectivity",
+      "description": "Toggles network connectivity during S0 Sleep which is low power idle in modern laptops.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\f15576e8-98b7-4186-b944-eafa664402d9",
+          "Name": "ACSettingIndex",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:standby-fix"
+    },
+    {
+      "id": "WPFToggleS3Sleep",
+      "title": "S3 Sleep",
+      "description": "Toggles between Modern Standby and S3 Sleep, which cuts off power to the CPU while continuing to refresh the memory.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power",
+          "Name": "PlatformAoAcOverride",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:s3-sleep"
+    },
+    {
+      "id": "WPFToggleHideSettingsHome",
+      "title": "Settings Home Page",
+      "description": "Toggles the Home Page in the Windows Settings app.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "Name": "SettingsPageVisibility",
+          "Value": "show:home",
+          "Type": "String",
+          "OriginalValue": "hide:home",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:hide-settings-home"
+    },
+    {
+      "id": "WPFToggleBingSearch",
+      "title": "Start Menu Bing Search",
+      "description": "Toggles Bing web search results in Windows Search.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "Name": "BingSearchEnabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:bing-search"
+    },
+    {
+      "id": "WPFToggleLoginBlur",
+      "title": "Logon Screen Acrylic Blur",
+      "description": "Toggles the acrylic blur effect on login screen background.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "Name": "DisableAcrylicBackgroundOnLogon",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:login-blur"
+    },
+    {
+      "id": "WPFToggleDisableLockscreen",
+      "title": "Lock Screen - Disable",
+      "description": "Skips the lock screen entirely and goes directly to the sign-in screen on boot and wake.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+          "Name": "NoLockScreen",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "<RemoveEntry>"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:disable-lockscreen"
+    },
+    {
+      "id": "WPFToggleStartMenuRecommendations",
+      "title": "Start Menu Recommendations",
+      "description": "Toggles the recommendations section in the Start Menu. WARNING: This will also disable Windows Spotlight on your Lock Screen as a side effect.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Start",
+          "Name": "HideRecommendedSection",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "true"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Education",
+          "Name": "IsEducationEnvironment",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "true"
+        },
+        {
+          "Path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+          "Name": "HideRecommendedSection",
+          "Value": "0",
+          "Type": "DWord",
+          "OriginalValue": "1",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      "
+      ],
+      "undoScript": [
+        "\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      "
+      ],
+      "jettsId": "jetts:system:start-menu-recommendations"
+    },
+    {
+      "id": "WPFToggleStickyKeys",
+      "title": "Sticky Keys",
+      "description": "Toggles the Sticky Keys, which activate when clicking shift rapidly.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Control Panel\\Accessibility\\StickyKeys",
+          "Name": "Flags",
+          "Value": "506",
+          "Type": "DWord",
+          "OriginalValue": "58",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:sticky-keys"
+    },
+    {
+      "id": "WPFToggleTaskbarAlignment",
+      "title": "Taskbar Centered Icons",
+      "description": "Toggles the Taskbar alignment either to the left or center.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "TaskbarAl",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [
+        "\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      "
+      ],
+      "undoScript": [
+        "\n      Invoke-JettsExplorerUpdate -action \"restart\"\n      "
+      ],
+      "jettsId": "jetts:system:taskbar-alignment"
+    },
+    {
+      "id": "WPFToggleTaskbarSearch",
+      "title": "Taskbar Search Icon",
+      "description": "Toggles the Search Button on the Taskbar.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "Name": "SearchboxTaskbarMode",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:taskbar-search"
+    },
+    {
+      "id": "WPFToggleTaskView",
+      "title": "Taskbar Task View Icon",
+      "description": "Toggles the Task View Button in the Taskbar.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "Name": "ShowTaskViewButton",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:task-view"
+    },
+    {
+      "id": "WPFToggleGameMode",
+      "title": "Game Mode",
+      "description": "Toggles Windows prioritizes gaming performance by allocating system resources to games.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\GameBar",
+          "Name": "AllowAutoGameMode",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        },
+        {
+          "Path": "HKCU:\\Software\\Microsoft\\GameBar",
+          "Name": "AutoGameModeEnabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "true"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:game-mode"
+    },
+    {
+      "id": "WPFToggleLongPaths",
+      "title": "Enable Long Paths",
+      "description": "Toggles support for file paths longer than 260 characters in Explorer.",
+      "category": "Customize Preferences",
+      "type": "Toggle",
+      "registry": [
+        {
+          "Path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "Name": "LongPathsEnabled",
+          "Value": "1",
+          "Type": "DWord",
+          "OriginalValue": "0",
+          "DefaultState": "false"
+        }
+      ],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:long-paths"
+    },
+    {
+      "id": "WPFOOSUbutton",
+      "title": "O&O ShutUp10++ - Run",
+      "description": "",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "Button",
+      "registry": [],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:privacy-review"
+    },
+    {
+      "id": "WPFchangedns",
+      "title": "DNS - Set to:",
+      "description": "",
+      "category": "z__Advanced Tweaks - CAUTION",
+      "type": "Combobox",
+      "registry": [],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:change-dns"
+    },
+    {
+      "id": "WPFAddUltPerf",
+      "title": "Ultimate Performance Profile - Enable",
+      "description": "",
+      "category": "Performance Plans - NOT FOR LAPTOPS",
+      "type": "Button",
+      "registry": [],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:add-ult-perf"
+    },
+    {
+      "id": "WPFRemoveUltPerf",
+      "title": "Ultimate Performance Profile - Disable",
+      "description": "",
+      "category": "Performance Plans - NOT FOR LAPTOPS",
+      "type": "Button",
+      "registry": [],
+      "service": [],
+      "invokeScript": [],
+      "undoScript": [],
+      "jettsId": "jetts:system:remove-ult-perf"
+    }
+  ]
+}

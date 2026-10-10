@@ -1,0 +1,3218 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "name": "WinUtil",
+      "repository": "https://github.com/ChrisTitusTech/winutil",
+      "revision": "07ccd8e2e755a706f31569808b31f5b77acad6a9",
+      "file": "config/tweaks.json",
+      "sha256": "983e31c23c4c6aa576891d07a048b490fb213882ca92277ac274a4352f5253f4",
+      "license": "MIT"
+    },
+    {
+      "name": "Sophia Script",
+      "repository": "https://github.com/farag2/Sophia-Script-for-Windows",
+      "revision": "b64cbda7a7f374348599f262278da29245b2be0e",
+      "file": "src/Sophia_Script_for_Windows_11/Module/Sophia.psm1",
+      "sha256": "dfcdd3d615aee0a3e2428f96b282023156f49d42eaa081d3cb362630d48856ae",
+      "license": "MIT"
+    },
+    {
+      "name": "Bloatynosy",
+      "repository": "https://github.com/builtbybel/Bloatynosy",
+      "revision": "48d27896be3557e1878094b86362514b8ab6cbca",
+      "file": "plugins/plugins_manifest.json",
+      "sha256": "61689627e5e2fbfd953c2f82c424fc9ff54bc4fe74f6b12118bd1a2abfe62f08",
+      "license": "MIT",
+      "featureFilesSha256": "cabe08b4ffd579d37ddc5e0f0c341cc234ba4ad8049ee9c149a18a3896369f16"
+    }
+  ],
+  "entries": [
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksActivity",
+      "title": "Activity History - Disable",
+      "group": "Privacy",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Stops Windows from publishing or uploading user activities while preserving clipboard history.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/activity",
+      "jettsIds": [
+        "jetts:system:activity"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksHiber",
+      "title": "Hibernation - Disable",
+      "group": "Other",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Hibernation is really meant for laptops as it saves what's in memory before turning the PC off. It really should never be used.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/hiber",
+      "jettsIds": [
+        "jetts:system:hiber"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksWidget",
+      "title": "Widgets - Remove",
+      "group": "Apps",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Removes the annoying widgets in the bottom left of the Taskbar.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/widget",
+      "jettsIds": [
+        "jetts:system:widget"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksRevertStartMenu",
+      "title": "Start Menu Previous Layout - Enable",
+      "group": "Quality of life",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Bring back the old Start Menu layout from before the gradual rollout of the new one in 25H2. On newer versions of Windows !!THIS TWEAK WILL NOT WORK!!",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/revertstartmenu",
+      "jettsIds": [
+        "jetts:system:revert-start-menu"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDisableStoreSearch",
+      "title": "Microsoft Store Recommended Search Results - Disable",
+      "group": "Privacy",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Will not display recommended Microsoft Store apps when searching for apps in the Start menu.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/disablestoresearch",
+      "jettsIds": [
+        "jetts:system:disable-store-search"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksLocation",
+      "title": "Location Tracking - Disable",
+      "group": "Privacy",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Disables Location Tracking.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/location",
+      "jettsIds": [
+        "jetts:system:location"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksServices",
+      "title": "Services - Set to Manual",
+      "group": "Performance",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Sets some services to Manual startup and adjusts the SvcHostSplitThresholdInKB registry value to better match system memory, which can significantly reduce the number of svchost.exe processes.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/services",
+      "jettsIds": [
+        "jetts:system:services"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksBraveDebloat",
+      "title": "Brave Browser - Debloat",
+      "group": "Apps",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Disables various annoyances like Brave Rewards, Leo AI, Crypto Wallet and VPN.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/bravedebloat",
+      "jettsIds": [
+        "jetts:system:brave-debloat"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDisableWarningForUnsignedRdp",
+      "title": "RDP Unsigned File Warnings - Disable",
+      "group": "Security",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Disables warnings shown when launching unsigned RDP files introduced with the latest Windows 10 and 11 updates.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/disablewarningforunsignedrdp",
+      "jettsIds": [
+        "jetts:system:disable-warning-for-unsigned-rdp"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksEdgeDebloat",
+      "title": "Microsoft Edge - Debloat",
+      "group": "Privacy",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Disables various telemetry options, popups, and other annoyances in Edge.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/edgedebloat",
+      "jettsIds": [
+        "jetts:system:edge-debloat"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksConsumerFeatures",
+      "title": "ConsumerFeatures - Disable",
+      "group": "Privacy",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Stops promoted app installs and reduces app suggestions from Microsoft Store content.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/consumerfeatures",
+      "jettsIds": [
+        "jetts:system:consumer-features"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksTelemetry",
+      "title": "Telemetry - Disable",
+      "group": "Privacy",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Disables Microsoft Telemetry.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/telemetry",
+      "jettsIds": [
+        "jetts:system:telemetry"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDeliveryOptimization",
+      "title": "Delivery Optimization - Disable",
+      "group": "Network",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Stops Windows from using your bandwidth to upload updates to other PCs on the internet or local network.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/deliveryoptimization",
+      "jettsIds": [
+        "jetts:system:delivery-optimization"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksRemoveEdge",
+      "title": "Microsoft Edge - Remove",
+      "group": "Apps",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Uninstalls Microsoft Edge by creating dummy MicrosoftEdge.exe file in the legacy Edge folder. This tricks Windows into unlocking the official Edge uninstaller allowing for a system-level removal.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/removeedge",
+      "jettsIds": [
+        "jetts:system:remove-edge"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDisableBitLocker",
+      "title": "BitLocker - Disable",
+      "group": "Security",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Disables BitLocker.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/disablebitlocker",
+      "jettsIds": [
+        "jetts:system:disable-bit-locker"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksUTC",
+      "title": "Date & Time - Set Time to UTC",
+      "group": "Other",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Essential for computers that are dual booting. Fixes the time sync with Linux systems.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/utc",
+      "jettsIds": [
+        "jetts:system:utc"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksRemoveOneDrive",
+      "title": "Microsoft OneDrive - Remove",
+      "group": "Apps",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Denies permission to remove OneDrive user files, then uses its own uninstaller to remove it and restores the original permission afterward.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/removeonedrive",
+      "jettsIds": [
+        "jetts:system:remove-one-drive"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksRemoveHomeAndGallery",
+      "title": "File Explorer Home and Gallery - Disable",
+      "group": "Quality of life",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Removes the Home and Gallery from Explorer and sets This PC as default.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/removehomeandgallery",
+      "jettsIds": [
+        "jetts:system:remove-home-and-gallery"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDisplay",
+      "title": "Visual Effects - Set to Best Performance",
+      "group": "Performance",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Sets the system preferences to performance. You can do this manually with sysdm.cpl as well.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/display",
+      "jettsIds": [
+        "jetts:system:display"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksReservedStorage",
+      "title": "Disable Reserved Storage",
+      "group": "Privacy",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Disables Windows Reserved Storage (7-10 GB held for updates/temp files). Recommended only on small drives. Re-enable before major Windows feature updates to avoid installation failures.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/reservedstorage",
+      "jettsIds": [
+        "jetts:system:reserved-storage"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksRestorePoint",
+      "title": "Restore Point - Create",
+      "group": "Other",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Creates a restore point at runtime in case a revert is needed from WinUtil modifications.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/restorepoint",
+      "jettsIds": [
+        "jetts:system:restore-point"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksEndTaskOnTaskbar",
+      "title": "End Task With Right Click - Enable",
+      "group": "Quality of life",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Enables option to end task when right-clicking a program in the taskbar.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/endtaskontaskbar",
+      "jettsIds": [
+        "jetts:system:end-task-on-taskbar"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksStorage",
+      "title": "Storage Sense - Disable",
+      "group": "Performance",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Storage Sense deletes temp files automatically.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/storage",
+      "jettsIds": [
+        "jetts:system:storage"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksWindowsAI",
+      "title": "Windows AI - Disable And Remove",
+      "group": "Apps",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Removes and disables all AI features/packages",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/windowsai",
+      "jettsIds": [
+        "jetts:system:windows-ai"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksWPBT",
+      "title": "Windows Platform Binary Table (WPBT) - Disable",
+      "group": "Security",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "If enabled, WPBT allows your computer vendor to execute programs at boot time, such as anti-theft software, software drivers, as well as force install software without user consent. Poses potential security risk.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/wpbt",
+      "jettsIds": [
+        "jetts:system:wpbt"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksPreventDeviceMetadataFromNetwork",
+      "title": "Prevent Device Companion Apps",
+      "group": "Security",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Prevents additional software from being installed when plugging in devices (e.g. Ads when plugging in a monitor). Poses potential security risk.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/preventdevicemetadatafromnetwork",
+      "jettsIds": [
+        "jetts:system:prevent-device-metadata-from-network"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksRazerBlock",
+      "title": "Razer Software Auto-Install - Disable",
+      "group": "Apps",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Blocks ALL Razer Software installations. The hardware works fine without any software.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/razerblock",
+      "jettsIds": [
+        "jetts:system:razer-block"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksLogiBlock",
+      "title": "Logitech Download Assistant Auto-Install - Disable",
+      "group": "Quality of life",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Blocks the Logi Download Assistant that Windows Update keeps reinstalling with Logitech device drivers. Logitech hardware keeps working without it.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/logiblock",
+      "jettsIds": [
+        "jetts:system:logi-block"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDisableNotifications",
+      "title": "System Tray Notifications & Calendar - Disable",
+      "group": "Quality of life",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Disables all Notifications INCLUDING Calendar.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/disablenotifications",
+      "jettsIds": [
+        "jetts:system:disable-notifications"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksBlockAdobeNet",
+      "title": "Adobe URL Block List - Enable",
+      "group": "Privacy",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Reduces user interruptions by selectively blocking connections to Adobe's activation and telemetry servers. Credit: Ruddernation-Designs",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/blockadobenet",
+      "jettsIds": [
+        "jetts:system:block-adobe-net"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksRightClickMenu",
+      "title": "Right-Click Menu Previous Layout - Enable",
+      "group": "Quality of life",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Restores the classic context menu when right-clicking in File Explorer, replacing the simplified Windows 11 version.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/rightclickmenu",
+      "jettsIds": [
+        "jetts:system:right-click-menu"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDiskCleanup",
+      "title": "Disk Cleanup - Run",
+      "group": "Performance",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Runs Disk Cleanup on Drive C: and removes old Windows Updates.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/diskcleanup",
+      "jettsIds": [
+        "jetts:system:disk-cleanup"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDeleteTempFiles",
+      "title": "Temporary Files - Remove",
+      "group": "Performance",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Erases TEMP Folders.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/deletetempfiles",
+      "jettsIds": [
+        "jetts:system:delete-temp-files"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksIPv46",
+      "title": "IPv6 - Set IPv4 as Preferred",
+      "group": "Security",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Setting the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/ipv46",
+      "jettsIds": [
+        "jetts:system:i-pv46"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksTeredo",
+      "title": "Teredo - Disable",
+      "group": "Network",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Teredo network tunneling is an IPv6 feature that can cause additional latency, but may cause problems with some games.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/teredo",
+      "jettsIds": [
+        "jetts:system:teredo"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDisableIPv6",
+      "title": "IPv6 - Disable",
+      "group": "Network",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Disables IPv6.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/disableipv6",
+      "jettsIds": [
+        "jetts:system:disable-i-pv6"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDisableBGapps",
+      "title": "Background Apps - Disable",
+      "group": "Performance",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "Disables all Microsoft Store apps from running in the background, which has to be done individually since Windows 11.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/disablebgapps",
+      "jettsIds": [
+        "jetts:system:disable-b-gapps"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFTweaksDisableExplorerAutoDiscovery",
+      "title": "File Explorer Automatic Folder Discovery - Disable",
+      "group": "Quality of life",
+      "upstreamCategory": "Essential Tweaks",
+      "description": "Windows Explorer automatically tries to guess the type of the folder based on its contents, slowing down the browsing experience. WARNING! Will disable File Explorer grouping.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/essential-tweaks/disableexplorerautodiscovery",
+      "jettsIds": [
+        "jetts:system:disable-explorer-auto-discovery"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleDetailedBSoD",
+      "title": "BSoD Verbose Mode",
+      "group": "Other",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Gives more information when you blue screen.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/detailedbsod",
+      "jettsIds": [
+        "jetts:system:detailed-b-so-d"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleBatteryPercentage",
+      "title": "System Tray Battery Percentage",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Shows numeric battery percentage next to the battery icon in the system tray.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/batterypercentage",
+      "jettsIds": [
+        "jetts:system:battery-percentage"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleDarkMode",
+      "title": "Dark Theme for Windows",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Dark Mode for the system and applications.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/darkmode",
+      "jettsIds": [
+        "jetts:system:dark-mode"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleShowExt",
+      "title": "File Explorer File Extensions",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Shows .file extensions in Explorer (.exe, .png, etc.)",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/showext",
+      "jettsIds": [
+        "jetts:system:show-ext"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleHiddenFiles",
+      "title": "File Explorer Hidden Files",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Reveals hidden files in Explorer.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/hiddenfiles",
+      "jettsIds": [
+        "jetts:system:hidden-files"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleVerboseLogon",
+      "title": "Logon Verbose Mode",
+      "group": "Other",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Show detailed messages during startup/shutdown.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/verboselogon",
+      "jettsIds": [
+        "jetts:system:verbose-logon"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleNewOutlook",
+      "title": "Microsoft Outlook New Version",
+      "group": "Apps",
+      "upstreamCategory": "Customize Preferences",
+      "description": "This will ensure the new Outlook application is used.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/newoutlook",
+      "jettsIds": [
+        "jetts:system:new-outlook"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleScrollbars",
+      "title": "Scrollbars Always Visible",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "If enabled, scrollbars will always be visible. If disabled, Windows will automatically hide scrollbars when not in use.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/scrollbars",
+      "jettsIds": [
+        "jetts:system:scrollbars"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFMultiplaneOverlay",
+      "title": "Multiplane Overlay",
+      "group": "Other",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Multiplane Overlay composes multiple image layers, which can sometimes cause issues with graphics cards. Changes to this preference are applied immediately.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/multiplaneoverlay",
+      "jettsIds": [
+        "jetts:system:multiplane-overlay"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleMouseAcceleration",
+      "title": "Mouse Acceleration",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Makes it so Cursor movement is affected by the speed of your physical mouse movements.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/mouseacceleration",
+      "jettsIds": [
+        "jetts:system:mouse-acceleration"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleNumLock",
+      "title": "Num Lock on Startup",
+      "group": "Other",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggle the Num Lock key state when your computer starts.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/numlock",
+      "jettsIds": [
+        "jetts:system:num-lock"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleWindowSnapping",
+      "title": "Window Snapping",
+      "group": "Apps",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles the window snapping feature when dragging windows.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/windowsnapping",
+      "jettsIds": [
+        "jetts:system:window-snapping"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleStandbyFix",
+      "title": "S0 Sleep Network Connectivity",
+      "group": "Performance",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles network connectivity during S0 Sleep which is low power idle in modern laptops.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/standbyfix",
+      "jettsIds": [
+        "jetts:system:standby-fix"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleS3Sleep",
+      "title": "S3 Sleep",
+      "group": "Performance",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles between Modern Standby and S3 Sleep, which cuts off power to the CPU while continuing to refresh the memory.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/s3sleep",
+      "jettsIds": [
+        "jetts:system:s3-sleep"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleHideSettingsHome",
+      "title": "Settings Home Page",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles the Home Page in the Windows Settings app.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/hidesettingshome",
+      "jettsIds": [
+        "jetts:system:hide-settings-home"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleBingSearch",
+      "title": "Start Menu Bing Search",
+      "group": "Privacy",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles Bing web search results in Windows Search.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/bingsearch",
+      "jettsIds": [
+        "jetts:system:bing-search"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleLoginBlur",
+      "title": "Logon Screen Acrylic Blur",
+      "group": "Performance",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles the acrylic blur effect on login screen background.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/loginblur",
+      "jettsIds": [
+        "jetts:system:login-blur"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleDisableLockscreen",
+      "title": "Lock Screen - Disable",
+      "group": "Other",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Skips the lock screen entirely and goes directly to the sign-in screen on boot and wake.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/disablelockscreen",
+      "jettsIds": [
+        "jetts:system:disable-lockscreen"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleStartMenuRecommendations",
+      "title": "Start Menu Recommendations",
+      "group": "Privacy",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles the recommendations section in the Start Menu. WARNING: This will also disable Windows Spotlight on your Lock Screen as a side effect.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/startmenurecommendations",
+      "jettsIds": [
+        "jetts:system:start-menu-recommendations"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleStickyKeys",
+      "title": "Sticky Keys",
+      "group": "Other",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles the Sticky Keys, which activate when clicking shift rapidly.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/stickykeys",
+      "jettsIds": [
+        "jetts:system:sticky-keys"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleTaskbarAlignment",
+      "title": "Taskbar Centered Icons",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles the Taskbar alignment either to the left or center.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/taskbaralignment",
+      "jettsIds": [
+        "jetts:system:taskbar-alignment"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleTaskbarSearch",
+      "title": "Taskbar Search Icon",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles the Search Button on the Taskbar.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/taskbarsearch",
+      "jettsIds": [
+        "jetts:system:taskbar-search"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleTaskView",
+      "title": "Taskbar Task View Icon",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles the Task View Button in the Taskbar.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/taskview",
+      "jettsIds": [
+        "jetts:system:task-view"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleGameMode",
+      "title": "Game Mode",
+      "group": "Performance",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles Windows prioritizes gaming performance by allocating system resources to games.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/gamemode",
+      "jettsIds": [
+        "jetts:system:game-mode"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFToggleLongPaths",
+      "title": "Enable Long Paths",
+      "group": "Quality of life",
+      "upstreamCategory": "Customize Preferences",
+      "description": "Toggles support for file paths longer than 260 characters in Explorer.",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/customize-preferences/longpaths",
+      "jettsIds": [
+        "jetts:system:long-paths"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFOOSUbutton",
+      "title": "O&O ShutUp10++ - Run",
+      "group": "Other",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/oosubutton",
+      "jettsIds": [
+        "jetts:system:privacy-review"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFchangedns",
+      "title": "DNS - Set to:",
+      "group": "Network",
+      "upstreamCategory": "z__Advanced Tweaks - CAUTION",
+      "description": "",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/z--advanced-tweaks---caution/changedns",
+      "jettsIds": [
+        "jetts:system:change-dns"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFAddUltPerf",
+      "title": "Ultimate Performance Profile - Enable",
+      "group": "Performance",
+      "upstreamCategory": "Performance Plans - NOT FOR LAPTOPS",
+      "description": "",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/performance-plans---not-for-laptops/addultperf",
+      "jettsIds": [
+        "jetts:system:add-ult-perf"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "WinUtil",
+      "upstreamId": "WPFRemoveUltPerf",
+      "title": "Ultimate Performance Profile - Disable",
+      "group": "Performance",
+      "upstreamCategory": "Performance Plans - NOT FOR LAPTOPS",
+      "description": "",
+      "variants": [],
+      "url": "https://winutil.christitus.com/code-reference/tweaks/performance-plans---not-for-laptops/removeultperf",
+      "jettsIds": [
+        "jetts:system:remove-ult-perf"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Logging",
+      "title": "To stop logging just close the console or type \"Stop-Transcript\"",
+      "group": "Other",
+      "upstreamCategory": "Protection",
+      "description": "To stop logging just close the console or type \"Stop-Transcript\"",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L45",
+      "jettsIds": [
+        "jetts:settings:logging"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "CreateRestorePoint",
+      "title": "Create a restore point for the system drive",
+      "group": "Other",
+      "upstreamCategory": "Protection",
+      "description": "Create a restore point for the system drive",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L52",
+      "jettsIds": [
+        "jetts:settings:create-restore-point"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "DiagTrackService",
+      "title": "The Connected User Experiences and Telemetry (DiagTrack) service",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "The Connected User Experiences and Telemetry (DiagTrack) service",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L101",
+      "jettsIds": [
+        "jetts:settings:diag-track-service"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "DiagnosticDataLevel",
+      "title": "Diagnostic data",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "Diagnostic data",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L172",
+      "jettsIds": [
+        "jetts:settings:diagnostic-data-level"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ErrorReporting",
+      "title": "Windows Error Reporting",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "Windows Error Reporting",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L252",
+      "jettsIds": [
+        "jetts:settings:error-reporting"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "FeedbackFrequency",
+      "title": "The feedback frequency",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "The feedback frequency",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L335",
+      "jettsIds": [
+        "jetts:settings:feedback-frequency"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ScheduledTasks",
+      "title": "The diagnostics tracking scheduled tasks",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "The diagnostics tracking scheduled tasks",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L395",
+      "jettsIds": [
+        "jetts:settings:scheduled-tasks"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "SigninInfo",
+      "title": "The sign-in info to automatically finish setting up device after an update",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "The sign-in info to automatically finish setting up device after an update",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L603",
+      "jettsIds": [
+        "jetts:settings:signin-info"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "LanguageListAccess",
+      "title": "The provision to websites a locally relevant content by accessing my language list",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "The provision to websites a locally relevant content by accessing my language list",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L664",
+      "jettsIds": [
+        "jetts:settings:language-list-access"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "AdvertisingID",
+      "title": "The permission for apps to show me personalized ads by using my advertising ID",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "The permission for apps to show me personalized ads by using my advertising ID",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L715",
+      "jettsIds": [
+        "jetts:settings:advertising-id"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsWelcomeExperience",
+      "title": "The Windows welcome experiences after updates and occasionally when I sign in to highlight what's new and suggested",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "The Windows welcome experiences after updates and occasionally when I sign in to highlight what's new and suggested",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L775",
+      "jettsIds": [
+        "jetts:settings:windows-welcome-experience"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsTips",
+      "title": "Getting tip and suggestions when I use Windows",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "Getting tip and suggestions when I use Windows",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L826",
+      "jettsIds": [
+        "jetts:settings:windows-tips"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "SettingsSuggestedContent",
+      "title": "Show me suggested content in the Settings app",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "Show me suggested content in the Settings app",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L881",
+      "jettsIds": [
+        "jetts:settings:settings-suggested-content"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "AppsSilentInstalling",
+      "title": "Automatic installing suggested apps",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "Automatic installing suggested apps",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L936",
+      "jettsIds": [
+        "jetts:settings:apps-silent-installing"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WhatsNewInWindows",
+      "title": "Ways to get the most out of Windows and finish setting up this device",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "Ways to get the most out of Windows and finish setting up this device",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L991",
+      "jettsIds": [
+        "jetts:settings:whats-new-in-windows"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "TailoredExperiences",
+      "title": "Tailored experiences",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "Tailored experiences",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1047",
+      "jettsIds": [
+        "jetts:settings:tailored-experiences"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "BingSearch",
+      "title": "Bing search in Start Menu",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy & Telemetry",
+      "description": "Bing search in Start Menu",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1102",
+      "jettsIds": [
+        "jetts:settings:bing-search"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ThisPC",
+      "title": "\"This PC\" icon on Desktop",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "\"This PC\" icon on Desktop",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1162",
+      "jettsIds": [
+        "jetts:settings:this-pc"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "CheckBoxes",
+      "title": "Item check boxes",
+      "group": "Other",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Item check boxes",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1217",
+      "jettsIds": [
+        "jetts:settings:check-boxes"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "HiddenItems",
+      "title": "Hidden files, folders, and drives",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Hidden files, folders, and drives",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1268",
+      "jettsIds": [
+        "jetts:settings:hidden-items"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "FileExtensions",
+      "title": "File name extensions",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "File name extensions",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1319",
+      "jettsIds": [
+        "jetts:settings:file-extensions"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "MergeConflicts",
+      "title": "Folder merge conflicts",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Folder merge conflicts",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1370",
+      "jettsIds": [
+        "jetts:settings:merge-conflicts"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "OpenFileExplorerTo",
+      "title": "Configure how to open File Explorer",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Configure how to open File Explorer",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1421",
+      "jettsIds": [
+        "jetts:settings:open-file-explorer-to"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "FileExplorerCompactMode",
+      "title": "File Explorer mode",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "File Explorer mode",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1472",
+      "jettsIds": [
+        "jetts:settings:file-explorer-compact-mode"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "OneDriveFileExplorerAd",
+      "title": "Sync provider notification in File Explorer",
+      "group": "Apps",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Sync provider notification in File Explorer",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1523",
+      "jettsIds": [
+        "jetts:settings:one-drive-file-explorer-ad"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "SnapAssist",
+      "title": "Windows snapping",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Windows snapping",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1574",
+      "jettsIds": [
+        "jetts:settings:snap-assist"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "FileTransferDialog",
+      "title": "The file transfer dialog box mode",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The file transfer dialog box mode",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1628",
+      "jettsIds": [
+        "jetts:settings:file-transfer-dialog"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "RecycleBinDeleteConfirmation",
+      "title": "The recycle bin files delete confirmation dialog",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The recycle bin files delete confirmation dialog",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1684",
+      "jettsIds": [
+        "jetts:settings:recycle-bin-delete-confirmation"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "QuickAccessRecentFiles",
+      "title": "Recently used files in Quick access",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Recently used files in Quick access",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1744",
+      "jettsIds": [
+        "jetts:settings:quick-access-recent-files"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "QuickAccessFrequentFolders",
+      "title": "Frequently used folders in Quick access",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Frequently used folders in Quick access",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1800",
+      "jettsIds": [
+        "jetts:settings:quick-access-frequent-folders"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "TaskbarAlignment",
+      "title": "Taskbar alignment",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Taskbar alignment",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1851",
+      "jettsIds": [
+        "jetts:settings:taskbar-alignment"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "TaskbarWidgets",
+      "title": "The widgets icon on the taskbar",
+      "group": "Apps",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The widgets icon on the taskbar",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1902",
+      "jettsIds": [
+        "jetts:settings:taskbar-widgets"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "TaskbarSearch",
+      "title": "Search on the taskbar",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Search on the taskbar",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L1981",
+      "jettsIds": [
+        "jetts:settings:taskbar-search"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "SearchHighlights",
+      "title": "Search highlights",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Search highlights",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2060",
+      "jettsIds": [
+        "jetts:settings:search-highlights"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "TaskViewButton",
+      "title": "Task view button on the taskbar",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Task view button on the taskbar",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2133",
+      "jettsIds": [
+        "jetts:settings:task-view-button"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "SecondsInSystemClock",
+      "title": "Seconds on the taskbar clock",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Seconds on the taskbar clock",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2189",
+      "jettsIds": [
+        "jetts:settings:seconds-in-system-clock"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ClockInNotificationCenter",
+      "title": "Time in Notification Center",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Time in Notification Center",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2240",
+      "jettsIds": [
+        "jetts:settings:clock-in-notification-center"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "TaskbarCombine",
+      "title": "Combine taskbar buttons and hide labels",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Combine taskbar buttons and hide labels",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2297",
+      "jettsIds": [
+        "jetts:settings:taskbar-combine"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "UnpinTaskbarShortcuts",
+      "title": "Unpin shortcuts from the taskbar",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Unpin shortcuts from the taskbar",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2364",
+      "jettsIds": [
+        "jetts:settings:unpin-taskbar-shortcuts"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "TaskbarEndTask",
+      "title": "End task in taskbar by right click",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "End task in taskbar by right click",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2436",
+      "jettsIds": [
+        "jetts:settings:taskbar-end-task"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ControlPanelView",
+      "title": "The Control Panel icons view",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The Control Panel icons view",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2498",
+      "jettsIds": [
+        "jetts:settings:control-panel-view"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsColorMode",
+      "title": "The default Windows mode",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The default Windows mode",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2572",
+      "jettsIds": [
+        "jetts:settings:windows-color-mode"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "AppColorMode",
+      "title": "The default app mode",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The default app mode",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2623",
+      "jettsIds": [
+        "jetts:settings:app-color-mode"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "FirstLogonAnimation",
+      "title": "First sign-in animation after the upgrade",
+      "group": "Performance",
+      "upstreamCategory": "UI & Personalization",
+      "description": "First sign-in animation after the upgrade",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2674",
+      "jettsIds": [
+        "jetts:settings:first-logon-animation"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "JPEGWallpapersQuality",
+      "title": "The quality factor of the JPEG desktop wallpapers",
+      "group": "Other",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The quality factor of the JPEG desktop wallpapers",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2729",
+      "jettsIds": [
+        "jetts:settings:jpeg-wallpapers-quality"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ShortcutsSuffix",
+      "title": "The \"- Shortcut\" suffix adding to the name of the created shortcuts",
+      "group": "Other",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The \"- Shortcut\" suffix adding to the name of the created shortcuts",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2780",
+      "jettsIds": [
+        "jetts:settings:shortcuts-suffix"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "PrtScnSnippingTool",
+      "title": "The Print screen button usage",
+      "group": "Other",
+      "upstreamCategory": "UI & Personalization",
+      "description": "The Print screen button usage",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2837",
+      "jettsIds": [
+        "jetts:settings:prt-scn-snipping-tool"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "AppsLanguageSwitch",
+      "title": "A different input method for each app window",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "A different input method for each app window",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2888",
+      "jettsIds": [
+        "jetts:settings:apps-language-switch"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "AeroShaking",
+      "title": "Title bar window shake",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Title bar window shake",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L2939",
+      "jettsIds": [
+        "jetts:settings:aero-shaking"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Install-Cursors",
+      "title": "Free \"Windows 11 Cursors Concept\" cursors from Jepri Creations",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Free \"Windows 11 Cursors Concept\" cursors from Jepri Creations",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3007",
+      "jettsIds": [
+        "jetts:settings:install-cursors"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "FolderGroupBy",
+      "title": "Files and folders grouping in the Downloads folder",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Files and folders grouping in the Downloads folder",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3227",
+      "jettsIds": [
+        "jetts:settings:folder-group-by"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "NavigationPaneExpand",
+      "title": "Expand to current folder in navigation pane",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Expand to current folder in navigation pane",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3292",
+      "jettsIds": [
+        "jetts:settings:navigation-pane-expand"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "RecentlyAddedStartApps",
+      "title": "Recently added apps on Start",
+      "group": "Other",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Recently added apps on Start",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3343",
+      "jettsIds": [
+        "jetts:settings:recently-added-start-apps"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "UnpinAllStartTiles",
+      "title": "Unpin all Start tiles",
+      "group": "Other",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Unpin all Start tiles",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3399",
+      "jettsIds": [
+        "jetts:settings:unpin-all-start-tiles"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "StartAppsView",
+      "title": "Set Start All Apps View",
+      "group": "Other",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Set Start All Apps View",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3456",
+      "jettsIds": [
+        "jetts:settings:start-apps-view"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "MostUsedStartApps",
+      "title": "Most used apps on Start",
+      "group": "Other",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Most used apps on Start",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3532",
+      "jettsIds": [
+        "jetts:settings:most-used-start-apps"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "StartRecommendedSection",
+      "title": "Recommended section on Start",
+      "group": "Privacy",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Recommended section on Start",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3612",
+      "jettsIds": [
+        "jetts:settings:start-recommended-section"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "StartRecommendationsTips",
+      "title": "Recommendations for tips, shortcuts, new apps, and more on Start",
+      "group": "Privacy",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Recommendations for tips, shortcuts, new apps, and more on Start",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3712",
+      "jettsIds": [
+        "jetts:settings:start-recommendations-tips"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "StartAccountNotifications",
+      "title": "Microsoft account-related notifications on Start",
+      "group": "Quality of life",
+      "upstreamCategory": "UI & Personalization",
+      "description": "Microsoft account-related notifications on Start",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3772",
+      "jettsIds": [
+        "jetts:settings:start-account-notifications"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "OneDrive",
+      "title": "OneDrive",
+      "group": "Apps",
+      "upstreamCategory": "OneDrive",
+      "description": "OneDrive",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L3843",
+      "jettsIds": [
+        "jetts:settings:one-drive"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "StorageSense",
+      "title": "Storage Sense",
+      "group": "Performance",
+      "upstreamCategory": "System",
+      "description": "Storage Sense",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4074",
+      "jettsIds": [
+        "jetts:settings:storage-sense"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Hibernation",
+      "title": "Hibernation",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Hibernation",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4151",
+      "jettsIds": [
+        "jetts:settings:hibernation"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Win32LongPathsSupport",
+      "title": "Windows 260 character paths support limit",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Windows 260 character paths support limit",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4202",
+      "jettsIds": [
+        "jetts:settings:win32-long-paths-support"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "BSoDStopError",
+      "title": "Stop error code when BSoD occurs",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Stop error code when BSoD occurs",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4255",
+      "jettsIds": [
+        "jetts:settings:b-so-d-stop-error"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "AdminApprovalMode",
+      "title": "The User Account Control (UAC) behavior",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "The User Account Control (UAC) behavior",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4306",
+      "jettsIds": [
+        "jetts:settings:admin-approval-mode"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "DeliveryOptimization",
+      "title": "Delivery Optimization",
+      "group": "Network",
+      "upstreamCategory": "System",
+      "description": "Delivery Optimization",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4368",
+      "jettsIds": [
+        "jetts:settings:delivery-optimization"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsManageDefaultPrinter",
+      "title": "Windows manages my default printer",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Windows manages my default printer",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4424",
+      "jettsIds": [
+        "jetts:settings:windows-manage-default-printer"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsFeatures",
+      "title": "Windows features",
+      "group": "Apps",
+      "upstreamCategory": "System",
+      "description": "Windows features",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4477",
+      "jettsIds": [
+        "jetts:settings:windows-features"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsCapabilities",
+      "title": "Optional features",
+      "group": "Apps",
+      "upstreamCategory": "System",
+      "description": "Optional features",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4673",
+      "jettsIds": [
+        "jetts:settings:windows-capabilities"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "UpdateMicrosoftProducts",
+      "title": "Receive updates for other Microsoft products",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Receive updates for other Microsoft products",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4889",
+      "jettsIds": [
+        "jetts:settings:update-microsoft-products"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "RestartNotification",
+      "title": "Notification when your PC requires a restart to finish updating",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Notification when your PC requires a restart to finish updating",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4944",
+      "jettsIds": [
+        "jetts:settings:restart-notification"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "RestartDeviceAfterUpdate",
+      "title": "Restart as soon as possible to finish updating",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Restart as soon as possible to finish updating",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L4999",
+      "jettsIds": [
+        "jetts:settings:restart-device-after-update"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ActiveHours",
+      "title": "Active hours",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Active hours",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5056",
+      "jettsIds": [
+        "jetts:settings:active-hours"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsLatestUpdate",
+      "title": "Windows latest updates",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Windows latest updates",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5117",
+      "jettsIds": [
+        "jetts:settings:windows-latest-update"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "PowerPlan",
+      "title": "Power plan",
+      "group": "Performance",
+      "upstreamCategory": "System",
+      "description": "Power plan",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5176",
+      "jettsIds": [
+        "jetts:settings:power-plan"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "NetworkAdaptersSavePower",
+      "title": "Network adapters power management",
+      "group": "Performance",
+      "upstreamCategory": "System",
+      "description": "Network adapters power management",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5234",
+      "jettsIds": [
+        "jetts:settings:network-adapters-save-power"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "InputMethod",
+      "title": "Override for default input method",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Override for default input method",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5386",
+      "jettsIds": [
+        "jetts:settings:input-method"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Set-UserShellFolderLocation",
+      "title": "Change User folders location",
+      "group": "Privacy",
+      "upstreamCategory": "System",
+      "description": "Change User folders location",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5447",
+      "jettsIds": [
+        "jetts:settings:set-user-shell-folder-location"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WinPrtScrFolder",
+      "title": "The location to save screenshots when pressing Windows+PrtScr or using Windows+Shift+S",
+      "group": "Privacy",
+      "upstreamCategory": "System",
+      "description": "The location to save screenshots when pressing Windows+PrtScr or using Windows+Shift+S",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5732",
+      "jettsIds": [
+        "jetts:settings:win-prt-scr-folder"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "RecommendedTroubleshooting",
+      "title": "Recommended troubleshooter preferences",
+      "group": "Privacy",
+      "upstreamCategory": "System",
+      "description": "Recommended troubleshooter preferences",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5799",
+      "jettsIds": [
+        "jetts:settings:recommended-troubleshooting"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ReservedStorage",
+      "title": "Reserved storage",
+      "group": "Performance",
+      "upstreamCategory": "System",
+      "description": "Reserved storage",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5875",
+      "jettsIds": [
+        "jetts:settings:reserved-storage"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "F1HelpPage",
+      "title": "Help look up via F1",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Help look up via F1",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5935",
+      "jettsIds": [
+        "jetts:settings:f1-help-page"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "NumLock",
+      "title": "Num Lock at startup",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Num Lock at startup",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L5990",
+      "jettsIds": [
+        "jetts:settings:num-lock"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "CapsLock",
+      "title": "Caps Lock",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Caps Lock",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6041",
+      "jettsIds": [
+        "jetts:settings:caps-lock"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "StickyShift",
+      "title": "The shortcut to start Sticky Keys",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "The shortcut to start Sticky Keys",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6094",
+      "jettsIds": [
+        "jetts:settings:sticky-shift"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Autoplay",
+      "title": "AutoPlay for all media and devices",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "AutoPlay for all media and devices",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6145",
+      "jettsIds": [
+        "jetts:settings:autoplay"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ThumbnailCacheRemoval",
+      "title": "Thumbnail cache removal",
+      "group": "Performance",
+      "upstreamCategory": "System",
+      "description": "Thumbnail cache removal",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6201",
+      "jettsIds": [
+        "jetts:settings:thumbnail-cache-removal"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "SaveRestartableApps",
+      "title": "Restart apps after signing in",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Restart apps after signing in",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6254",
+      "jettsIds": [
+        "jetts:settings:save-restartable-apps"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "RestorePreviousFolders",
+      "title": "Restore previous folder windows at logon",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Restore previous folder windows at logon",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6305",
+      "jettsIds": [
+        "jetts:settings:restore-previous-folders"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Set-Association",
+      "title": "Register app, calculate hash, and associate with an extension with the \"How do you want to open this\" pop-up hidden",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Register app, calculate hash, and associate with an extension with the \"How do you want to open this\" pop-up hidden",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6365",
+      "jettsIds": [
+        "jetts:settings:set-association"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Export-Associations",
+      "title": "Export all Windows associations",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Export all Windows associations",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6614",
+      "jettsIds": [
+        "jetts:settings:export-associations"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Import-Associations",
+      "title": "Import all Windows associations",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Import all Windows associations",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6723",
+      "jettsIds": [
+        "jetts:settings:import-associations"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "DefaultTerminalApp",
+      "title": "Default terminal app",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Default terminal app",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6799",
+      "jettsIds": [
+        "jetts:settings:default-terminal-app"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Install-VCRedist",
+      "title": "Install the latest Microsoft Visual C++ Redistributable Packages 2017—2026 (x86/x64)",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Install the latest Microsoft Visual C++ Redistributable Packages 2017—2026 (x86/x64)",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6872",
+      "jettsIds": [
+        "jetts:settings:install-vc-redist"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Install-DotNetRuntimes",
+      "title": "Install the latest .NET Desktop Runtime 8, 9, 10",
+      "group": "Other",
+      "upstreamCategory": "System",
+      "description": "Install the latest .NET Desktop Runtime 8, 9, 10",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L6978",
+      "jettsIds": [
+        "jetts:settings:install-dot-net-runtimes"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "PreventEdgeShortcutCreation",
+      "title": "Desktop shortcut creation upon Microsoft Edge update",
+      "group": "Apps",
+      "upstreamCategory": "System",
+      "description": "Desktop shortcut creation upon Microsoft Edge update",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L7099",
+      "jettsIds": [
+        "jetts:settings:prevent-edge-shortcut-creation"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "RegistryBackup",
+      "title": "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create a RegIdleBackup in the Task Scheduler task to manage subsequent backups",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create a RegIdleBackup in the Task Scheduler task to manage subsequent backups",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L7228",
+      "jettsIds": [
+        "jetts:settings:registry-backup"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsAI",
+      "title": "Configure Windows AI",
+      "group": "Quality of life",
+      "upstreamCategory": "System",
+      "description": "Configure Windows AI",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L7282",
+      "jettsIds": [
+        "jetts:settings:windows-ai"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Install-WSL",
+      "title": "Windows Subsystem for Linux (WSL)",
+      "group": "Quality of life",
+      "upstreamCategory": "WSL",
+      "description": "Windows Subsystem for Linux (WSL)",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L7358",
+      "jettsIds": [
+        "jetts:settings:install-wsl"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "Uninstall-UWPApps",
+      "title": "Uninstall UWP apps",
+      "group": "Other",
+      "upstreamCategory": "UWP apps",
+      "description": "Uninstall UWP apps",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L7489",
+      "jettsIds": [
+        "jetts:settings:uninstall-uwp-apps"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "XBOXGameBar",
+      "title": "XBOX Game Bar",
+      "group": "Gaming",
+      "upstreamCategory": "Gaming",
+      "description": "XBOX Game Bar",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L7875",
+      "jettsIds": [
+        "jetts:settings:xbox-game-bar"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "XBOXGameTips",
+      "title": "XBOX Game Bar tips",
+      "group": "Gaming",
+      "upstreamCategory": "Gaming",
+      "description": "XBOX Game Bar tips",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L7928",
+      "jettsIds": [
+        "jetts:settings:xbox-game-tips"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "GPUScheduling",
+      "title": "Hardware-accelerated GPU scheduling",
+      "group": "Gaming",
+      "upstreamCategory": "Gaming",
+      "description": "Hardware-accelerated GPU scheduling",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L7991",
+      "jettsIds": [
+        "jetts:settings:gpu-scheduling"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "CleanupTask",
+      "title": "The \"Windows Cleanup\" scheduled task for cleaning up Windows unused files and updates",
+      "group": "Performance",
+      "upstreamCategory": "Scheduled tasks",
+      "description": "The \"Windows Cleanup\" scheduled task for cleaning up Windows unused files and updates",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L8071",
+      "jettsIds": [
+        "jetts:settings:cleanup-task"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "SoftwareDistributionTask",
+      "title": "The \"SoftwareDistribution\" scheduled task for cleaning up the %SystemRoot%\\SoftwareDistribution\\Download folder",
+      "group": "Apps",
+      "upstreamCategory": "Scheduled tasks",
+      "description": "The \"SoftwareDistribution\" scheduled task for cleaning up the %SystemRoot%\\SoftwareDistribution\\Download folder",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L8401",
+      "jettsIds": [
+        "jetts:settings:software-distribution-task"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "TempTask",
+      "title": "The \"Temp\" scheduled task for cleaning up the %TEMP% folder",
+      "group": "Performance",
+      "upstreamCategory": "Scheduled tasks",
+      "description": "The \"Temp\" scheduled task for cleaning up the %TEMP% folder",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L8621",
+      "jettsIds": [
+        "jetts:settings:temp-task"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "NetworkProtection",
+      "title": "Microsoft Defender Exploit Guard network protection",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "Microsoft Defender Exploit Guard network protection",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L8858",
+      "jettsIds": [
+        "jetts:settings:network-protection"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "PUAppsDetection",
+      "title": "Detection for potentially unwanted applications",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "Detection for potentially unwanted applications",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L8918",
+      "jettsIds": [
+        "jetts:settings:pu-apps-detection"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "DefenderSandbox",
+      "title": "Sandboxing for Microsoft Defender",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "Sandboxing for Microsoft Defender",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L8978",
+      "jettsIds": [
+        "jetts:settings:defender-sandbox"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "EventViewerCustomView",
+      "title": "\"Process Creation\" Event Viewer custom view",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "\"Process Creation\" Event Viewer custom view",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9038",
+      "jettsIds": [
+        "jetts:settings:event-viewer-custom-view"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "AppsSmartScreen",
+      "title": "Microsoft Defender SmartScreen",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "Microsoft Defender SmartScreen",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9165",
+      "jettsIds": [
+        "jetts:settings:apps-smart-screen"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "SaveZoneInformation",
+      "title": "The Attachment Manager",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "The Attachment Manager",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9225",
+      "jettsIds": [
+        "jetts:settings:save-zone-information"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "WindowsSandbox",
+      "title": "Windows Sandbox",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "Windows Sandbox",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9287",
+      "jettsIds": [
+        "jetts:settings:windows-sandbox"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "DNSoverHTTPS",
+      "title": "Configure DNS using DNS-over-HTTPS",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "Configure DNS using DNS-over-HTTPS",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9392",
+      "jettsIds": [
+        "jetts:settings:dn-sover-https"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "LocalSecurityAuthority",
+      "title": "Local Security Authority protection",
+      "group": "Security",
+      "upstreamCategory": "Microsoft Defender & Security",
+      "description": "Local Security Authority protection",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9583",
+      "jettsIds": [
+        "jetts:settings:local-security-authority"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "MSIExtractContext",
+      "title": "The \"Extract all\" item in the Windows Installer (.msi) context menu",
+      "group": "Quality of life",
+      "upstreamCategory": "Context menu",
+      "description": "The \"Extract all\" item in the Windows Installer (.msi) context menu",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9652",
+      "jettsIds": [
+        "jetts:settings:msi-extract-context"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "CABInstallContext",
+      "title": "The \"Install\" item for the Cabinet (.cab) filenames extensions context menu",
+      "group": "Quality of life",
+      "upstreamCategory": "Context menu",
+      "description": "The \"Install\" item for the Cabinet (.cab) filenames extensions context menu",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9710",
+      "jettsIds": [
+        "jetts:settings:cab-install-context"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "UseStoreOpenWith",
+      "title": "The \"Look for an app in the Microsoft Store\" item in the \"Open with\" dialog",
+      "group": "Quality of life",
+      "upstreamCategory": "Context menu",
+      "description": "The \"Look for an app in the Microsoft Store\" item in the \"Open with\" dialog",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9782",
+      "jettsIds": [
+        "jetts:settings:use-store-open-with"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "OpenWindowsTerminalAdminContext",
+      "title": "Open Windows Terminal in context menu as administrator",
+      "group": "Quality of life",
+      "upstreamCategory": "Context menu",
+      "description": "Open Windows Terminal in context menu as administrator",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9844",
+      "jettsIds": [
+        "jetts:settings:open-windows-terminal-admin-context"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Sophia Script",
+      "upstreamId": "ScanRegistryPolicies",
+      "title": "Scan the Windows registry and display all policies (even created manually) in the Local Group Policy Editor snap-in (gpedit.msc)",
+      "group": "Security",
+      "upstreamCategory": "Other",
+      "description": "Scan the Windows registry and display all policies (even created manually) in the Local Group Policy Editor snap-in (gpedit.msc)",
+      "variants": [],
+      "url": "https://github.com/farag2/Sophia-Script-for-Windows/blob/b64cbda7a7f374348599f262278da29245b2be0e/src/Sophia_Script_for_Windows_11/Module/Sophia.psm1#L9945",
+      "jettsIds": [
+        "jetts:settings:scan-registry-policies"
+      ],
+      "status": "Native action"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "ChrisTitusApp.ps1",
+      "title": "ChrisTitusApp",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Chris Titus Tech's Windows Utility - Install Programs, Tweaks, Fixes, and Updates. Dev: https://github.com/ChrisTitusTech/winutil",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/ChrisTitusApp.ps1",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Clear Icon Cache.json",
+      "title": "Clear Icon Cache",
+      "group": "Performance",
+      "upstreamCategory": "Plugin",
+      "description": "Clears the Windows icon cache to fix display issues or refresh icons.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Clear%20Icon%20Cache.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Create Restore Point.ps1",
+      "title": "Create Restore Point",
+      "group": "Other",
+      "upstreamCategory": "Plugin",
+      "description": "Creates a system restore point to safeguard your current system state.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Create%20Restore%20Point.ps1",
+      "jettsIds": [
+        "restore-point"
+      ],
+      "status": "Related Jetts action"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "File Extensions Visibility.json",
+      "title": "File Extensions Visibility",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Toggles the visibility of file extensions in Windows Explorer.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/File%20Extensions%20Visibility.json",
+      "jettsIds": [
+        "file-extensions"
+      ],
+      "status": "Related Jetts action"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Remove default apps.ps1",
+      "title": "Remove default apps",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Uninstalls default Windows applications to declutter your system.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Remove%20default%20apps.ps1",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Remove Windows AI.ps1",
+      "title": "Remove Windows AI",
+      "group": "Performance",
+      "upstreamCategory": "Plugin",
+      "description": "Removes Windows AI features, such as Copilot, to optimize performance. Dev: https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveAi.ps1",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Remove%20Windows%20AI.ps1",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Restart Explorer.ps1",
+      "title": "Restart Explorer",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Restarts the Windows Explorer process to refresh the desktop and taskbar.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Restart%20Explorer.ps1",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Restore all built-in apps.ps1",
+      "title": "Restore all built-in apps",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Reinstalls all default Windows apps that have been removed.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Restore%20all%20built-in%20apps.ps1",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Snap Assist Flyout.json",
+      "title": "Snap Assist Flyout",
+      "group": "Apps",
+      "upstreamCategory": "Plugin",
+      "description": "Enables or disables the Snap Assist flyout feature for window management.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Snap%20Assist%20Flyout.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Uninstall OneDrive.ps1",
+      "title": "Uninstall OneDrive",
+      "group": "Apps",
+      "upstreamCategory": "Plugin",
+      "description": "Completely uninstalls OneDrive from your system.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Uninstall%20OneDrive.ps1",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Use light theme.json",
+      "title": "Use light theme",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Switches the Windows interface to the light theme.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Use%20light%20theme.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "User Account Control.json",
+      "title": "User Account Control",
+      "group": "Security",
+      "upstreamCategory": "Plugin",
+      "description": "Adjusts User Account Control (UAC) settings for security and convenience.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/User%20Account%20Control.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Windows Rollback Timer.json",
+      "title": "Windows Rollback Timer",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "This plugin adjusts the time window available to revert to a previous version of Windows after an upgrade.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Windows%20Rollback%20Timer.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Windows Old Remover.json",
+      "title": "Windows Old Remover",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "This plugin will remove the ability to roll back a PC to a previous installation of Windows.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Windows%20Old%20Remover.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Force Windows Update to Windows 11 24H2.json",
+      "title": "Force Windows Update to Windows 11 24H2",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Forces Windows Update to initiate the upgrade to Windows 11 version 24H2.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Force%20Windows%20Update%20to%20Windows%2011%2024H2.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Inplace Upgrade to 24H2 via Registry.json",
+      "title": "Inplace Upgrade to 24H2 via Registry",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Sets registry keys to enable an in-place upgrade to Windows 11 version 24H2.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Inplace%20Upgrade%20to%2024H2%20via%20Registry.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Windows 11 24H2 Inplace Upgrade (Server Setup).ps1",
+      "title": "Windows 11 24H2 Inplace Upgrade (Server Setup)",
+      "group": "Quality of life",
+      "upstreamCategory": "Plugin",
+      "description": "Upgrades to Windows 11 version 24H2 while bypassing hardware compatibility checks. This method leverages the Windows Server variant of the Windows setup, which skips most hardware compatibility checks. It allows Windows 11 to be installed on unsupported PCs, bypassing the usual system requirements. Importantly, while the setup runs in server mode, it installs the standard Windows 11 (not the server version).",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Windows%2011%2024H2%20Inplace%20Upgrade%20(Server%20Setup).ps1",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "AppMatrix.json",
+      "title": "AppMatrix",
+      "group": "Performance",
+      "upstreamCategory": "Plugin",
+      "description": "Intelligent Bloatware Filters, curated with the power of AI. Compatible starting with Bloatynosy version 1.0.6.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/AppMatrix.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "AppInstaller.json",
+      "title": "AppInstaller",
+      "group": "Other",
+      "upstreamCategory": "Plugin",
+      "description": "Install Chrome, Firefox, 7zip, VLC with winget",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/AppInstaller.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "Block New Outlook.json",
+      "title": "Block New Outlook",
+      "group": "Apps",
+      "upstreamCategory": "Plugin",
+      "description": "This plugin removes the pre-installed Outlook app on Windows 11 builds after 23H2 and blocks future installations.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/plugins/Block%20New%20Outlook.json",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/AI/CopilotTaskbar.cs",
+      "title": "Copilot Taskbar",
+      "group": "Quality of life",
+      "upstreamCategory": "AI",
+      "description": "Windows ai feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/AI/CopilotTaskbar.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/AI/RecallMachine.cs",
+      "title": "Recall Machine",
+      "group": "Other",
+      "upstreamCategory": "AI",
+      "description": "Windows ai feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/AI/RecallMachine.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/AI/RecallUser.cs",
+      "title": "Recall User",
+      "group": "Other",
+      "upstreamCategory": "AI",
+      "description": "Windows ai feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/AI/RecallUser.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/FileExplorerAds.cs",
+      "title": "File Explorer Ads",
+      "group": "Quality of life",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/FileExplorerAds.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/FinishSetupAds.cs",
+      "title": "Finish Setup Ads",
+      "group": "Other",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/FinishSetupAds.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/LockScreenAds.cs",
+      "title": "Lock Screen Ads",
+      "group": "Other",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/LockScreenAds.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/PersonalizedAds.cs",
+      "title": "Personalized Ads",
+      "group": "Other",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/PersonalizedAds.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/SettingsAds.cs",
+      "title": "Settings Ads",
+      "group": "Other",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/SettingsAds.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/StartmenuAds.cs",
+      "title": "Startmenu Ads",
+      "group": "Quality of life",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/StartmenuAds.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/TailoredExperiences.cs",
+      "title": "Tailored Experiences",
+      "group": "Other",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/TailoredExperiences.cs",
+      "jettsIds": [
+        "tailored"
+      ],
+      "status": "Related Jetts action"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/TipsAndSuggestions.cs",
+      "title": "Tips And Suggestions",
+      "group": "Privacy",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/TipsAndSuggestions.cs",
+      "jettsIds": [
+        "tips"
+      ],
+      "status": "Related Jetts action"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Ads/WelcomeExperienceAds.cs",
+      "title": "Welcome Experience Ads",
+      "group": "Other",
+      "upstreamCategory": "Ads",
+      "description": "Windows ads feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Ads/WelcomeExperienceAds.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Gaming/GameDVR.cs",
+      "title": "Game DVR",
+      "group": "Gaming",
+      "upstreamCategory": "Gaming",
+      "description": "Windows gaming feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Gaming/GameDVR.cs",
+      "jettsIds": [
+        "game-capture"
+      ],
+      "status": "Related Jetts action"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Gaming/PowerThrotteling.cs",
+      "title": "Power Throttling",
+      "group": "Performance",
+      "upstreamCategory": "Gaming",
+      "description": "Windows gaming feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Gaming/PowerThrotteling.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Gaming/VisualFX.cs",
+      "title": "Visual FX",
+      "group": "Other",
+      "upstreamCategory": "Gaming",
+      "description": "Windows gaming feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Gaming/VisualFX.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Privacy/ActivityHistory.cs",
+      "title": "Activity History",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy",
+      "description": "Windows privacy feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Privacy/ActivityHistory.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Privacy/LocationTracking.cs",
+      "title": "Location Tracking",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy",
+      "description": "Windows privacy feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Privacy/LocationTracking.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Privacy/PrivacyExperience.cs",
+      "title": "Privacy Experience",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy",
+      "description": "Windows privacy feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Privacy/PrivacyExperience.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/Privacy/Telemetry.cs",
+      "title": "Telemetry",
+      "group": "Privacy",
+      "upstreamCategory": "Privacy",
+      "description": "Windows privacy feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/Privacy/Telemetry.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/UI/FullContextMenus.cs",
+      "title": "Full Context Menus",
+      "group": "Quality of life",
+      "upstreamCategory": "UI",
+      "description": "Windows ui feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/UI/FullContextMenus.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/UI/LockScreen.cs",
+      "title": "Lock Screen",
+      "group": "Other",
+      "upstreamCategory": "UI",
+      "description": "Windows ui feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/UI/LockScreen.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/UI/SearchboxTaskbarMode.cs",
+      "title": "Searchbox Taskbar Mode",
+      "group": "Quality of life",
+      "upstreamCategory": "UI",
+      "description": "Windows ui feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/UI/SearchboxTaskbarMode.cs",
+      "jettsIds": [
+        "taskbar-search"
+      ],
+      "status": "Related Jetts action"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/UI/ShowOrHideMostUsedApps.cs",
+      "title": "Show Or Hide Most Used Apps",
+      "group": "Other",
+      "upstreamCategory": "UI",
+      "description": "Windows ui feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/UI/ShowOrHideMostUsedApps.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/UI/ShowTaskViewButton.cs",
+      "title": "Show Task View Button",
+      "group": "Other",
+      "upstreamCategory": "UI",
+      "description": "Windows ui feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/UI/ShowTaskViewButton.cs",
+      "jettsIds": [
+        "task-view"
+      ],
+      "status": "Related Jetts action"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/UI/StartLayout.cs",
+      "title": "Start Layout",
+      "group": "Other",
+      "upstreamCategory": "UI",
+      "description": "Windows ui feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/UI/StartLayout.cs",
+      "jettsIds": [],
+      "status": "Reference only"
+    },
+    {
+      "source": "Bloatynosy",
+      "upstreamId": "src/Bloatynosy/Experience/UI/TaskbarAlignment.cs",
+      "title": "Taskbar Alignment",
+      "group": "Quality of life",
+      "upstreamCategory": "UI",
+      "description": "Windows ui feature from Bloatynosy.",
+      "variants": [],
+      "url": "https://github.com/builtbybel/Bloatynosy/blob/48d27896be3557e1878094b86362514b8ab6cbca/src/Bloatynosy/Experience/UI/TaskbarAlignment.cs",
+      "jettsIds": [
+        "taskbar-left"
+      ],
+      "status": "Related Jetts action"
+    }
+  ]
+}

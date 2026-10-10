@@ -1,0 +1,2 @@
+# Store every file byte-for-byte: vendored files are hash-checked and .cmd files are already CRLF.
+* -text

@@ -1,0 +1,1127 @@
+{
+  "schemaVersion": 1,
+  "actions": [
+    {
+      "id": "jetts:system:activity",
+      "name": "Activity History - Disable",
+      "category": "Privacy",
+      "description": "Stops Windows from publishing or uploading user activities while preserving clipboard history."
+    },
+    {
+      "id": "jetts:system:hiber",
+      "name": "Hibernation - Disable",
+      "category": "Other",
+      "description": "Hibernation is really meant for laptops as it saves what's in memory before turning the PC off. It really should never be used."
+    },
+    {
+      "id": "jetts:system:widget",
+      "name": "Widgets - Remove",
+      "category": "Apps",
+      "description": "Removes the annoying widgets in the bottom left of the Taskbar."
+    },
+    {
+      "id": "jetts:system:revert-start-menu",
+      "name": "Start Menu Previous Layout - Enable",
+      "category": "Quality of life",
+      "description": "Bring back the old Start Menu layout from before the gradual rollout of the new one in 25H2. On newer versions of Windows !!THIS TWEAK WILL NOT WORK!!"
+    },
+    {
+      "id": "jetts:system:disable-store-search",
+      "name": "Microsoft Store Recommended Search Results - Disable",
+      "category": "Privacy",
+      "description": "Will not display recommended Microsoft Store apps when searching for apps in the Start menu."
+    },
+    {
+      "id": "jetts:system:location",
+      "name": "Location Tracking - Disable",
+      "category": "Privacy",
+      "description": "Disables Location Tracking."
+    },
+    {
+      "id": "jetts:system:services",
+      "name": "Services - Set to Manual",
+      "category": "Performance",
+      "description": "Sets some services to Manual startup and adjusts the SvcHostSplitThresholdInKB registry value to better match system memory, which can significantly reduce the number of svchost.exe processes."
+    },
+    {
+      "id": "jetts:system:brave-debloat",
+      "name": "Brave Browser - Debloat",
+      "category": "Apps",
+      "description": "Disables various annoyances like Brave Rewards, Leo AI, Crypto Wallet and VPN."
+    },
+    {
+      "id": "jetts:system:disable-warning-for-unsigned-rdp",
+      "name": "RDP Unsigned File Warnings - Disable",
+      "category": "Security",
+      "description": "Disables warnings shown when launching unsigned RDP files introduced with the latest Windows 10 and 11 updates."
+    },
+    {
+      "id": "jetts:system:edge-debloat",
+      "name": "Microsoft Edge - Debloat",
+      "category": "Privacy",
+      "description": "Disables various telemetry options, popups, and other annoyances in Edge."
+    },
+    {
+      "id": "jetts:system:consumer-features",
+      "name": "ConsumerFeatures - Disable",
+      "category": "Privacy",
+      "description": "Stops promoted app installs and reduces app suggestions from Microsoft Store content."
+    },
+    {
+      "id": "jetts:system:telemetry",
+      "name": "Telemetry - Disable",
+      "category": "Privacy",
+      "description": "Disables Microsoft Telemetry."
+    },
+    {
+      "id": "jetts:system:delivery-optimization",
+      "name": "Delivery Optimization - Disable",
+      "category": "Network",
+      "description": "Stops Windows from using your bandwidth to upload updates to other PCs on the internet or local network."
+    },
+    {
+      "id": "jetts:system:remove-edge",
+      "name": "Microsoft Edge - Remove",
+      "category": "Apps",
+      "description": "Uninstalls Microsoft Edge by creating dummy MicrosoftEdge.exe file in the legacy Edge folder. This tricks Windows into unlocking the official Edge uninstaller allowing for a system-level removal."
+    },
+    {
+      "id": "jetts:system:disable-bit-locker",
+      "name": "BitLocker - Disable",
+      "category": "Security",
+      "description": "Disables BitLocker."
+    },
+    {
+      "id": "jetts:system:utc",
+      "name": "Date & Time - Set Time to UTC",
+      "category": "Other",
+      "description": "Essential for computers that are dual booting. Fixes the time sync with Linux systems."
+    },
+    {
+      "id": "jetts:system:remove-one-drive",
+      "name": "Microsoft OneDrive - Remove",
+      "category": "Apps",
+      "description": "Denies permission to remove OneDrive user files, then uses its own uninstaller to remove it and restores the original permission afterward."
+    },
+    {
+      "id": "jetts:system:remove-home-and-gallery",
+      "name": "File Explorer Home and Gallery - Disable",
+      "category": "Quality of life",
+      "description": "Removes the Home and Gallery from Explorer and sets This PC as default."
+    },
+    {
+      "id": "jetts:system:display",
+      "name": "Visual Effects - Set to Best Performance",
+      "category": "Performance",
+      "description": "Sets the system preferences to performance. You can do this manually with sysdm.cpl as well."
+    },
+    {
+      "id": "jetts:system:reserved-storage",
+      "name": "Disable Reserved Storage",
+      "category": "Privacy",
+      "description": "Disables Windows Reserved Storage (7-10 GB held for updates/temp files). Recommended only on small drives. Re-enable before major Windows feature updates to avoid installation failures."
+    },
+    {
+      "id": "jetts:system:restore-point",
+      "name": "Restore Point - Create",
+      "category": "Other",
+      "description": "Creates a restore point at runtime in case a revert is needed from Jetts changes."
+    },
+    {
+      "id": "jetts:system:end-task-on-taskbar",
+      "name": "End Task With Right Click - Enable",
+      "category": "Quality of life",
+      "description": "Enables option to end task when right-clicking a program in the taskbar."
+    },
+    {
+      "id": "jetts:system:storage",
+      "name": "Storage Sense - Disable",
+      "category": "Performance",
+      "description": "Storage Sense deletes temp files automatically."
+    },
+    {
+      "id": "jetts:system:windows-ai",
+      "name": "Windows AI - Disable And Remove",
+      "category": "Apps",
+      "description": "Removes and disables all AI features/packages"
+    },
+    {
+      "id": "jetts:system:wpbt",
+      "name": "Windows Platform Binary Table (WPBT) - Disable",
+      "category": "Security",
+      "description": "If enabled, WPBT allows your computer vendor to execute programs at boot time, such as anti-theft software, software drivers, as well as force install software without user consent. Poses potential security risk."
+    },
+    {
+      "id": "jetts:system:prevent-device-metadata-from-network",
+      "name": "Prevent Device Companion Apps",
+      "category": "Security",
+      "description": "Prevents additional software from being installed when plugging in devices (e.g. Ads when plugging in a monitor). Poses potential security risk."
+    },
+    {
+      "id": "jetts:system:razer-block",
+      "name": "Razer Software Auto-Install - Disable",
+      "category": "Apps",
+      "description": "Blocks ALL Razer Software installations. The hardware works fine without any software."
+    },
+    {
+      "id": "jetts:system:logi-block",
+      "name": "Logitech Download Assistant Auto-Install - Disable",
+      "category": "Quality of life",
+      "description": "Blocks the Logi Download Assistant that Windows Update keeps reinstalling with Logitech device drivers. Logitech hardware keeps working without it."
+    },
+    {
+      "id": "jetts:system:disable-notifications",
+      "name": "System Tray Notifications & Calendar - Disable",
+      "category": "Quality of life",
+      "description": "Disables all Notifications INCLUDING Calendar."
+    },
+    {
+      "id": "jetts:system:block-adobe-net",
+      "name": "Adobe URL Block List - Enable",
+      "category": "Privacy",
+      "description": "Reduces user interruptions by selectively blocking connections to Adobe's activation and telemetry servers. Credit: Ruddernation-Designs"
+    },
+    {
+      "id": "jetts:system:right-click-menu",
+      "name": "Right-Click Menu Previous Layout - Enable",
+      "category": "Quality of life",
+      "description": "Restores the classic context menu when right-clicking in File Explorer, replacing the simplified Windows 11 version."
+    },
+    {
+      "id": "jetts:system:disk-cleanup",
+      "name": "Disk Cleanup - Run",
+      "category": "Performance",
+      "description": "Runs Disk Cleanup on Drive C: and removes old Windows Updates."
+    },
+    {
+      "id": "jetts:system:delete-temp-files",
+      "name": "Temporary Files - Remove",
+      "category": "Performance",
+      "description": "Erases TEMP Folders."
+    },
+    {
+      "id": "jetts:system:i-pv46",
+      "name": "IPv6 - Set IPv4 as Preferred",
+      "category": "Security",
+      "description": "Setting the IPv4 preference can have latency and security benefits on private networks where IPv6 is not configured."
+    },
+    {
+      "id": "jetts:system:teredo",
+      "name": "Teredo - Disable",
+      "category": "Network",
+      "description": "Teredo network tunneling is an IPv6 feature that can cause additional latency, but may cause problems with some games."
+    },
+    {
+      "id": "jetts:system:disable-i-pv6",
+      "name": "IPv6 - Disable",
+      "category": "Network",
+      "description": "Disables IPv6."
+    },
+    {
+      "id": "jetts:system:disable-b-gapps",
+      "name": "Background Apps - Disable",
+      "category": "Performance",
+      "description": "Disables all Microsoft Store apps from running in the background, which has to be done individually since Windows 11."
+    },
+    {
+      "id": "jetts:system:disable-explorer-auto-discovery",
+      "name": "File Explorer Automatic Folder Discovery - Disable",
+      "category": "Quality of life",
+      "description": "Windows Explorer automatically tries to guess the type of the folder based on its contents, slowing down the browsing experience. WARNING! Will disable File Explorer grouping."
+    },
+    {
+      "id": "jetts:system:detailed-b-so-d",
+      "name": "BSoD Verbose Mode",
+      "category": "Other",
+      "description": "Gives more information when you blue screen."
+    },
+    {
+      "id": "jetts:system:battery-percentage",
+      "name": "System Tray Battery Percentage",
+      "category": "Quality of life",
+      "description": "Shows numeric battery percentage next to the battery icon in the system tray."
+    },
+    {
+      "id": "jetts:system:dark-mode",
+      "name": "Dark Theme for Windows",
+      "category": "Quality of life",
+      "description": "Dark Mode for the system and applications."
+    },
+    {
+      "id": "jetts:system:show-ext",
+      "name": "File Explorer File Extensions",
+      "category": "Quality of life",
+      "description": "Shows .file extensions in Explorer (.exe, .png, etc.)"
+    },
+    {
+      "id": "jetts:system:hidden-files",
+      "name": "File Explorer Hidden Files",
+      "category": "Quality of life",
+      "description": "Reveals hidden files in Explorer."
+    },
+    {
+      "id": "jetts:system:verbose-logon",
+      "name": "Logon Verbose Mode",
+      "category": "Other",
+      "description": "Show detailed messages during startup/shutdown."
+    },
+    {
+      "id": "jetts:system:new-outlook",
+      "name": "Microsoft Outlook New Version",
+      "category": "Apps",
+      "description": "This will ensure the new Outlook application is used."
+    },
+    {
+      "id": "jetts:system:scrollbars",
+      "name": "Scrollbars Always Visible",
+      "category": "Quality of life",
+      "description": "If enabled, scrollbars will always be visible. If disabled, Windows will automatically hide scrollbars when not in use."
+    },
+    {
+      "id": "jetts:system:multiplane-overlay",
+      "name": "Multiplane Overlay",
+      "category": "Other",
+      "description": "Multiplane Overlay composes multiple image layers, which can sometimes cause issues with graphics cards. Changes to this preference are applied immediately."
+    },
+    {
+      "id": "jetts:system:mouse-acceleration",
+      "name": "Mouse Acceleration",
+      "category": "Quality of life",
+      "description": "Makes it so Cursor movement is affected by the speed of your physical mouse movements."
+    },
+    {
+      "id": "jetts:system:num-lock",
+      "name": "Num Lock on Startup",
+      "category": "Other",
+      "description": "Toggle the Num Lock key state when your computer starts."
+    },
+    {
+      "id": "jetts:system:window-snapping",
+      "name": "Window Snapping",
+      "category": "Apps",
+      "description": "Toggles the window snapping feature when dragging windows."
+    },
+    {
+      "id": "jetts:system:standby-fix",
+      "name": "S0 Sleep Network Connectivity",
+      "category": "Performance",
+      "description": "Toggles network connectivity during S0 Sleep which is low power idle in modern laptops."
+    },
+    {
+      "id": "jetts:system:s3-sleep",
+      "name": "S3 Sleep",
+      "category": "Performance",
+      "description": "Toggles between Modern Standby and S3 Sleep, which cuts off power to the CPU while continuing to refresh the memory."
+    },
+    {
+      "id": "jetts:system:hide-settings-home",
+      "name": "Settings Home Page",
+      "category": "Quality of life",
+      "description": "Toggles the Home Page in the Windows Settings app."
+    },
+    {
+      "id": "jetts:system:bing-search",
+      "name": "Start Menu Bing Search",
+      "category": "Privacy",
+      "description": "Toggles Bing web search results in Windows Search."
+    },
+    {
+      "id": "jetts:system:login-blur",
+      "name": "Logon Screen Acrylic Blur",
+      "category": "Performance",
+      "description": "Toggles the acrylic blur effect on login screen background."
+    },
+    {
+      "id": "jetts:system:disable-lockscreen",
+      "name": "Lock Screen - Disable",
+      "category": "Other",
+      "description": "Skips the lock screen entirely and goes directly to the sign-in screen on boot and wake."
+    },
+    {
+      "id": "jetts:system:start-menu-recommendations",
+      "name": "Start Menu Recommendations",
+      "category": "Privacy",
+      "description": "Toggles the recommendations section in the Start Menu. WARNING: This will also disable Windows Spotlight on your Lock Screen as a side effect."
+    },
+    {
+      "id": "jetts:system:sticky-keys",
+      "name": "Sticky Keys",
+      "category": "Other",
+      "description": "Toggles the Sticky Keys, which activate when clicking shift rapidly."
+    },
+    {
+      "id": "jetts:system:taskbar-alignment",
+      "name": "Taskbar Centered Icons",
+      "category": "Quality of life",
+      "description": "Toggles the Taskbar alignment either to the left or center."
+    },
+    {
+      "id": "jetts:system:taskbar-search",
+      "name": "Taskbar Search Icon",
+      "category": "Quality of life",
+      "description": "Toggles the Search Button on the Taskbar."
+    },
+    {
+      "id": "jetts:system:task-view",
+      "name": "Taskbar Task View Icon",
+      "category": "Quality of life",
+      "description": "Toggles the Task View Button in the Taskbar."
+    },
+    {
+      "id": "jetts:system:game-mode",
+      "name": "Game Mode",
+      "category": "Performance",
+      "description": "Toggles Windows prioritizes gaming performance by allocating system resources to games."
+    },
+    {
+      "id": "jetts:system:long-paths",
+      "name": "Enable Long Paths",
+      "category": "Quality of life",
+      "description": "Toggles support for file paths longer than 260 characters in Explorer."
+    },
+    {
+      "id": "jetts:system:privacy-review",
+      "name": "Review privacy settings",
+      "category": "Other",
+      "description": "Open Windows privacy settings."
+    },
+    {
+      "id": "jetts:system:change-dns",
+      "name": "Set DNS servers",
+      "category": "Network",
+      "description": "Choose a DNS provider for active physical network adapters. Previous addresses are backed up."
+    },
+    {
+      "id": "jetts:system:add-ult-perf",
+      "name": "Enable Ultimate Performance plan",
+      "category": "Performance",
+      "description": "Create and activate an Ultimate Performance power plan. May increase energy use and heat."
+    },
+    {
+      "id": "jetts:system:remove-ult-perf",
+      "name": "Remove Ultimate Performance plan",
+      "category": "Performance",
+      "description": "Export and remove Ultimate Performance power plans; keep a backup for undo."
+    },
+    {
+      "id": "jetts:settings:logging",
+      "name": "To stop logging just close the console or type \"Stop-Transcript\"",
+      "category": "Other",
+      "description": "To stop logging just close the console or type \"Stop-Transcript\""
+    },
+    {
+      "id": "jetts:settings:create-restore-point",
+      "name": "Create a restore point for the system drive",
+      "category": "Other",
+      "description": "Create a restore point for the system drive"
+    },
+    {
+      "id": "jetts:settings:diag-track-service",
+      "name": "The Connected User Experiences and Telemetry (DiagTrack) service",
+      "category": "Privacy",
+      "description": "The Connected User Experiences and Telemetry (DiagTrack) service"
+    },
+    {
+      "id": "jetts:settings:diagnostic-data-level",
+      "name": "Diagnostic data",
+      "category": "Privacy",
+      "description": "Diagnostic data"
+    },
+    {
+      "id": "jetts:settings:error-reporting",
+      "name": "Windows Error Reporting",
+      "category": "Privacy",
+      "description": "Windows Error Reporting"
+    },
+    {
+      "id": "jetts:settings:feedback-frequency",
+      "name": "The feedback frequency",
+      "category": "Privacy",
+      "description": "The feedback frequency"
+    },
+    {
+      "id": "jetts:settings:scheduled-tasks",
+      "name": "The diagnostics tracking scheduled tasks",
+      "category": "Privacy",
+      "description": "The diagnostics tracking scheduled tasks"
+    },
+    {
+      "id": "jetts:settings:signin-info",
+      "name": "The sign-in info to automatically finish setting up device after an update",
+      "category": "Privacy",
+      "description": "The sign-in info to automatically finish setting up device after an update"
+    },
+    {
+      "id": "jetts:settings:language-list-access",
+      "name": "The provision to websites a locally relevant content by accessing my language list",
+      "category": "Privacy",
+      "description": "The provision to websites a locally relevant content by accessing my language list"
+    },
+    {
+      "id": "jetts:settings:advertising-id",
+      "name": "The permission for apps to show me personalized ads by using my advertising ID",
+      "category": "Privacy",
+      "description": "The permission for apps to show me personalized ads by using my advertising ID"
+    },
+    {
+      "id": "jetts:settings:windows-welcome-experience",
+      "name": "The Windows welcome experiences after updates and occasionally when I sign in to highlight what's new and suggested",
+      "category": "Privacy",
+      "description": "The Windows welcome experiences after updates and occasionally when I sign in to highlight what's new and suggested"
+    },
+    {
+      "id": "jetts:settings:windows-tips",
+      "name": "Getting tip and suggestions when I use Windows",
+      "category": "Privacy",
+      "description": "Getting tip and suggestions when I use Windows"
+    },
+    {
+      "id": "jetts:settings:settings-suggested-content",
+      "name": "Show me suggested content in the Settings app",
+      "category": "Privacy",
+      "description": "Show me suggested content in the Settings app"
+    },
+    {
+      "id": "jetts:settings:apps-silent-installing",
+      "name": "Automatic installing suggested apps",
+      "category": "Privacy",
+      "description": "Automatic installing suggested apps"
+    },
+    {
+      "id": "jetts:settings:whats-new-in-windows",
+      "name": "Ways to get the most out of Windows and finish setting up this device",
+      "category": "Privacy",
+      "description": "Ways to get the most out of Windows and finish setting up this device"
+    },
+    {
+      "id": "jetts:settings:tailored-experiences",
+      "name": "Tailored experiences",
+      "category": "Privacy",
+      "description": "Tailored experiences"
+    },
+    {
+      "id": "jetts:settings:bing-search",
+      "name": "Bing search in Start Menu",
+      "category": "Privacy",
+      "description": "Bing search in Start Menu"
+    },
+    {
+      "id": "jetts:settings:this-pc",
+      "name": "\"This PC\" icon on Desktop",
+      "category": "Quality of life",
+      "description": "\"This PC\" icon on Desktop"
+    },
+    {
+      "id": "jetts:settings:check-boxes",
+      "name": "Item check boxes",
+      "category": "Other",
+      "description": "Item check boxes"
+    },
+    {
+      "id": "jetts:settings:hidden-items",
+      "name": "Hidden files, folders, and drives",
+      "category": "Quality of life",
+      "description": "Hidden files, folders, and drives"
+    },
+    {
+      "id": "jetts:settings:file-extensions",
+      "name": "File name extensions",
+      "category": "Quality of life",
+      "description": "File name extensions"
+    },
+    {
+      "id": "jetts:settings:merge-conflicts",
+      "name": "Folder merge conflicts",
+      "category": "Quality of life",
+      "description": "Folder merge conflicts"
+    },
+    {
+      "id": "jetts:settings:open-file-explorer-to",
+      "name": "Configure how to open File Explorer",
+      "category": "Quality of life",
+      "description": "Configure how to open File Explorer"
+    },
+    {
+      "id": "jetts:settings:file-explorer-compact-mode",
+      "name": "File Explorer mode",
+      "category": "Quality of life",
+      "description": "File Explorer mode"
+    },
+    {
+      "id": "jetts:settings:one-drive-file-explorer-ad",
+      "name": "Sync provider notification in File Explorer",
+      "category": "Apps",
+      "description": "Sync provider notification in File Explorer"
+    },
+    {
+      "id": "jetts:settings:snap-assist",
+      "name": "Windows snapping",
+      "category": "Quality of life",
+      "description": "Windows snapping"
+    },
+    {
+      "id": "jetts:settings:file-transfer-dialog",
+      "name": "The file transfer dialog box mode",
+      "category": "Quality of life",
+      "description": "The file transfer dialog box mode"
+    },
+    {
+      "id": "jetts:settings:recycle-bin-delete-confirmation",
+      "name": "The recycle bin files delete confirmation dialog",
+      "category": "Quality of life",
+      "description": "The recycle bin files delete confirmation dialog"
+    },
+    {
+      "id": "jetts:settings:quick-access-recent-files",
+      "name": "Recently used files in Quick access",
+      "category": "Quality of life",
+      "description": "Recently used files in Quick access"
+    },
+    {
+      "id": "jetts:settings:quick-access-frequent-folders",
+      "name": "Frequently used folders in Quick access",
+      "category": "Quality of life",
+      "description": "Frequently used folders in Quick access"
+    },
+    {
+      "id": "jetts:settings:taskbar-alignment",
+      "name": "Taskbar alignment",
+      "category": "Quality of life",
+      "description": "Taskbar alignment"
+    },
+    {
+      "id": "jetts:settings:taskbar-widgets",
+      "name": "The widgets icon on the taskbar",
+      "category": "Apps",
+      "description": "The widgets icon on the taskbar"
+    },
+    {
+      "id": "jetts:settings:taskbar-search",
+      "name": "Search on the taskbar",
+      "category": "Quality of life",
+      "description": "Search on the taskbar"
+    },
+    {
+      "id": "jetts:settings:search-highlights",
+      "name": "Search highlights",
+      "category": "Quality of life",
+      "description": "Search highlights"
+    },
+    {
+      "id": "jetts:settings:task-view-button",
+      "name": "Task view button on the taskbar",
+      "category": "Quality of life",
+      "description": "Task view button on the taskbar"
+    },
+    {
+      "id": "jetts:settings:seconds-in-system-clock",
+      "name": "Seconds on the taskbar clock",
+      "category": "Quality of life",
+      "description": "Seconds on the taskbar clock"
+    },
+    {
+      "id": "jetts:settings:clock-in-notification-center",
+      "name": "Time in Notification Center",
+      "category": "Quality of life",
+      "description": "Time in Notification Center"
+    },
+    {
+      "id": "jetts:settings:taskbar-combine",
+      "name": "Combine taskbar buttons and hide labels",
+      "category": "Quality of life",
+      "description": "Combine taskbar buttons and hide labels"
+    },
+    {
+      "id": "jetts:settings:unpin-taskbar-shortcuts",
+      "name": "Unpin shortcuts from the taskbar",
+      "category": "Quality of life",
+      "description": "Unpin shortcuts from the taskbar"
+    },
+    {
+      "id": "jetts:settings:taskbar-end-task",
+      "name": "End task in taskbar by right click",
+      "category": "Quality of life",
+      "description": "End task in taskbar by right click"
+    },
+    {
+      "id": "jetts:settings:control-panel-view",
+      "name": "The Control Panel icons view",
+      "category": "Quality of life",
+      "description": "The Control Panel icons view"
+    },
+    {
+      "id": "jetts:settings:windows-color-mode",
+      "name": "The default Windows mode",
+      "category": "Quality of life",
+      "description": "The default Windows mode"
+    },
+    {
+      "id": "jetts:settings:app-color-mode",
+      "name": "The default app mode",
+      "category": "Quality of life",
+      "description": "The default app mode"
+    },
+    {
+      "id": "jetts:settings:first-logon-animation",
+      "name": "First sign-in animation after the upgrade",
+      "category": "Performance",
+      "description": "First sign-in animation after the upgrade"
+    },
+    {
+      "id": "jetts:settings:jpeg-wallpapers-quality",
+      "name": "The quality factor of the JPEG desktop wallpapers",
+      "category": "Other",
+      "description": "The quality factor of the JPEG desktop wallpapers"
+    },
+    {
+      "id": "jetts:settings:shortcuts-suffix",
+      "name": "The \"- Shortcut\" suffix adding to the name of the created shortcuts",
+      "category": "Other",
+      "description": "The \"- Shortcut\" suffix adding to the name of the created shortcuts"
+    },
+    {
+      "id": "jetts:settings:prt-scn-snipping-tool",
+      "name": "The Print screen button usage",
+      "category": "Other",
+      "description": "The Print screen button usage"
+    },
+    {
+      "id": "jetts:settings:apps-language-switch",
+      "name": "A different input method for each app window",
+      "category": "Quality of life",
+      "description": "A different input method for each app window"
+    },
+    {
+      "id": "jetts:settings:aero-shaking",
+      "name": "Title bar window shake",
+      "category": "Quality of life",
+      "description": "Title bar window shake"
+    },
+    {
+      "id": "jetts:settings:install-cursors",
+      "name": "Free \"Windows 11 Cursors Concept\" cursors from Jepri Creations",
+      "category": "Quality of life",
+      "description": "Free \"Windows 11 Cursors Concept\" cursors from Jepri Creations"
+    },
+    {
+      "id": "jetts:settings:folder-group-by",
+      "name": "Files and folders grouping in the Downloads folder",
+      "category": "Quality of life",
+      "description": "Files and folders grouping in the Downloads folder"
+    },
+    {
+      "id": "jetts:settings:navigation-pane-expand",
+      "name": "Expand to current folder in navigation pane",
+      "category": "Quality of life",
+      "description": "Expand to current folder in navigation pane"
+    },
+    {
+      "id": "jetts:settings:recently-added-start-apps",
+      "name": "Recently added apps on Start",
+      "category": "Other",
+      "description": "Recently added apps on Start"
+    },
+    {
+      "id": "jetts:settings:unpin-all-start-tiles",
+      "name": "Unpin all Start tiles",
+      "category": "Other",
+      "description": "Unpin all Start tiles"
+    },
+    {
+      "id": "jetts:settings:start-apps-view",
+      "name": "Set Start All Apps View",
+      "category": "Other",
+      "description": "Set Start All Apps View"
+    },
+    {
+      "id": "jetts:settings:most-used-start-apps",
+      "name": "Most used apps on Start",
+      "category": "Other",
+      "description": "Most used apps on Start"
+    },
+    {
+      "id": "jetts:settings:start-recommended-section",
+      "name": "Recommended section on Start",
+      "category": "Privacy",
+      "description": "Recommended section on Start"
+    },
+    {
+      "id": "jetts:settings:start-recommendations-tips",
+      "name": "Recommendations for tips, shortcuts, new apps, and more on Start",
+      "category": "Privacy",
+      "description": "Recommendations for tips, shortcuts, new apps, and more on Start"
+    },
+    {
+      "id": "jetts:settings:start-account-notifications",
+      "name": "Microsoft account-related notifications on Start",
+      "category": "Quality of life",
+      "description": "Microsoft account-related notifications on Start"
+    },
+    {
+      "id": "jetts:settings:one-drive",
+      "name": "OneDrive",
+      "category": "Apps",
+      "description": "OneDrive"
+    },
+    {
+      "id": "jetts:settings:storage-sense",
+      "name": "Storage Sense",
+      "category": "Performance",
+      "description": "Storage Sense"
+    },
+    {
+      "id": "jetts:settings:hibernation",
+      "name": "Hibernation",
+      "category": "Other",
+      "description": "Hibernation"
+    },
+    {
+      "id": "jetts:settings:win32-long-paths-support",
+      "name": "Windows 260 character paths support limit",
+      "category": "Quality of life",
+      "description": "Windows 260 character paths support limit"
+    },
+    {
+      "id": "jetts:settings:b-so-d-stop-error",
+      "name": "Stop error code when BSoD occurs",
+      "category": "Other",
+      "description": "Stop error code when BSoD occurs"
+    },
+    {
+      "id": "jetts:settings:admin-approval-mode",
+      "name": "The User Account Control (UAC) behavior",
+      "category": "Other",
+      "description": "The User Account Control (UAC) behavior"
+    },
+    {
+      "id": "jetts:settings:delivery-optimization",
+      "name": "Delivery Optimization",
+      "category": "Network",
+      "description": "Delivery Optimization"
+    },
+    {
+      "id": "jetts:settings:windows-manage-default-printer",
+      "name": "Windows manages my default printer",
+      "category": "Quality of life",
+      "description": "Windows manages my default printer"
+    },
+    {
+      "id": "jetts:settings:windows-features",
+      "name": "Windows features",
+      "category": "Apps",
+      "description": "Windows features"
+    },
+    {
+      "id": "jetts:settings:windows-capabilities",
+      "name": "Optional features",
+      "category": "Apps",
+      "description": "Optional features"
+    },
+    {
+      "id": "jetts:settings:update-microsoft-products",
+      "name": "Receive updates for other Microsoft products",
+      "category": "Other",
+      "description": "Receive updates for other Microsoft products"
+    },
+    {
+      "id": "jetts:settings:restart-notification",
+      "name": "Notification when your PC requires a restart to finish updating",
+      "category": "Quality of life",
+      "description": "Notification when your PC requires a restart to finish updating"
+    },
+    {
+      "id": "jetts:settings:restart-device-after-update",
+      "name": "Restart as soon as possible to finish updating",
+      "category": "Other",
+      "description": "Restart as soon as possible to finish updating"
+    },
+    {
+      "id": "jetts:settings:active-hours",
+      "name": "Active hours",
+      "category": "Other",
+      "description": "Active hours"
+    },
+    {
+      "id": "jetts:settings:windows-latest-update",
+      "name": "Windows latest updates",
+      "category": "Quality of life",
+      "description": "Windows latest updates"
+    },
+    {
+      "id": "jetts:settings:power-plan",
+      "name": "Power plan",
+      "category": "Performance",
+      "description": "Power plan"
+    },
+    {
+      "id": "jetts:settings:network-adapters-save-power",
+      "name": "Network adapters power management",
+      "category": "Performance",
+      "description": "Network adapters power management"
+    },
+    {
+      "id": "jetts:settings:input-method",
+      "name": "Override for default input method",
+      "category": "Other",
+      "description": "Override for default input method"
+    },
+    {
+      "id": "jetts:settings:set-user-shell-folder-location",
+      "name": "Change User folders location",
+      "category": "Privacy",
+      "description": "Change User folders location"
+    },
+    {
+      "id": "jetts:settings:win-prt-scr-folder",
+      "name": "The location to save screenshots when pressing Windows+PrtScr or using Windows+Shift+S",
+      "category": "Privacy",
+      "description": "The location to save screenshots when pressing Windows+PrtScr or using Windows+Shift+S"
+    },
+    {
+      "id": "jetts:settings:recommended-troubleshooting",
+      "name": "Recommended troubleshooter preferences",
+      "category": "Privacy",
+      "description": "Recommended troubleshooter preferences"
+    },
+    {
+      "id": "jetts:settings:reserved-storage",
+      "name": "Reserved storage",
+      "category": "Performance",
+      "description": "Reserved storage"
+    },
+    {
+      "id": "jetts:settings:f1-help-page",
+      "name": "Help look up via F1",
+      "category": "Other",
+      "description": "Help look up via F1"
+    },
+    {
+      "id": "jetts:settings:num-lock",
+      "name": "Num Lock at startup",
+      "category": "Other",
+      "description": "Num Lock at startup"
+    },
+    {
+      "id": "jetts:settings:caps-lock",
+      "name": "Caps Lock",
+      "category": "Other",
+      "description": "Caps Lock"
+    },
+    {
+      "id": "jetts:settings:sticky-shift",
+      "name": "The shortcut to start Sticky Keys",
+      "category": "Other",
+      "description": "The shortcut to start Sticky Keys"
+    },
+    {
+      "id": "jetts:settings:autoplay",
+      "name": "AutoPlay for all media and devices",
+      "category": "Other",
+      "description": "AutoPlay for all media and devices"
+    },
+    {
+      "id": "jetts:settings:thumbnail-cache-removal",
+      "name": "Thumbnail cache removal",
+      "category": "Performance",
+      "description": "Thumbnail cache removal"
+    },
+    {
+      "id": "jetts:settings:save-restartable-apps",
+      "name": "Restart apps after signing in",
+      "category": "Other",
+      "description": "Restart apps after signing in"
+    },
+    {
+      "id": "jetts:settings:restore-previous-folders",
+      "name": "Restore previous folder windows at logon",
+      "category": "Quality of life",
+      "description": "Restore previous folder windows at logon"
+    },
+    {
+      "id": "jetts:settings:set-association",
+      "name": "Register app, calculate hash, and associate with an extension with the \"How do you want to open this\" pop-up hidden",
+      "category": "Other",
+      "description": "Register app, calculate hash, and associate with an extension with the \"How do you want to open this\" pop-up hidden"
+    },
+    {
+      "id": "jetts:settings:export-associations",
+      "name": "Export all Windows associations",
+      "category": "Quality of life",
+      "description": "Export all Windows associations"
+    },
+    {
+      "id": "jetts:settings:import-associations",
+      "name": "Import all Windows associations",
+      "category": "Quality of life",
+      "description": "Import all Windows associations"
+    },
+    {
+      "id": "jetts:settings:default-terminal-app",
+      "name": "Default terminal app",
+      "category": "Other",
+      "description": "Default terminal app"
+    },
+    {
+      "id": "jetts:settings:install-vc-redist",
+      "name": "Install the latest Microsoft Visual C++ Redistributable Packages 2017—2026 (x86/x64)",
+      "category": "Other",
+      "description": "Install the latest Microsoft Visual C++ Redistributable Packages 2017—2026 (x86/x64)"
+    },
+    {
+      "id": "jetts:settings:install-dot-net-runtimes",
+      "name": "Install the latest .NET Desktop Runtime 8, 9, 10",
+      "category": "Other",
+      "description": "Install the latest .NET Desktop Runtime 8, 9, 10"
+    },
+    {
+      "id": "jetts:settings:prevent-edge-shortcut-creation",
+      "name": "Desktop shortcut creation upon Microsoft Edge update",
+      "category": "Apps",
+      "description": "Desktop shortcut creation upon Microsoft Edge update"
+    },
+    {
+      "id": "jetts:settings:registry-backup",
+      "name": "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create a RegIdleBackup in the Task Scheduler task to manage subsequent backups",
+      "category": "Quality of life",
+      "description": "Back up the system registry to %SystemRoot%\\System32\\config\\RegBack folder when PC restarts and create a RegIdleBackup in the Task Scheduler task to manage subsequent backups"
+    },
+    {
+      "id": "jetts:settings:windows-ai",
+      "name": "Configure Windows AI",
+      "category": "Quality of life",
+      "description": "Configure Windows AI"
+    },
+    {
+      "id": "jetts:settings:install-wsl",
+      "name": "Windows Subsystem for Linux (WSL)",
+      "category": "Quality of life",
+      "description": "Windows Subsystem for Linux (WSL)"
+    },
+    {
+      "id": "jetts:settings:uninstall-uwp-apps",
+      "name": "Uninstall UWP apps",
+      "category": "Other",
+      "description": "Uninstall UWP apps"
+    },
+    {
+      "id": "jetts:settings:xbox-game-bar",
+      "name": "XBOX Game Bar",
+      "category": "Gaming",
+      "description": "XBOX Game Bar"
+    },
+    {
+      "id": "jetts:settings:xbox-game-tips",
+      "name": "XBOX Game Bar tips",
+      "category": "Gaming",
+      "description": "XBOX Game Bar tips"
+    },
+    {
+      "id": "jetts:settings:gpu-scheduling",
+      "name": "Hardware-accelerated GPU scheduling",
+      "category": "Gaming",
+      "description": "Hardware-accelerated GPU scheduling"
+    },
+    {
+      "id": "jetts:settings:cleanup-task",
+      "name": "The \"Windows Cleanup\" scheduled task for cleaning up Windows unused files and updates",
+      "category": "Performance",
+      "description": "The \"Windows Cleanup\" scheduled task for cleaning up Windows unused files and updates"
+    },
+    {
+      "id": "jetts:settings:software-distribution-task",
+      "name": "The \"SoftwareDistribution\" scheduled task for cleaning up the %SystemRoot%\\SoftwareDistribution\\Download folder",
+      "category": "Apps",
+      "description": "The \"SoftwareDistribution\" scheduled task for cleaning up the %SystemRoot%\\SoftwareDistribution\\Download folder"
+    },
+    {
+      "id": "jetts:settings:temp-task",
+      "name": "The \"Temp\" scheduled task for cleaning up the %TEMP% folder",
+      "category": "Performance",
+      "description": "The \"Temp\" scheduled task for cleaning up the %TEMP% folder"
+    },
+    {
+      "id": "jetts:settings:network-protection",
+      "name": "Microsoft Defender Exploit Guard network protection",
+      "category": "Security",
+      "description": "Microsoft Defender Exploit Guard network protection"
+    },
+    {
+      "id": "jetts:settings:pu-apps-detection",
+      "name": "Detection for potentially unwanted applications",
+      "category": "Security",
+      "description": "Detection for potentially unwanted applications"
+    },
+    {
+      "id": "jetts:settings:defender-sandbox",
+      "name": "Sandboxing for Microsoft Defender",
+      "category": "Security",
+      "description": "Sandboxing for Microsoft Defender"
+    },
+    {
+      "id": "jetts:settings:event-viewer-custom-view",
+      "name": "\"Process Creation\" Event Viewer custom view",
+      "category": "Security",
+      "description": "\"Process Creation\" Event Viewer custom view"
+    },
+    {
+      "id": "jetts:settings:apps-smart-screen",
+      "name": "Microsoft Defender SmartScreen",
+      "category": "Security",
+      "description": "Microsoft Defender SmartScreen"
+    },
+    {
+      "id": "jetts:settings:save-zone-information",
+      "name": "The Attachment Manager",
+      "category": "Security",
+      "description": "The Attachment Manager"
+    },
+    {
+      "id": "jetts:settings:windows-sandbox",
+      "name": "Windows Sandbox",
+      "category": "Security",
+      "description": "Windows Sandbox"
+    },
+    {
+      "id": "jetts:settings:dn-sover-https",
+      "name": "Configure DNS using DNS-over-HTTPS",
+      "category": "Security",
+      "description": "Configure DNS using DNS-over-HTTPS"
+    },
+    {
+      "id": "jetts:settings:local-security-authority",
+      "name": "Local Security Authority protection",
+      "category": "Security",
+      "description": "Local Security Authority protection"
+    },
+    {
+      "id": "jetts:settings:msi-extract-context",
+      "name": "The \"Extract all\" item in the Windows Installer (.msi) context menu",
+      "category": "Quality of life",
+      "description": "The \"Extract all\" item in the Windows Installer (.msi) context menu"
+    },
+    {
+      "id": "jetts:settings:cab-install-context",
+      "name": "The \"Install\" item for the Cabinet (.cab) filenames extensions context menu",
+      "category": "Quality of life",
+      "description": "The \"Install\" item for the Cabinet (.cab) filenames extensions context menu"
+    },
+    {
+      "id": "jetts:settings:use-store-open-with",
+      "name": "The \"Look for an app in the Microsoft Store\" item in the \"Open with\" dialog",
+      "category": "Quality of life",
+      "description": "The \"Look for an app in the Microsoft Store\" item in the \"Open with\" dialog"
+    },
+    {
+      "id": "jetts:settings:open-windows-terminal-admin-context",
+      "name": "Open Windows Terminal in context menu as administrator",
+      "category": "Quality of life",
+      "description": "Open Windows Terminal in context menu as administrator"
+    },
+    {
+      "id": "jetts:settings:scan-registry-policies",
+      "name": "Scan the Windows registry and display all policies (even created manually) in the Local Group Policy Editor snap-in (gpedit.msc)",
+      "category": "Security",
+      "description": "Scan the Windows registry and display all policies (even created manually) in the Local Group Policy Editor snap-in (gpedit.msc)"
+    }
+  ]
+}
