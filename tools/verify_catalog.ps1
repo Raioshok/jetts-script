@@ -4,7 +4,7 @@ Import-Module (Join-Path $PSScriptRoot '..\Jetts.Core.psm1') -Force
 $native = @(Get-JettsCatalog)
 $actions = @((Get-Content (Join-Path $PSScriptRoot '..\catalog\actions.json') -Raw -Encoding UTF8 | ConvertFrom-Json).actions)
 $builtInCount = @($native | Where-Object Kind -notin @('WinUtilNative','SophiaNative')).Count
-if ($native.Count -ne 270 -or $builtInCount -ne 83) { throw "Expected 270 callable actions (83 built in); got $($native.Count) ($builtInCount built in)." }
+if ($native.Count -ne 297 -or $builtInCount -ne 110) { throw "Expected 297 callable actions (110 built in); got $($native.Count) ($builtInCount built in)." }
 foreach ($item in ($native | Where-Object Kind -eq Registry)) {
     if (-not @($item.Entries).Count) { throw "Registry action has no entries: $($item.Id)" }
     foreach ($entry in $item.Entries) {

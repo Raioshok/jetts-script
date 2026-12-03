@@ -70,6 +70,19 @@ function Get-JettsCatalog {
         [pscustomobject]@{ Id='network-reset'; Name='Reset Winsock and TCP/IP'; Category='Repair'; Risk='Medium'; Admin=$true; Kind='Command'; Detail='Repair a broken network stack. VPN and custom network settings may need setting up again. Restart required.'; Path=''; Value=''; Data=0; Type=''; Target='NetworkReset' }
         [pscustomobject]@{ Id='defender-scan'; Name='Run Microsoft Defender quick scan'; Category='Maintenance'; Risk='None'; Admin=$true; Kind='Command'; Detail='Scan common malware locations with Microsoft Defender.'; Path=''; Value=''; Data=0; Type=''; Target='DefenderScan' }
         [pscustomobject]@{ Id='sudo'; Name='Enable sudo for Windows'; Category='Quality of life'; Risk='Medium'; Admin=$true; Kind='Command'; Detail='Allow "sudo <command>" to elevate in the same console (inline mode). Requires Windows 11 24H2 or newer. Reset turns it off.'; Path=''; Value=''; Data=0; Type=''; Target='Sudo' }
+        # Tron (bmrf/tron) maintenance stages, reimplemented with built-in Windows tools only.
+        [pscustomobject]@{ Id='ngen-queue'; Name='Compile queued .NET code'; Category='Performance'; Risk='Low'; Admin=$true; Kind='Command'; Detail='Run .NET Framework ngen executeQueuedItems so .NET apps start faster after updates. Can take several minutes.'; Path=''; Value=''; Data=0; Type=''; Target='NgenQueue' }
+        [pscustomobject]@{ Id='pagefile-auto'; Name='Let Windows manage the page file'; Category='Repair'; Risk='Low'; Admin=$true; Kind='Command'; Detail='Restore automatic page file sizing, undoing manual sizes set by other tweakers. Restart required.'; Path=''; Value=''; Data=0; Type=''; Target='PagefileAuto' }
+        [pscustomobject]@{ Id='disk-scan'; Name='Scan system drive for errors'; Category='Diagnostics'; Risk='None'; Admin=$true; Kind='Command'; Detail='Run an online, read-only file system scan of the system drive (Repair-Volume -Scan). Fixes are scheduled only if you run chkdsk yourself.'; Path=''; Value=''; Data=0; Type=''; Target='DiskScan' }
+        [pscustomobject]@{ Id='cert-cache'; Name='Clear certificate URL cache'; Category='Maintenance'; Risk='Low'; Admin=$true; Kind='Command'; Detail='Delete cached certificate revocation lists and downloads (certutil -URLcache). Windows downloads them again when needed.'; Path=''; Value=''; Data=0; Type=''; Target='CertCacheClear' }
+        [pscustomobject]@{ Id='wininet-clear'; Name='Clear Internet Options browsing data'; Category='Maintenance'; Risk='Medium'; Admin=$false; Kind='Command'; Detail='Delete the WinINet cache, cookies, history and form data used by Internet Options and older apps. Signs you out of sites in those apps. Edge, Chrome and Firefox are not affected.'; Path=''; Value=''; Data=0; Type=''; Target='WinInetClear' }
+        [pscustomobject]@{ Id='clear-event-logs'; Name='Back up and clear event logs'; Category='Maintenance'; Risk='Medium'; Admin=$true; Kind='Command'; Detail='Export every non-empty event log to the reports folder, then clear only the logs that exported. Reliability Monitor history starts over.'; Path=''; Value=''; Data=0; Type=''; Target='ClearEventLogs' }
+        [pscustomobject]@{ Id='ghost-devices'; Name='Remove disconnected devices'; Category='Maintenance'; Risk='Medium'; Admin=$true; Kind='Command'; Detail='Remove devices that are not connected now (old USB drives, monitors, adapters). They reinstall when plugged in again. Bluetooth devices are kept so pairings survive.'; Path=''; Value=''; Data=0; Type=''; Target='GhostDevices' }
+        [pscustomobject]@{ Id='dedupe-downloads'; Name='Recycle duplicate files in Downloads'; Category='Maintenance'; Risk='Medium'; Admin=$false; Kind='Command'; Detail='Find files in your Downloads folder with identical content, keep the oldest copy and move the rest to the Recycle Bin.'; Path=''; Value=''; Data=0; Type=''; Target='DedupeDownloads' }
+        [pscustomobject]@{ Id='disk-cleanup-all'; Name='Run Disk Cleanup with every category'; Category='Maintenance'; Risk='Medium'; Admin=$true; Kind='Command'; Detail='Tick every Disk Cleanup category, including Windows Update cleanup and previous Windows installations, and run it unattended. You can no longer roll back the last feature update. Can take a long time.'; Path=''; Value=''; Data=0; Type=''; Target='DiskCleanupAll' }
+        [pscustomobject]@{ Id='network-caches'; Name='Clear network caches'; Category='Network'; Risk='Low'; Admin=$true; Kind='Command'; Detail='Flush the DNS, ARP and BranchCache caches. Useful after network or router changes.'; Path=''; Value=''; Data=0; Type=''; Target='NetCaches' }
+        [pscustomobject]@{ Id='nvidia-telemetry'; Name='Turn off NVIDIA telemetry tasks'; Category='Privacy'; Risk='Low'; Admin=$true; Kind='Command'; Detail='Disable the NvTm* and NvProfileUpdater* scheduled tasks installed with NVIDIA drivers. A driver update may turn them on again.'; Path=''; Value=''; Data=0; Type=''; Target='NvidiaTelemetry' }
+        [pscustomobject]@{ Id='oem-bloat'; Name='Uninstall known OEM trialware and adware'; Category='Apps'; Risk='High'; Admin=$true; Kind='Command'; Detail='Silently uninstall programs whose names match a list of known trialware, toolbars and adware (McAfee and Norton scanners, WildTangent games, toolbars, Wajam and similar). Programs without a silent uninstaller are listed, not removed. Has no undo.'; Path=''; Value=''; Data=0; Type=''; Target='OemBloat' }
     )
     $explorerAdvanced = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
     $contentDelivery = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'
@@ -122,7 +135,44 @@ function Get-JettsCatalog {
         (New-JettsRegistryItem -Id 'smb-throttling' -Name 'Turn off SMB bandwidth throttling' -Category 'Network' -Admin -Detail 'Let file copies to network shares use the full link on high-latency connections. Same as Atlas. No effect without network shares.' -Entries @(
             @{ Path='HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name='DisableBandwidthThrottling'; Data=1; Type='DWord'; Default='<Remove>' })),
         (New-JettsRegistryItem -Id 'mouse-hover-time' -Name 'Show hover previews faster' -Category 'Quality of life' -Refresh SignOut -Detail 'Cut the mouse hover delay for taskbar previews and tooltips from 400 ms to 20 ms. Same as Atlas.' -Entries @(
-            @{ Path='HKCU:\Control Panel\Mouse'; Name='MouseHoverTime'; Data='20'; Type='String'; Default='400' }))
+            @{ Path='HKCU:\Control Panel\Mouse'; Name='MouseHoverTime'; Data='20'; Type='String'; Default='400' })),
+        # Forum tweaks below: popular, reversible, but mostly without published measurements; kept out of presets.
+        (New-JettsRegistryItem -Id 'mmcss-responsiveness' -Name 'Reserve less CPU for background tasks' -Category 'Gaming' -Admin -Refresh Restart -Detail 'Set MMCSS SystemResponsiveness to 10 (Windows: 20) so multimedia and game threads get more CPU. Same as Atlas. Small or no measurable gain.' -Entries @(
+            @{ Path='HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile'; Name='SystemResponsiveness'; Data=10; Type='DWord'; Default=20 })),
+        (New-JettsRegistryItem -Id 'network-throttling' -Name 'Turn off multimedia network throttling' -Category 'Network' -Admin -Refresh Restart -Detail 'Stop Windows limiting non-multimedia network packets while audio or video plays. Popular forum tweak with no proven gain in games.' -Entries @(
+            @{ Path='HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile'; Name='NetworkThrottlingIndex'; Data=0xffffffff; Type='DWord'; Default=10 })),
+        (New-JettsRegistryItem -Id 'games-task-priority' -Name 'Raise MMCSS priority for games' -Category 'Gaming' -Admin -Refresh Restart -Detail 'Give the MMCSS "Games" task high scheduling and I/O priority. Only affects games that register with MMCSS. Background apps may get less CPU while gaming.' -Entries @(
+            @{ Path='HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'; Name='Priority'; Data=6; Type='DWord'; Default=2 },
+            @{ Path='HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'; Name='Scheduling Category'; Data='High'; Type='String'; Default='Medium' },
+            @{ Path='HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games'; Name='SFIO Priority'; Data='High'; Type='String'; Default='Normal' })),
+        (New-JettsRegistryItem -Id 'foreground-boost' -Name 'Favor the foreground app' -Category 'Performance' -Admin -Detail 'Set Win32PrioritySeparation to 38: short, variable quanta with a boost for the active window. This is the Windows desktop default; it fixes PCs where another tool changed it.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl'; Name='Win32PrioritySeparation'; Data=38; Type='DWord'; Default=2 })),
+        (New-JettsRegistryItem -Id 'fso-off' -Name 'Turn off fullscreen optimizations' -Category 'Gaming' -Risk 'Medium' -Refresh SignOut -Detail 'Make fullscreen games use true exclusive fullscreen. Can lower latency in some older DirectX 9-11 games; breaks Alt+Tab speed, overlays and HDR in others.' -Entries @(
+            @{ Path='HKCU:\System\GameConfigStore'; Name='GameDVR_FSEBehaviorMode'; Data=2; Type='DWord'; Default='<Remove>' },
+            @{ Path='HKCU:\System\GameConfigStore'; Name='GameDVR_HonorUserFSEBehaviorMode'; Data=1; Type='DWord'; Default='<Remove>' },
+            @{ Path='HKCU:\System\GameConfigStore'; Name='GameDVR_DXGIHonorFSEWindowsCompatible'; Data=1; Type='DWord'; Default='<Remove>' })),
+        (New-JettsRegistryItem -Id 'global-timer-resolution' -Name 'Restore global timer resolution' -Category 'Gaming' -Risk 'Medium' -Admin -Refresh Restart -Detail 'Let one app''s high timer resolution request apply system-wide, as before Windows 11. Can steady frame pacing in some games; laptops use more battery.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\kernel'; Name='GlobalTimerResolutionRequests'; Data=1; Type='DWord'; Default='<Remove>' })),
+        (New-JettsRegistryItem -Id 'ntfs-last-access' -Name 'Stop NTFS last-access updates' -Category 'Performance' -Admin -Refresh Restart -Detail 'Never write a last-access time when files are read. Windows already skips it on most drives; this makes it permanent. Backup tools that use access times stop seeing them.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'; Name='NtfsDisableLastAccessUpdate'; Data=0x80000003; Type='DWord'; Default=0x80000002 })),
+        (New-JettsRegistryItem -Id 'ntfs-8dot3' -Name 'Stop creating 8.3 short file names' -Category 'Performance' -Risk 'Medium' -Admin -Refresh Restart -Detail 'Speed up folders with many files by not creating DOS short names for new files. Very old 16-bit installers and some legacy apps may fail.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'; Name='NtfsDisable8dot3NameCreation'; Data=1; Type='DWord'; Default=2 })),
+        (New-JettsRegistryItem -Id 'paging-executive' -Name 'Keep kernel code in RAM' -Category 'Performance' -Admin -Refresh Restart -Detail 'Stop Windows paging kernel and driver code to disk. Only useful on PCs that run low on memory; uses a little more RAM.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management'; Name='DisablePagingExecutive'; Data=1; Type='DWord'; Default=0 })),
+        (New-JettsRegistryItem -Id 'svchost-grouping' -Name 'Group services into fewer processes' -Category 'Performance' -Risk 'Medium' -Admin -Refresh Restart -Detail 'Run about 20 svchost processes instead of about 70. Saves memory; a crash in one service can take down others in the same group.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control'; Name='SvcHostSplitThresholdInKB'; Data=0xffffffff; Type='DWord'; Default=3670016 })),
+        (New-JettsRegistryItem -Id 'boost-mode-setting' -Name 'Show processor boost mode in power options' -Category 'Power' -Admin -Detail 'Unhide "Processor performance boost mode" in Advanced power settings so you can pick how the CPU turbo boosts. Changes nothing until you set it.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-82be-4824-96c1-47b60b740d00\be337238-0d82-4146-a960-4f3749d470c7'; Name='Attributes'; Data=2; Type='DWord'; Default=1 })),
+        (New-JettsRegistryItem -Id 'fast-shutdown' -Name 'Shut down services faster' -Category 'Performance' -Risk 'Medium' -Admin -Refresh Restart -Detail 'Wait 2 seconds (Windows: 5) for services to stop at shutdown. Same as Atlas. A slow service may be killed before it saves its data.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control'; Name='WaitToKillServiceTimeout'; Data='2000'; Type='String'; Default='5000' })),
+        (New-JettsRegistryItem -Id 'auto-maintenance' -Name 'Turn off Automatic Maintenance' -Category 'Performance' -Risk 'Medium' -Admin -Detail 'Stop Windows running maintenance tasks when idle or waking the PC for them. Drive optimization (TRIM), update cleanup and Defender scans stop running on their own.' -Entries @(
+            @{ Path='HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance'; Name='MaintenanceDisabled'; Data=1; Type='DWord'; Default='<Remove>' })),
+        (New-JettsRegistryItem -Id 'cpu-mitigations' -Name 'Turn off Spectre and Meltdown mitigations' -Category 'Performance' -Risk 'High' -Admin -Refresh Restart -Detail 'Can speed up older Intel CPUs in I/O and system-call heavy work. Lets malicious code, including in web pages, read other programs'' memory. Same as Atlas''s optional toggle. Not for shared or work PCs.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management'; Name='FeatureSettingsOverride'; Data=3; Type='DWord'; Default='<Remove>' },
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management'; Name='FeatureSettingsOverrideMask'; Data=3; Type='DWord'; Default='<Remove>' })),
+        (New-JettsRegistryItem -Id 'defender-cloud-off' -Name 'Turn off Defender cloud reporting' -Category 'Privacy' -Risk 'High' -Admin -Detail 'Stop Microsoft Defender sending reports and file samples to Microsoft, as Tron does. New malware is caught later or not at all. Ignored while Tamper Protection is on.' -Entries @(
+            @{ Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet'; Name='SpynetReporting'; Data=0; Type='DWord'; Default='<Remove>' },
+            @{ Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet'; Name='SubmitSamplesConsent'; Data=2; Type='DWord'; Default='<Remove>' }))
     )
     # Windows defaults used by the Reset variant of the single-value registry actions.
     $defaults = @{
@@ -497,6 +547,93 @@ function Invoke-JettsApplyCore {
                     if ($LASTEXITCODE -ne 0) { throw "sudo config failed with code $LASTEXITCODE" }
                     $label = if ($Variant -eq 'Reset') { 'Reset' } else { 'Applied' }
                     return [pscustomobject]@{ Id=$Id; Result=$label; Detail="sudo mode: $mode"; Reversible=$false }
+                }
+                'NgenQueue' {
+                    $fw = if ([Environment]::Is64BitOperatingSystem) { 'Framework64' } else { 'Framework' }
+                    $dir = Get-ChildItem -LiteralPath (Join-Path $env:SystemRoot "Microsoft.NET\$fw") -Filter 'v4*' -Directory -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1
+                    $ngen = if ($dir) { Join-Path $dir.FullName 'ngen.exe' }
+                    if (-not $ngen -or -not (Test-Path -LiteralPath $ngen)) { throw '.NET Framework 4 ngen.exe not found.' }
+                    & $ngen executeQueuedItems /nologo | Out-Null
+                    if ($LASTEXITCODE -ne 0) { throw "ngen failed with code $LASTEXITCODE" }
+                }
+                'PagefileAuto' {
+                    $cs = Get-CimInstance Win32_ComputerSystem
+                    if ($cs.AutomaticManagedPagefile) { return [pscustomobject]@{ Id=$Id; Result='Unchanged'; Detail='The page file is already managed by Windows.'; Reversible=$false } }
+                    Set-CimInstance -InputObject $cs -Property @{ AutomaticManagedPagefile=$true } -ErrorAction Stop
+                    return [pscustomobject]@{ Id=$Id; Result='Completed'; Detail='Windows now manages the page file. Restart to finish.'; Reversible=$false; Refresh='Restart' }
+                }
+                'DiskScan' {
+                    $result = Repair-Volume -DriveLetter $env:SystemDrive.Substring(0,1) -Scan -ErrorAction Stop
+                    return [pscustomobject]@{ Id=$Id; Result='Completed'; Detail="Scan result for ${env:SystemDrive}: $result"; Reversible=$false }
+                }
+                'CertCacheClear' { & certutil.exe -URLcache * delete | Out-Null; if ($LASTEXITCODE -ne 0) { throw "certutil failed: $LASTEXITCODE" } }
+                'WinInetClear' { Start-Process rundll32.exe -ArgumentList 'inetcpl.cpl,ClearMyTracksByProcess 4351' -Wait }
+                'ClearEventLogs' {
+                    $folder = Join-Path $reportDir "eventlogs-$stamp"
+                    New-Item -ItemType Directory -Path $folder -Force | Out-Null
+                    $cleared = 0; $failed = 0
+                    foreach ($log in @(Get-WinEvent -ListLog * -ErrorAction SilentlyContinue | Where-Object { $_.RecordCount -gt 0 })) {
+                        $file = Join-Path $folder (($log.LogName -replace '[\\/:*?"<>|]', '_') + '.evtx')
+                        & wevtutil.exe epl $log.LogName $file 2>$null
+                        # Clear only logs that were saved, so nothing is lost.
+                        if ($LASTEXITCODE -eq 0) { & wevtutil.exe cl $log.LogName 2>$null; if ($LASTEXITCODE -eq 0) { $cleared++ } else { $failed++ } } else { $failed++ }
+                    }
+                    return [pscustomobject]@{ Id=$Id; Result='Completed'; Detail="Cleared $cleared log(s), $failed skipped. Backups: $folder"; Reversible=$false }
+                }
+                'GhostDevices' {
+                    $ghosts = @(Get-PnpDevice -ErrorAction Stop | Where-Object { -not $_.Present -and $_.Class -ne 'Bluetooth' -and $_.InstanceId -notlike 'BTH*' })
+                    $removed = 0
+                    foreach ($device in $ghosts) { & pnputil.exe /remove-device $device.InstanceId | Out-Null; if ($LASTEXITCODE -eq 0) { $removed++ } }
+                    return [pscustomobject]@{ Id=$Id; Result='Completed'; Detail="Removed $removed of $($ghosts.Count) disconnected device(s)."; Reversible=$false }
+                }
+                'DedupeDownloads' {
+                    $downloads = (New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path
+                    Add-Type -AssemblyName Microsoft.VisualBasic
+                    $recycled = 0; $bytes = 0
+                    $sameSize = Get-ChildItem -LiteralPath $downloads -File -Recurse -Force -ErrorAction SilentlyContinue | Where-Object Length -gt 0 | Group-Object Length | Where-Object Count -gt 1
+                    foreach ($group in $sameSize) {
+                        foreach ($dupes in ($group.Group | Group-Object { (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash } | Where-Object Count -gt 1)) {
+                            foreach ($file in ($dupes.Group | Sort-Object CreationTime | Select-Object -Skip 1)) {
+                                [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($file.FullName, 'OnlyErrorDialogs', 'SendToRecycleBin')
+                                $recycled++; $bytes += $file.Length
+                            }
+                        }
+                    }
+                    return [pscustomobject]@{ Id=$Id; Result='Completed'; Detail=('Moved {0} duplicate(s), {1:N0} MB, to the Recycle Bin.' -f $recycled, ($bytes / 1MB)); Reversible=$false }
+                }
+                'DiskCleanupAll' {
+                    foreach ($key in Get-ChildItem -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches') {
+                        New-ItemProperty -LiteralPath $key.PSPath -Name 'StateFlags0100' -PropertyType DWord -Value 2 -Force | Out-Null
+                    }
+                    Start-Process cleanmgr.exe -ArgumentList '/sagerun:100' -Wait
+                }
+                'NetCaches' {
+                    & ipconfig.exe /flushdns | Out-Null
+                    & netsh.exe interface ip delete arpcache | Out-Null
+                    # BranchCache is missing on some editions; its failure is not an error.
+                    & netsh.exe branchcache flush 2>$null | Out-Null
+                }
+                'NvidiaTelemetry' {
+                    $tasks = @(Get-ScheduledTask -TaskName 'NvTm*','NvProfileUpdater*' -ErrorAction SilentlyContinue)
+                    $tasks | Disable-ScheduledTask -ErrorAction Stop | Out-Null
+                    return [pscustomobject]@{ Id=$Id; Result='Completed'; Detail="Disabled $($tasks.Count) NVIDIA telemetry task(s)."; Reversible=$false }
+                }
+                'OemBloat' {
+                    $patterns = @('McAfee Security Scan*','McAfee WebAdvisor*','Norton Security Scan*','Norton Internet*','AVG*TuneUp*','WildTangent*','*Toolbar*','Bing Bar*','Wajam*','Raptr*','Soluto*','Conduit*','Babylon*','Ask.com*','Amazon Assistant*','Booking.com*','Shopper*','Dropbox Promotion*','HP JumpStart*','Dell Customer Connect*','Acer Care Center*','Free Download Manager*')
+                    $keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+                    $apps = @(Get-ItemProperty -Path $keys -ErrorAction SilentlyContinue | Where-Object { $n = $_.PSObject.Properties['DisplayName']; $n -and @($patterns | Where-Object { $n.Value -like $_ }).Count })
+                    $removed = @(); $manual = @()
+                    foreach ($app in $apps) {
+                        $quiet = $app.PSObject.Properties['QuietUninstallString']
+                        if ($app.PSChildName -match '^\{[0-9A-Fa-f-]{36}\}$' -and $app.PSObject.Properties['WindowsInstaller'] -and $app.WindowsInstaller -eq 1) {
+                            $p = Start-Process msiexec.exe -ArgumentList "/x $($app.PSChildName) /qn /norestart" -Wait -PassThru
+                        } elseif ($quiet -and $quiet.Value) {
+                            $p = Start-Process cmd.exe -ArgumentList '/c', $quiet.Value -Wait -PassThru
+                        } else { $manual += $app.DisplayName; continue }
+                        if ($p.ExitCode -in 0,1605,3010) { $removed += $app.DisplayName } else { $manual += "$($app.DisplayName) (code $($p.ExitCode))" }
+                    }
+                    $detail = if ($apps.Count) { "Removed: $(if ($removed) { $removed -join ', ' } else { 'none' }). Remove yourself: $(if ($manual) { $manual -join ', ' } else { 'none' })." } else { 'No known trialware or adware found.' }
+                    return [pscustomobject]@{ Id=$Id; Result='Completed'; Detail=$detail; Reversible=$false }
                 }
                 default { throw "Unsupported command: $($Item.Target)" }
             }
