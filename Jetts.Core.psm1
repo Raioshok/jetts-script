@@ -114,7 +114,15 @@ function Get-JettsCatalog {
         (New-JettsRegistryItem -Id 'power-throttling' -Name 'Turn off power throttling' -Category 'Performance' -Risk 'Medium' -Admin -Refresh Restart -Detail 'Stop Windows putting background apps into efficiency mode. Helps background renders and downloads; laptops use more battery.' -Entries @(
             @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling'; Name='PowerThrottlingOff'; Data=1; Type='DWord'; Default='<Remove>' })),
         (New-JettsRegistryItem -Id 'fast-startup' -Name 'Disable Fast Startup' -Category 'Power' -Risk 'Medium' -Admin -Refresh Restart -Detail 'Make Shut down a full shutdown. Helps with dual boot, driver and update issues; cold boots get a little slower.' -Entries @(
-            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power'; Name='HiberbootEnabled'; Data=0; Type='DWord'; Default=1 }))
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power'; Name='HiberbootEnabled'; Data=0; Type='DWord'; Default=1 })),
+        (New-JettsRegistryItem -Id 'memory-integrity' -Name 'Turn off Memory Integrity' -Category 'Gaming' -Risk 'High' -Admin -Refresh Restart -Detail 'Microsoft-documented gaming tweak: stops Hypervisor-protected Code Integrity, which can cost frames on some PCs. Kernel memory loses protection against injected code and unsigned drivers. Has no effect if enabled with UEFI lock. Turn it back on when you are not gaming.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity'; Name='Enabled'; Data=0; Type='DWord'; Default=1 })),
+        (New-JettsRegistryItem -Id 'disable-fth' -Name 'Turn off Fault Tolerant Heap' -Category 'Performance' -Admin -Refresh Restart -Detail 'Stop Windows slowing down apps that crashed before with heap mitigations. Same as Atlas. Buggy apps may crash more often instead of running slower.' -Entries @(
+            @{ Path='HKLM:\SOFTWARE\Microsoft\FTH'; Name='Enabled'; Data=0; Type='DWord'; Default=1 })),
+        (New-JettsRegistryItem -Id 'smb-throttling' -Name 'Turn off SMB bandwidth throttling' -Category 'Network' -Admin -Detail 'Let file copies to network shares use the full link on high-latency connections. Same as Atlas. No effect without network shares.' -Entries @(
+            @{ Path='HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters'; Name='DisableBandwidthThrottling'; Data=1; Type='DWord'; Default='<Remove>' })),
+        (New-JettsRegistryItem -Id 'mouse-hover-time' -Name 'Show hover previews faster' -Category 'Quality of life' -Refresh SignOut -Detail 'Cut the mouse hover delay for taskbar previews and tooltips from 400 ms to 20 ms. Same as Atlas.' -Entries @(
+            @{ Path='HKCU:\Control Panel\Mouse'; Name='MouseHoverTime'; Data='20'; Type='String'; Default='400' }))
     )
     # Windows defaults used by the Reset variant of the single-value registry actions.
     $defaults = @{

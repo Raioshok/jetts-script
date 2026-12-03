@@ -21,7 +21,7 @@ Import-Module (Join-Path $PSScriptRoot 'Jetts.Core.psm1') -Force
 
 $script:Presets = @{
     Balanced = @('transparency','tips','suggestions','tailored')
-    Performance = @('transparency','animations','taskbar-animations','tips','suggestions','tailored','high-performance','startup-delay','windowed-games')
+    Performance = @('transparency','animations','taskbar-animations','tips','suggestions','tailored','high-performance','startup-delay','windowed-games','power-throttling','menu-delay','mouse-hover-time','disable-fth')
     QualityOfLife = @('file-extensions','explorer-thispc','end-task','classic-context-menu','clipboard-history','title-full-path','alt-tab-tabs','snap-flyout','web-search','lockscreen-tips')
 }
 

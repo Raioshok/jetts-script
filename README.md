@@ -1,6 +1,6 @@
 # Jetts Optimizer
 
-Jetts is a self-contained Windows optimizer with 266 individual actions for quality of life, privacy, performance, power, maintenance, repair, diagnostics, and apps. Each action has a preview and risk label. Nothing changes until you apply an action.
+Jetts is a self-contained Windows optimizer with 270 individual actions for quality of life, privacy, performance, power, maintenance, repair, diagnostics, and apps. Each action has a preview and risk label. Nothing changes until you apply an action.
 
 ## Quick start
 
