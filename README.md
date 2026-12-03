@@ -22,7 +22,7 @@ It downloads the latest release, checks it against the SHA-256 that GitHub publi
 
 Add `-PatchBuild` to that line for Windows 11 22H2 or Windows 10 2004–21H2 (see [Atlas installer](#atlas-installer)).
 
-Then: pick actions with the checkboxes (or a preset), click **Preview selected** to see exactly what changes, and **Apply selected**. **Undo latest** and **Undo history...** restore registry, service, DNS and power changes.
+Then: pick actions with the checkboxes (or a preset), click **Preview selected** to see exactly what changes, and **Apply selected**. **Undo latest** and **Undo history...** restore registry, service, DNS and power changes. The **Hardware & BIOS** tab reads your CPU, memory, graphics card and firmware and lists BIOS settings worth changing (XMP/EXPO, Resizable BAR, BIOS updates, PBO); Jetts cannot change firmware settings itself.
 
 ## Run manually
 

@@ -57,4 +57,11 @@ $workspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
     }
 } $workspaceRoot
 
+# Memory part-number decoder: rated speed from common kits, $null for unknown parts.
+$ramCases = @{ 'F4-3200C16D-32GVK'=3200; 'F5-6000J3038F16GX2'=6000; 'CMK32GX4M2E3200C16'=3200; 'CMH32GX5M2B6000C30'=6000; 'KF432C16BB/16'=3200; 'HX426C19S8/16'=2666; 'KF560C36BBE-16'=6000; 'BL2K16G32C16U4B'=3200; 'CP2K16G60C30U5B'=6000; 'TF3D416G3200HC16F'=3200; 'M378A1K43EB2-CWE'=$null }
+foreach ($case in $ramCases.GetEnumerator()) {
+    $got = & (Get-Module Jetts.Core) { param($p) Get-JettsRamRating $p } $case.Key
+    if ($got -ne $case.Value) { throw "RAM rating for $($case.Key): expected $($case.Value), got $got" }
+}
+
 "Verified $($native.Count) Jetts actions ($builtInCount built in), 187 embedded actions, and their packaged functions."

@@ -737,6 +737,139 @@ function Undo-JettsBackup {
     return $result
 }
 
+function Get-JettsRamRating([string]$PartNumber) {
+    # Decodes the rated (XMP/EXPO) speed that memory makers print in the part number; $null when unknown.
+    $p = $PartNumber.Trim().ToUpperInvariant()
+    $codes = @{ 21=2133; 24=2400; 26=2666; 28=2800; 29=2933; 30=3000; 32=3200; 34=3466; 36=3600; 37=3733; 40=4000; 44=4400; 46=4600; 48=4800; 52=5200; 56=5600; 60=6000; 62=6200; 64=6400; 66=6600; 68=6800; 72=7200; 76=7600; 80=8000 }
+    $full = $null; $code = $null
+    if ($p -match '^F[45]-(\d{4})[A-Z]') { $full = $Matches[1] }                          # G.Skill  F4-3200C16D-32GVK, F5-6000J3038F16GX2
+    elseif ($p -match '^CM[A-Z0-9]*X[45]M\d[A-Z]?(\d{4})C') { $full = $Matches[1] }      # Corsair  CMK32GX4M2E3200C16, CMH32GX5M2B6000C30
+    elseif ($p -match '^(KF|HX)[45](\d{2})C') { $code = $Matches[2] }                     # Kingston KF432C16BB/16, HX426C19S8/16, KF560C36BBE-16
+    elseif ($p -match '^(BL|CP|CT)\d*K?\d+G(\d{2})C') { $code = $Matches[2] }             # Crucial  BL2K16G32C16U4B, CP2K16G60C30U5B
+    elseif ($p -match '(\d{4})H?C\d{2}') { $full = $Matches[1] }                          # TeamGroup TF3D416G3200HC16F and similar
+    if ($full -and [int]$full -ge 2133 -and [int]$full -le 9600) { return [int]$full }
+    if ($code -and $codes.ContainsKey([int]$code)) { return $codes[[int]$code] }
+    return $null
+}
+
+function Get-JettsOemBiosSettings {
+    # Reads real firmware settings on Dell, HP and Lenovo PCs through their WMI providers; consumer boards have none.
+    $pattern = 'Virtuali|VT-?x|VT-?d|SVM|Secure ?Boot|Boot ?Mode|Legacy|CSM|Turbo|Hyper|Thread|C-?State|Boost|Performance|Thermal|Power|Above ?4G|Resizable|TPM|Memory'
+    $rows = @()
+    try { $rows = @(Get-CimInstance -Namespace 'root\wmi' -ClassName Lenovo_BiosSetting -ErrorAction Stop | Where-Object { $_.CurrentSetting } | ForEach-Object { $n, $v = ($_.CurrentSetting -split '[,;]')[0..1]; [pscustomobject]@{ Name=$n; Value=$v } }) } catch { }
+    if (-not $rows) { try { $rows = @(Get-CimInstance -Namespace 'root\HP\InstrumentedBIOS' -ClassName HP_BIOSEnumeration -ErrorAction Stop | ForEach-Object { [pscustomobject]@{ Name=$_.Name; Value=$(foreach ($n in 'CurrentValue','Value') { if ($_.PSObject.Properties[$n] -and $_.$n) { $_.$n; break } }) } }) } catch { } }
+    if (-not $rows) { try { $rows = @(Get-CimInstance -Namespace 'root\dcim\sysman\biosattributes' -ClassName EnumerationAttribute -ErrorAction Stop | ForEach-Object { [pscustomobject]@{ Name=$_.AttributeName; Value=(@($_.CurrentValue) -join ', ') } }) } catch { } }
+    if (-not $rows) { try { $rows = @(Get-CimInstance -Namespace 'root\dcim\sysman' -ClassName DCIM_BIOSEnumeration -ErrorAction Stop | ForEach-Object { [pscustomobject]@{ Name=$_.AttributeName; Value=(@($_.CurrentValue) -join ', ') } }) } catch { } }
+    return @($rows | Where-Object { $_.Name -match $pattern })
+}
+
+function Get-JettsHardwareReport {
+    # Read-only: detects hardware and returns BIOS/UEFI advice. Jetts cannot change firmware settings itself.
+    $cpu = @(Get-CimInstance Win32_Processor)[0]
+    $board = Get-CimInstance Win32_BaseBoard
+    $bios = Get-CimInstance Win32_BIOS
+    $system = Get-CimInstance Win32_ComputerSystem
+    $ram = @(Get-CimInstance Win32_PhysicalMemory)
+    $gpus = @(Get-CimInstance Win32_VideoController | Where-Object { $_.Name -notmatch 'Basic Display|Remote|Virtual|Parsec|Meta' })
+    $chassis = @((Get-CimInstance Win32_SystemEnclosure).ChassisTypes)
+    $laptop = [bool](@($chassis | Where-Object { $_ -in 8,9,10,11,12,14,18,21,30,31,32 }).Count)
+    $maker = [string]$board.Manufacturer
+    $menu = switch -Regex ($maker) {
+        'ASUS'       { @{ Xmp='Ai Tweaker > Ai Overclock Tuner'; Bar='Advanced > PCI Subsystem Settings'; Pbo='Ai Tweaker > Precision Boost Overdrive'; Boot='Boot > CSM' } }
+        'Micro-Star' { @{ Xmp='OC > Extreme Memory Profile (XMP/EXPO)'; Bar='Settings > Advanced > PCI Subsystem Settings'; Pbo='OC > Advanced CPU Configuration > AMD Overclocking'; Boot='Settings > Advanced > Windows OS Configuration' } }
+        'Gigabyte'   { @{ Xmp='Tweaker > Extreme Memory Profile'; Bar='Settings > IO Ports'; Pbo='Tweaker > Advanced CPU Settings > Precision Boost Overdrive'; Boot='Boot > CSM Support' } }
+        'ASRock'     { @{ Xmp='OC Tweaker > DRAM Configuration'; Bar='Advanced > Chipset Configuration'; Pbo='Advanced > AMD Overclocking'; Boot='Boot > CSM' } }
+        default      { @{ Xmp='the overclocking or memory page'; Bar='the PCI or chipset settings page'; Pbo='the AMD Overclocking page'; Boot='the Boot page' } }
+    }
+    $report = New-Object System.Collections.Generic.List[object]
+    function Add-Finding([string]$Area, [string]$Detected, [string]$Advice) { $report.Add([pscustomobject]@{ Area=$Area; Detected=$Detected; Advice=$Advice }) }
+
+    Add-Finding 'System' ("$maker $($board.Product), $(if ($laptop) { 'laptop' } else { 'desktop' })") $(if ($laptop) { 'Laptop firmware hides most tuning options. Use the maker''s performance mode (for example Armoury Crate, Legion Vantage, Dragon Center) and keep the charger plugged in.' } else { '' })
+
+    $biosDate = $bios.ReleaseDate
+    $ageMonths = if ($biosDate) { [int](((Get-Date) - $biosDate).TotalDays / 30.4) } else { 0 }
+    Add-Finding 'BIOS' ("$($bios.SMBIOSBIOSVersion), released $(if ($biosDate) { $biosDate.ToString('yyyy-MM-dd') } else { 'unknown' })") $(if ($ageMonths -ge 18) { "About $ageMonths months old. Update it from the $maker support page for this board: updates fix memory stability, CPU microcode and boost behavior. Re-enable XMP/EXPO afterwards; updates reset settings." } else { 'Recent enough.' })
+
+    $cpuName = ([string]$cpu.Name).Trim()
+    $cpuAdvice = @()
+    if ($cpu.Manufacturer -match 'Intel') {
+        if (-not $laptop -and $cpuName -match 'i[579]-1[34]\d{3}') {
+            $rev = $null
+            try { $raw = (Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' -Name 'Update Revision' -ErrorAction Stop).'Update Revision'; $rev = [BitConverter]::ToUInt32($raw, 4) } catch { }
+            $revText = if ($null -ne $rev) { ' Current microcode: 0x{0:X}.' -f $rev } else { '' }
+            $cpuAdvice += if ($null -ne $rev -and $rev -ge 0x12B) { "13th/14th gen: microcode is patched against the Vmin degradation bug.$revText Keep the 'Intel Default Settings' power profile." } else { "13th/14th gen desktop CPUs degrade on old firmware. Update the BIOS to one with microcode 0x12B or newer now, and choose the 'Intel Default Settings' power profile.$revText" }
+        }
+        if (-not $laptop -and $cpuName -match '\d{4,5}K') { $cpuAdvice += 'Unlimited power limits mostly add heat and noise; the gain in games is small. Leave power limits at the Intel default unless you have strong cooling.' }
+    } elseif ($cpu.Manufacturer -match 'AMD' -and -not $laptop) {
+        $cpuAdvice += "Precision Boost Overdrive (in $($menu.Pbo)): set to Enabled for a few percent more boost if your cooler keeps the CPU under about 85 C. Leave Curve Optimizer for later and test stability."
+        if ($cpuName -match 'X3D') { $cpuAdvice += 'X3D: keep the chipset driver and Game Bar updated so games run on the cache cores.' }
+    }
+    Add-Finding 'CPU' "$cpuName, $($cpu.NumberOfCores) cores" ($cpuAdvice -join ' ')
+
+    if ($ram.Count) {
+        $type = switch ([int]$ram[0].SMBIOSMemoryType) { 26 { 'DDR4' } 34 { 'DDR5' } default { 'DDR' } }
+        $configured = [int]($ram | Measure-Object ConfiguredClockSpeed -Minimum).Minimum
+        $rated = [int]($ram | Measure-Object Speed -Maximum).Maximum
+        $totalGb = [math]::Round(($ram | Measure-Object Capacity -Sum).Sum / 1GB)
+        $memAdvice = @()
+        $sticks = @($ram | ForEach-Object { [pscustomobject]@{ Part=([string]$_.PartNumber).Trim(); Rated=(Get-JettsRamRating ([string]$_.PartNumber)) } })
+        $ratings = @($sticks | Where-Object Rated | ForEach-Object Rated)
+        $parts = @($sticks.Part | Select-Object -Unique)
+        if ($ratings.Count) {
+            # Measured: the kit's rated speed comes from its part number, the running speed from SMBIOS.
+            $kitMax = ($ratings | Measure-Object -Maximum).Maximum
+            if ($configured -lt $kitMax - 50) { $memAdvice += "XMP/EXPO is OFF: memory runs at $configured MT/s but the kit is rated $kitMax MT/s ($(@($sticks | Where-Object Rated | ForEach-Object { "$($_.Part) = $($_.Rated)" }) -join ', ')). Turn on XMP (Intel) or EXPO (AMD) in $($menu.Xmp): often 5-15% more FPS in CPU-heavy games." }
+            else { $memAdvice += "XMP/EXPO is ON: running at $configured MT/s, the kit's rated speed." }
+            foreach ($s in @($sticks | Where-Object { $_.Rated -and $configured -gt $_.Rated + 50 })) { $memAdvice += "$($s.Part) is rated only $($s.Rated) MT/s but runs at $configured. If you get crashes or memory errors, set the speed to $($s.Rated) or replace it with a stick that matches the others." }
+        } elseif (-not $laptop) {
+            # Part number unknown: fall back to spotting typical JEDEC base speeds.
+            $baseSpeed = ($configured -lt $rated) -or ($type -eq 'DDR4' -and $configured -le 2666) -or ($type -eq 'DDR5' -and $configured -le 4800)
+            $memAdvice += if ($baseSpeed) { "Running at $configured MT/s, a base (JEDEC) speed: XMP/EXPO is probably off. Turn it on in $($menu.Xmp)." } else { "XMP/EXPO is probably on ($configured MT/s). The part number $($parts -join ', ') is not one Jetts can decode, so compare with the speed printed on the kit." }
+        }
+        if ($parts.Count -gt 1) { $memAdvice += "Mixed kits ($($parts -join ', ')): sticks from different kits often need a lower speed or looser timings to be stable." }
+        if ($cpu.Manufacturer -match 'AMD' -and $type -eq 'DDR4' -and -not $laptop -and -not @($sticks | Where-Object { $_.Rated -and $configured -gt $_.Rated + 50 }).Count) { $memAdvice += 'On Ryzen 3000/5000, DDR4-3600 is the usual sweet spot if your kit supports it.' }
+        if ($ram.Count -eq 1) { $memAdvice += 'Only one memory stick: it runs in single channel. Adding a matching second stick doubles memory bandwidth.' }
+        if ($cpu.Manufacturer -match 'AMD' -and $type -eq 'DDR5' -and -not $laptop) { $memAdvice += 'On Ryzen 7000/9000, DDR5-6000 with EXPO is the usual sweet spot.' }
+        Add-Finding 'Memory' "$totalGb GB $type, $($ram.Count) stick(s), $configured MT/s (module max reported: $rated)" ($memAdvice -join ' ')
+    }
+
+    $uefi = Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State'
+    $secure = $false
+    if ($uefi) { try { $secure = (Get-ItemPropertyValue 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State' -Name 'UEFISecureBootEnabled' -ErrorAction Stop) -eq 1 } catch { } }
+    Add-Finding 'Boot mode' $(if ($uefi) { "UEFI, Secure Boot $(if ($secure) { 'on' } else { 'off' })" } else { 'Legacy BIOS (CSM)' }) $(if (-not $uefi) { "Resizable BAR and Secure Boot need UEFI. Converting needs a GPT disk (mbr2gpt /validate first), then disable CSM in $($menu.Boot)." } else { '' })
+
+    foreach ($gpu in $gpus) {
+        $gpuAdvice = ''
+        $barState = ''
+        # Measured: with Resizable BAR the GPU's largest memory window grows from 256 MB to (nearly) all of its VRAM.
+        $barMb = 0
+        try {
+            $device = Get-CimInstance Win32_PnPEntity -Filter "PNPDeviceID='$($gpu.PNPDeviceID -replace '\\','\\' -replace "'","\'")'"
+            $barMb = [math]::Round((@(Get-CimAssociatedInstance -InputObject $device -ResultClassName Win32_DeviceMemoryAddress -ErrorAction Stop | ForEach-Object { [double]$_.EndingAddress - [double]$_.StartingAddress + 1 }) | Measure-Object -Maximum).Maximum / 1MB)
+        } catch { }
+        $smi = Join-Path $env:SystemRoot 'System32\nvidia-smi.exe'
+        if ($gpu.Name -match 'NVIDIA' -and (Test-Path -LiteralPath $smi)) {
+            $out = (& $smi -q -d MEMORY 2>$null) -join "`n"
+            if ($out -match '(?s)BAR1 Memory Usage\s+Total\s+:\s+(\d+)\s*MiB') { $barMb = [math]::Max($barMb, [int]$Matches[1]) }
+        }
+        if ($barMb) { $barState = if ($barMb -gt 256) { 'on' } else { 'off' } }
+        $gpuAdvice = if ($barState -eq 'on') { "Resizable BAR is ON (GPU memory window: $barMb MB)." }
+            elseif ($gpu.Name -match 'RTX (30|40|50)\d{2}|RX (6|7|9)\d{3}|Arc') { "Resizable BAR is $(if ($barState) { "OFF (GPU memory window: $barMb MB)" } else { 'unknown' }). Turn on 'Above 4G Decoding' and 'Re-Size BAR Support' in $($menu.Bar) (needs UEFI boot and CSM off). Gains range from none to about 10% depending on the game." }
+            else { '' }
+        Add-Finding 'Graphics' "$($gpu.Name)$(if ($barState) { ", Resizable BAR $barState" })" $gpuAdvice
+    }
+
+    $virt = $system.HypervisorPresent -or $cpu.VirtualizationFirmwareEnabled
+    Add-Finding 'Virtualization' $(if ($virt) { 'On' } else { 'Off' }) $(if ($virt) { 'Needed for WSL, Windows Sandbox and Memory Integrity. Leave on unless you never use them; turning it off gains little.' } else { 'Off. Turn on (Intel VT-x / AMD SVM) only if you need WSL, virtual machines or Memory Integrity.' })
+
+    $oem = @(Get-JettsOemBiosSettings)
+    if ($oem.Count) { Add-Finding 'BIOS settings (read from firmware)' "$($oem.Count) relevant setting(s)" (($oem | ForEach-Object { "$($_.Name) = $($_.Value)" }) -join '; ') }
+    else { Add-Finding 'BIOS settings' 'Not readable from Windows' "$maker boards do not expose their setup options to Windows, so the memory and Resizable BAR states above are measured from what Windows sees instead. Dell, HP and Lenovo PCs show their real settings here." }
+
+    Add-Finding 'Not recommended' '' 'Disabling C-states, HPET, spread spectrum or other power saving in firmware raises heat and idle power with no reliable gain. Change one setting at a time and test stability (for example OCCT or a long game session); if the PC fails to boot, clear CMOS.'
+    return $report
+}
+
 function Get-JettsActionHelp {
     # Example -ArgumentJson objects for actions that take parameters.
     param([Parameter(Mandatory)][string]$Id)
@@ -763,4 +896,4 @@ function Get-JettsActionHelp {
     return @()
 }
 
-Export-ModuleMember -Function Get-JettsCatalog,Get-JettsState,Get-JettsIsAdmin,Invoke-JettsAction,Undo-JettsLatest,Undo-JettsBackup,Get-JettsHistory,Get-JettsActionHelp,New-JettsRestorePoint,Restart-JettsExplorer,Get-JettsAtlasPlan,Install-JettsAtlas
+Export-ModuleMember -Function Get-JettsCatalog,Get-JettsState,Get-JettsIsAdmin,Invoke-JettsAction,Undo-JettsLatest,Undo-JettsBackup,Get-JettsHistory,Get-JettsActionHelp,Get-JettsHardwareReport,New-JettsRestorePoint,Restart-JettsExplorer,Get-JettsAtlasPlan,Install-JettsAtlas

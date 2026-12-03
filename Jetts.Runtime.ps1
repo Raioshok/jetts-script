@@ -456,6 +456,8 @@ $historyButton.Add_Click({
     $go.DialogResult = 'OK'
     $dialog.Controls.Add($go)
     $dialog.AcceptButton = $go
+    Set-JettsTheme $dialog
+    Set-JettsButtonColor $go $true
     if ($dialog.ShowDialog($form) -eq 'OK' -and $list.SelectedIndex -ge 0) {
         $file = $entries[$list.SelectedIndex].File
         Invoke-GuiUndo { Undo-JettsBackup -File $file }
@@ -507,6 +509,142 @@ $elevateButton.Add_Click({
         $form.Close()
     } catch { Show-Error 'Elevation was cancelled.' }
 })
+
+# Hardware & BIOS tab: a panel over the actions area, switched by two tab buttons in the header.
+$hwPanel = New-Object System.Windows.Forms.Panel
+$hwPanel.SetBounds(24,120,995,560)
+$hwPanel.Anchor = 'Top,Left,Right,Bottom'
+$hwPanel.Visible = $false
+$form.Controls.Add($hwPanel)
+$scanButton = New-Object System.Windows.Forms.Button
+$scanButton.Text = 'Scan hardware'
+$scanButton.SetBounds(0,0,150,36)
+$hwPanel.Controls.Add($scanButton)
+$biosButton = New-Object System.Windows.Forms.Button
+$biosButton.Text = 'Restart into BIOS'
+$biosButton.SetBounds(158,0,170,36)
+$hwPanel.Controls.Add($biosButton)
+$hwHint = New-Object System.Windows.Forms.Label
+$hwHint.Text = 'Jetts reads your hardware and suggests firmware settings. It cannot change BIOS settings itself.'
+$hwHint.ForeColor = $colorText
+$hwHint.SetBounds(338,8,650,26)
+$hwHint.Anchor = 'Top,Left,Right'
+$hwPanel.Controls.Add($hwHint)
+$hwText = New-Object System.Windows.Forms.TextBox
+$hwText.Multiline = $true
+$hwText.ReadOnly = $true
+$hwText.ScrollBars = 'Vertical'
+$hwText.BackColor = [System.Drawing.Color]::FromArgb(28,34,46)
+$hwText.ForeColor = [System.Drawing.Color]::White
+$hwText.SetBounds(0,46,995,514)
+$hwText.Anchor = 'Top,Left,Right,Bottom'
+$hwText.Text = 'Click "Scan hardware".'
+$hwPanel.Controls.Add($hwText)
+
+$actionsTab = New-Object System.Windows.Forms.Button
+$actionsTab.Text = 'Actions'
+$actionsTab.SetBounds(760,18,120,32)
+$actionsTab.Anchor = 'Top,Right'
+$form.Controls.Add($actionsTab)
+$hardwareTab = New-Object System.Windows.Forms.Button
+$hardwareTab.Text = 'Hardware && BIOS'
+$hardwareTab.SetBounds(886,18,133,32)
+$hardwareTab.Anchor = 'Top,Right'
+$form.Controls.Add($hardwareTab)
+# Theme: flat dark palette applied to every control, so new controls need no styling of their own.
+$theme = @{
+    Back=[System.Drawing.Color]::FromArgb(15,19,26); Surface=[System.Drawing.Color]::FromArgb(28,35,47); Hover=[System.Drawing.Color]::FromArgb(40,50,66)
+    Border=[System.Drawing.Color]::FromArgb(50,61,78); Accent=[System.Drawing.Color]::FromArgb(38,166,136); AccentHover=[System.Drawing.Color]::FromArgb(52,190,157)
+    Text=[System.Drawing.Color]::FromArgb(232,238,245); Muted=[System.Drawing.Color]::FromArgb(140,155,172); Row=[System.Drawing.Color]::FromArgb(21,26,35); RowAlt=[System.Drawing.Color]::FromArgb(25,31,41)
+}
+function Set-JettsButtonColor([System.Windows.Forms.Button]$Button, [bool]$Accent) {
+    $Button.BackColor = if ($Accent) { $theme.Accent } else { $theme.Surface }
+    $Button.FlatAppearance.MouseOverBackColor = if ($Accent) { $theme.AccentHover } else { $theme.Hover }
+    $Button.FlatAppearance.BorderColor = if ($Accent) { $theme.Accent } else { $theme.Border }
+    $Button.ForeColor = if ($Accent) { [System.Drawing.Color]::White } else { $theme.Text }
+}
+function Set-JettsTheme([System.Windows.Forms.Control]$Root) {
+    $Root.BackColor = $theme.Back; $Root.ForeColor = $theme.Text
+    foreach ($c in $Root.Controls) {
+        switch ($c.GetType().Name) {
+            'Button' { $c.FlatStyle = 'Flat'; $c.FlatAppearance.BorderSize = 1; $c.Cursor = 'Hand'; $c.Font = New-Object System.Drawing.Font('Segoe UI Semibold',9.5); Set-JettsButtonColor $c $false }
+            'ComboBox' { $c.FlatStyle = 'Flat'; $c.BackColor = $theme.Surface; $c.ForeColor = $theme.Text }
+            'TextBox' { $c.BorderStyle = 'FixedSingle'; $c.BackColor = $theme.Surface; $c.ForeColor = $theme.Text }
+            'ListBox' { $c.BorderStyle = 'None'; $c.BackColor = $theme.Surface; $c.ForeColor = $theme.Text }
+            'Panel' { Set-JettsTheme $c }
+        }
+    }
+}
+Set-JettsTheme $form
+$header.ForeColor = $theme.Accent
+$accentLine = New-Object System.Windows.Forms.Panel
+$accentLine.SetBounds(24,112,995,2)
+$accentLine.Anchor = 'Top,Left,Right'
+$accentLine.BackColor = $theme.Border
+$form.Controls.Add($accentLine)
+$grid.BackgroundColor = $theme.Row
+$grid.BorderStyle = 'None'
+$grid.CellBorderStyle = 'SingleHorizontal'
+$grid.GridColor = $theme.Border
+$grid.DefaultCellStyle.BackColor = $theme.Row
+$grid.DefaultCellStyle.ForeColor = $theme.Text
+$grid.DefaultCellStyle.SelectionBackColor = [System.Drawing.Color]::FromArgb(30,84,76)
+$grid.DefaultCellStyle.SelectionForeColor = [System.Drawing.Color]::White
+$grid.DefaultCellStyle.Padding = New-Object System.Windows.Forms.Padding(6,0,6,0)
+$grid.AlternatingRowsDefaultCellStyle.BackColor = $theme.RowAlt
+$grid.RowTemplate.Height = 30
+$grid.ColumnHeadersBorderStyle = 'None'
+$grid.ColumnHeadersHeightSizeMode = 'DisableResizing'
+$grid.ColumnHeadersHeight = 34
+$grid.ColumnHeadersDefaultCellStyle.BackColor = $theme.Surface
+$grid.ColumnHeadersDefaultCellStyle.ForeColor = $theme.Muted
+$grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = $theme.Surface
+$grid.ColumnHeadersDefaultCellStyle.Font = New-Object System.Drawing.Font('Segoe UI Semibold',9)
+$grid.ColumnHeadersDefaultCellStyle.Padding = New-Object System.Windows.Forms.Padding(6,0,6,0)
+$hwText.BackColor = $theme.Row
+$hwText.Font = New-Object System.Drawing.Font('Segoe UI',10.5)
+$detail.ForeColor = $theme.Muted
+Set-JettsButtonColor $applyButton $true
+# Dark title bar and scrollbars through Windows' own dark mode themes (Windows 10 1809+; ignored elsewhere).
+Add-Type -Namespace Jetts -Name Dark -MemberDefinition @'
+[DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
+[DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] public static extern int SetWindowTheme(IntPtr hwnd, string app, string idList);
+'@
+function Set-JettsDarkChrome([System.Windows.Forms.Form]$Window) {
+    try {
+        $on = 1; [void][Jetts.Dark]::DwmSetWindowAttribute($Window.Handle, 20, [ref]$on, 4)
+        foreach ($c in @($grid, $hwText)) { [void][Jetts.Dark]::SetWindowTheme($c.Handle, 'DarkMode_Explorer', $null) }
+    } catch { }
+}
+$form.Add_HandleCreated({ Set-JettsDarkChrome $form })
+
+function Show-JettsTab([bool]$Hardware) {
+    $hwPanel.Visible = $Hardware
+    if ($Hardware) { $hwPanel.BringToFront() }
+    Set-JettsButtonColor $hardwareTab $Hardware
+    Set-JettsButtonColor $actionsTab (-not $Hardware)
+}
+$actionsTab.Add_Click({ Show-JettsTab $false })
+$hardwareTab.Add_Click({ Show-JettsTab $true; if ($hwText.Text -like 'Click*') { $scanButton.PerformClick() } })
+$scanButton.Add_Click({
+    try {
+        Set-Busy 'Reading hardware...'
+        $lines = foreach ($f in Get-JettsHardwareReport) {
+            "[$($f.Area)]  $($f.Detected)"
+            if ($f.Advice) { "    -> $($f.Advice)" }
+            ''
+        }
+        $hwText.Text = $lines -join "`r`n"
+    } catch { Show-Error "Hardware scan failed: $($_.Exception.Message)" } finally { Set-Busy $null }
+})
+$biosButton.Add_Click({
+    if (-not $isAdmin) { Show-Error 'Restarting into the BIOS needs Administrator. Use "Restart as admin" first.'; return }
+    $answer = [System.Windows.Forms.MessageBox]::Show('Save your work. The PC restarts now and opens the BIOS/UEFI setup. Continue?','Jetts Optimizer','YesNo','Warning')
+    if ($answer -ne 'Yes') { return }
+    & shutdown.exe /r /fw /t 0
+    if ($LASTEXITCODE -ne 0) { Show-Error 'This PC cannot restart straight into its firmware (legacy BIOS). Restart and press Del, F2 or F10 during startup instead.' }
+})
+Show-JettsTab $false
 
 $form.Add_Shown({ Set-Busy 'Reading current states...'; Update-States; Set-Busy $null; Refresh-Grid; $search.Focus() })
 [void]$form.ShowDialog()
