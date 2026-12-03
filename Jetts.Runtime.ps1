@@ -525,9 +525,14 @@ $biosButton.Text = 'Restart into BIOS'
 $biosButton.SetBounds(158,0,170,36)
 $hwPanel.Controls.Add($biosButton)
 $hwHint = New-Object System.Windows.Forms.Label
-$hwHint.Text = 'Jetts reads your hardware and suggests firmware settings. It cannot change BIOS settings itself.'
+$copyGuide = New-Object System.Windows.Forms.Button
+$copyGuide.Text = 'Copy guide'
+$copyGuide.SetBounds(336,0,120,36)
+$hwPanel.Controls.Add($copyGuide)
+$copyGuide.Add_Click({ if ($hwText.Text) { [System.Windows.Forms.Clipboard]::SetText($hwText.Text); Show-Info 'Guide copied to the clipboard.' } })
+$hwHint.Text = 'A step-by-step BIOS guide for this PC. Jetts cannot change BIOS settings itself.'
 $hwHint.ForeColor = $colorText
-$hwHint.SetBounds(338,8,650,26)
+$hwHint.SetBounds(466,8,520,26)
 $hwHint.Anchor = 'Top,Left,Right'
 $hwPanel.Controls.Add($hwHint)
 $hwText = New-Object System.Windows.Forms.TextBox
@@ -602,7 +607,8 @@ $grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = $theme.Surface
 $grid.ColumnHeadersDefaultCellStyle.Font = New-Object System.Drawing.Font('Segoe UI Semibold',9)
 $grid.ColumnHeadersDefaultCellStyle.Padding = New-Object System.Windows.Forms.Padding(6,0,6,0)
 $hwText.BackColor = $theme.Row
-$hwText.Font = New-Object System.Drawing.Font('Segoe UI',10.5)
+$hwText.Font = New-Object System.Drawing.Font('Consolas',10)
+$hwText.WordWrap = $true
 $detail.ForeColor = $theme.Muted
 Set-JettsButtonColor $applyButton $true
 # Dark title bar and scrollbars through Windows' own dark mode themes (Windows 10 1809+; ignored elsewhere).
@@ -629,9 +635,9 @@ $hardwareTab.Add_Click({ Show-JettsTab $true; if ($hwText.Text -like 'Click*') {
 $scanButton.Add_Click({
     try {
         Set-Busy 'Reading hardware...'
-        $lines = foreach ($f in Get-JettsHardwareReport) {
-            "[$($f.Area)]  $($f.Detected)"
-            if ($f.Advice) { "    -> $($f.Advice)" }
+        $lines = foreach ($section in Get-JettsHardwareReport) {
+            $section.Title.ToUpperInvariant()
+            $section.Lines
             ''
         }
         $hwText.Text = $lines -join "`r`n"

@@ -57,11 +57,32 @@ $workspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
     }
 } $workspaceRoot
 
-# Memory part-number decoder: rated speed from common kits, $null for unknown parts.
-$ramCases = @{ 'F4-3200C16D-32GVK'=3200; 'F5-6000J3038F16GX2'=6000; 'CMK32GX4M2E3200C16'=3200; 'CMH32GX5M2B6000C30'=6000; 'KF432C16BB/16'=3200; 'HX426C19S8/16'=2666; 'KF560C36BBE-16'=6000; 'BL2K16G32C16U4B'=3200; 'CP2K16G60C30U5B'=6000; 'TF3D416G3200HC16F'=3200; 'M378A1K43EB2-CWE'=$null }
+# Memory part-number decoder: rated speed and CAS latency from common kits, $null for unknown parts.
+$ramCases = @{ 'F4-3200C16D-32GVK'='3200/16'; 'F5-6000J3038F16GX2'='6000/30'; 'CMK32GX4M2E3200C16'='3200/16'; 'CMH32GX5M2B6000C30'='6000/30'; 'KF432C16BB/16'='3200/16'; 'HX426C19S8/16'='2666/19'; 'KF560C36BBE-16'='6000/36'; 'BL2K16G32C16U4B'='3200/16'; 'CP2K16G60C30U5B'='6000/30'; 'TF3D416G3200HC16F'='3200/16'; 'M378A1K43EB2-CWE'='' }
+$core = Get-Module Jetts.Core
 foreach ($case in $ramCases.GetEnumerator()) {
-    $got = & (Get-Module Jetts.Core) { param($p) Get-JettsRamRating $p } $case.Key
-    if ($got -ne $case.Value) { throw "RAM rating for $($case.Key): expected $($case.Value), got $got" }
+    $kit = & $core { param($p) Get-JettsRamKit $p } $case.Key
+    $got = if ($kit) { "$($kit.Speed)/$($kit.CL)" } else { '' }
+    if ($got -ne $case.Value) { throw "RAM kit for $($case.Key): expected '$($case.Value)', got '$got'" }
+}
+
+# BIOS guide: sample PCs must get the right stages and values.
+function New-TestFacts($cpu, $memType, $speed, $parts, $gpu, $bar, $laptop=$false) {
+    [pscustomobject]@{ Maker='Gigabyte Technology Co., Ltd.'; Board='B550M AORUS ELITE'; Laptop=$laptop; BiosVersion='F1'; BiosDate=(Get-Date).AddMonths(-3); BiosAgeMonths=3
+        CpuName=$cpu; CpuVendor=$(if ($cpu -match 'AMD') { 'AMD' } else { 'Intel' }); Cores=8; Microcode=$null; MemType=$memType; MemSpeed=$speed; MemGb=32
+        Sticks=@($parts | ForEach-Object { $k = & $core { param($p) Get-JettsRamKit $p } $_; [pscustomobject]@{ Part=$_; Speed=$(if ($k) { $k.Speed }); CL=$(if ($k) { $k.CL }) } })
+        Gpus=@([pscustomobject]@{ Name=$gpu; BarMb=$bar; BarState=$(if ($bar -gt 256) { 'on' } else { 'off' }) }); Uefi=$true; SecureBoot=$true; Virtualization=$true; Oem=@() }
+}
+$guideCases = @(
+    @{ Facts=(New-TestFacts 'AMD Ryzen 7 5700X 8-Core Processor' 'DDR4' 3200 @('HX426C19S8/16','KF432C16BB/16') 'NVIDIA GeForce RTX 3060' 256); Must=@('PPT','110 W','1600 MHz','CAS Latency','19','Resizable BAR','Faster memory'); MustNot=@('Update the BIOS') }
+    @{ Facts=(New-TestFacts 'AMD Ryzen 7 7800X3D 8-Core Processor' 'DDR5' 4800 @('F5-6000J3038F16GX2','F5-6000J3038F16GX2') 'NVIDIA GeForce RTX 4070' 12288); Must=@('EXPO','Profile 1','UCLK=MEMCLK','2000 MHz','Curve Optimizer','10-20%'); MustNot=@('110 W','Resizable BAR (0-10%') }
+    @{ Facts=(New-TestFacts 'Intel(R) Core(TM) i7-14700K' 'DDR5' 6000 @('CMH32GX5M2B6000C30') 'AMD Radeon RX 7800 XT' 16384); Must=@('Intel Default Settings','Update the BIOS','Smart Access Memory'); MustNot=@('PBO') }
+    @{ Facts=(New-TestFacts 'AMD Ryzen 7 7840HS' 'DDR5' 5600 @('SAMSUNG') 'NVIDIA GeForce RTX 4060 Laptop GPU' 256 $true); Must=@('Laptop'); MustNot=@('Stage 1') }
+)
+foreach ($case in $guideCases) {
+    $text = (& $core { param($f) Get-JettsBiosGuide -Facts $f } $case.Facts | ForEach-Object { $_.Title; $_.Lines }) -join "`n"
+    foreach ($m in $case.Must) { if ($text -notlike "*$m*") { throw "BIOS guide for $($case.Facts.CpuName) lacks '$m'." } }
+    foreach ($m in $case.MustNot) { if ($text -like "*$m*") { throw "BIOS guide for $($case.Facts.CpuName) should not contain '$m'." } }
 }
 
 "Verified $($native.Count) Jetts actions ($builtInCount built in), 187 embedded actions, and their packaged functions."

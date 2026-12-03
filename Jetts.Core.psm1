@@ -737,21 +737,6 @@ function Undo-JettsBackup {
     return $result
 }
 
-function Get-JettsRamRating([string]$PartNumber) {
-    # Decodes the rated (XMP/EXPO) speed that memory makers print in the part number; $null when unknown.
-    $p = $PartNumber.Trim().ToUpperInvariant()
-    $codes = @{ 21=2133; 24=2400; 26=2666; 28=2800; 29=2933; 30=3000; 32=3200; 34=3466; 36=3600; 37=3733; 40=4000; 44=4400; 46=4600; 48=4800; 52=5200; 56=5600; 60=6000; 62=6200; 64=6400; 66=6600; 68=6800; 72=7200; 76=7600; 80=8000 }
-    $full = $null; $code = $null
-    if ($p -match '^F[45]-(\d{4})[A-Z]') { $full = $Matches[1] }                          # G.Skill  F4-3200C16D-32GVK, F5-6000J3038F16GX2
-    elseif ($p -match '^CM[A-Z0-9]*X[45]M\d[A-Z]?(\d{4})C') { $full = $Matches[1] }      # Corsair  CMK32GX4M2E3200C16, CMH32GX5M2B6000C30
-    elseif ($p -match '^(KF|HX)[45](\d{2})C') { $code = $Matches[2] }                     # Kingston KF432C16BB/16, HX426C19S8/16, KF560C36BBE-16
-    elseif ($p -match '^(BL|CP|CT)\d*K?\d+G(\d{2})C') { $code = $Matches[2] }             # Crucial  BL2K16G32C16U4B, CP2K16G60C30U5B
-    elseif ($p -match '(\d{4})H?C\d{2}') { $full = $Matches[1] }                          # TeamGroup TF3D416G3200HC16F and similar
-    if ($full -and [int]$full -ge 2133 -and [int]$full -le 9600) { return [int]$full }
-    if ($code -and $codes.ContainsKey([int]$code)) { return $codes[[int]$code] }
-    return $null
-}
-
 function Get-JettsOemBiosSettings {
     # Reads real firmware settings on Dell, HP and Lenovo PCs through their WMI providers; consumer boards have none.
     $pattern = 'Virtuali|VT-?x|VT-?d|SVM|Secure ?Boot|Boot ?Mode|Legacy|CSM|Turbo|Hyper|Thread|C-?State|Boost|Performance|Thermal|Power|Above ?4G|Resizable|TPM|Memory'
@@ -763,85 +748,32 @@ function Get-JettsOemBiosSettings {
     return @($rows | Where-Object { $_.Name -match $pattern })
 }
 
-function Get-JettsHardwareReport {
-    # Read-only: detects hardware and returns BIOS/UEFI advice. Jetts cannot change firmware settings itself.
+function Get-JettsRamKit([string]$PartNumber) {
+    # Decodes the rated speed (MT/s) and CAS latency that memory makers print in the part number; $null when unknown.
+    $p = $PartNumber.Trim().ToUpperInvariant()
+    $codes = @{ 21=2133; 24=2400; 26=2666; 28=2800; 29=2933; 30=3000; 32=3200; 34=3466; 36=3600; 37=3733; 40=4000; 44=4400; 46=4600; 48=4800; 52=5200; 56=5600; 60=6000; 62=6200; 64=6400; 66=6600; 68=6800; 72=7200; 76=7600; 80=8000 }
+    $speed = $null; $cl = $null
+    if ($p -match '^F[45]-(\d{4})[CJ](\d{2})') { $speed = [int]$Matches[1]; $cl = [int]$Matches[2] }                        # G.Skill  F4-3200C16D-32GVK, F5-6000J3038F16GX2
+    elseif ($p -match '^CM[A-Z0-9]*X[45]M\d[A-Z]?(\d{4})C(\d{2})') { $speed = [int]$Matches[1]; $cl = [int]$Matches[2] }    # Corsair  CMK32GX4M2E3200C16, CMH32GX5M2B6000C30
+    elseif ($p -match '^(KF|HX)[45](\d{2})C(\d{2})') { $speed = $codes[[int]$Matches[2]]; $cl = [int]$Matches[3] }          # Kingston KF432C16BB/16, HX426C19S8/16, KF560C36BBE-16
+    elseif ($p -match '^(BL|CP|CT)\d*K?\d+G(\d{2})C(\d{2})') { $speed = $codes[[int]$Matches[2]]; $cl = [int]$Matches[3] }  # Crucial  BL2K16G32C16U4B, CP2K16G60C30U5B
+    elseif ($p -match '(\d{4})H?C(\d{2})') { $speed = [int]$Matches[1]; $cl = [int]$Matches[2] }                            # TeamGroup TF3D416G3200HC16F and similar
+    if (-not $speed -or $speed -lt 2133 -or $speed -gt 9600) { return $null }
+    return [pscustomobject]@{ Speed=$speed; CL=$cl }
+}
+
+function Get-JettsHardwareFacts {
+    # Read-only: everything the BIOS guide needs, measured from Windows.
     $cpu = @(Get-CimInstance Win32_Processor)[0]
     $board = Get-CimInstance Win32_BaseBoard
     $bios = Get-CimInstance Win32_BIOS
     $system = Get-CimInstance Win32_ComputerSystem
     $ram = @(Get-CimInstance Win32_PhysicalMemory)
-    $gpus = @(Get-CimInstance Win32_VideoController | Where-Object { $_.Name -notmatch 'Basic Display|Remote|Virtual|Parsec|Meta' })
     $chassis = @((Get-CimInstance Win32_SystemEnclosure).ChassisTypes)
-    $laptop = [bool](@($chassis | Where-Object { $_ -in 8,9,10,11,12,14,18,21,30,31,32 }).Count)
-    $maker = [string]$board.Manufacturer
-    $menu = switch -Regex ($maker) {
-        'ASUS'       { @{ Xmp='Ai Tweaker > Ai Overclock Tuner'; Bar='Advanced > PCI Subsystem Settings'; Pbo='Ai Tweaker > Precision Boost Overdrive'; Boot='Boot > CSM' } }
-        'Micro-Star' { @{ Xmp='OC > Extreme Memory Profile (XMP/EXPO)'; Bar='Settings > Advanced > PCI Subsystem Settings'; Pbo='OC > Advanced CPU Configuration > AMD Overclocking'; Boot='Settings > Advanced > Windows OS Configuration' } }
-        'Gigabyte'   { @{ Xmp='Tweaker > Extreme Memory Profile'; Bar='Settings > IO Ports'; Pbo='Tweaker > Advanced CPU Settings > Precision Boost Overdrive'; Boot='Boot > CSM Support' } }
-        'ASRock'     { @{ Xmp='OC Tweaker > DRAM Configuration'; Bar='Advanced > Chipset Configuration'; Pbo='Advanced > AMD Overclocking'; Boot='Boot > CSM' } }
-        default      { @{ Xmp='the overclocking or memory page'; Bar='the PCI or chipset settings page'; Pbo='the AMD Overclocking page'; Boot='the Boot page' } }
-    }
-    $report = New-Object System.Collections.Generic.List[object]
-    function Add-Finding([string]$Area, [string]$Detected, [string]$Advice) { $report.Add([pscustomobject]@{ Area=$Area; Detected=$Detected; Advice=$Advice }) }
-
-    Add-Finding 'System' ("$maker $($board.Product), $(if ($laptop) { 'laptop' } else { 'desktop' })") $(if ($laptop) { 'Laptop firmware hides most tuning options. Use the maker''s performance mode (for example Armoury Crate, Legion Vantage, Dragon Center) and keep the charger plugged in.' } else { '' })
-
-    $biosDate = $bios.ReleaseDate
-    $ageMonths = if ($biosDate) { [int](((Get-Date) - $biosDate).TotalDays / 30.4) } else { 0 }
-    Add-Finding 'BIOS' ("$($bios.SMBIOSBIOSVersion), released $(if ($biosDate) { $biosDate.ToString('yyyy-MM-dd') } else { 'unknown' })") $(if ($ageMonths -ge 18) { "About $ageMonths months old. Update it from the $maker support page for this board: updates fix memory stability, CPU microcode and boost behavior. Re-enable XMP/EXPO afterwards; updates reset settings." } else { 'Recent enough.' })
-
-    $cpuName = ([string]$cpu.Name).Trim()
-    $cpuAdvice = @()
-    if ($cpu.Manufacturer -match 'Intel') {
-        if (-not $laptop -and $cpuName -match 'i[579]-1[34]\d{3}') {
-            $rev = $null
-            try { $raw = (Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' -Name 'Update Revision' -ErrorAction Stop).'Update Revision'; $rev = [BitConverter]::ToUInt32($raw, 4) } catch { }
-            $revText = if ($null -ne $rev) { ' Current microcode: 0x{0:X}.' -f $rev } else { '' }
-            $cpuAdvice += if ($null -ne $rev -and $rev -ge 0x12B) { "13th/14th gen: microcode is patched against the Vmin degradation bug.$revText Keep the 'Intel Default Settings' power profile." } else { "13th/14th gen desktop CPUs degrade on old firmware. Update the BIOS to one with microcode 0x12B or newer now, and choose the 'Intel Default Settings' power profile.$revText" }
-        }
-        if (-not $laptop -and $cpuName -match '\d{4,5}K') { $cpuAdvice += 'Unlimited power limits mostly add heat and noise; the gain in games is small. Leave power limits at the Intel default unless you have strong cooling.' }
-    } elseif ($cpu.Manufacturer -match 'AMD' -and -not $laptop) {
-        $cpuAdvice += "Precision Boost Overdrive (in $($menu.Pbo)): set to Enabled for a few percent more boost if your cooler keeps the CPU under about 85 C. Leave Curve Optimizer for later and test stability."
-        if ($cpuName -match 'X3D') { $cpuAdvice += 'X3D: keep the chipset driver and Game Bar updated so games run on the cache cores.' }
-    }
-    Add-Finding 'CPU' "$cpuName, $($cpu.NumberOfCores) cores" ($cpuAdvice -join ' ')
-
-    if ($ram.Count) {
-        $type = switch ([int]$ram[0].SMBIOSMemoryType) { 26 { 'DDR4' } 34 { 'DDR5' } default { 'DDR' } }
-        $configured = [int]($ram | Measure-Object ConfiguredClockSpeed -Minimum).Minimum
-        $rated = [int]($ram | Measure-Object Speed -Maximum).Maximum
-        $totalGb = [math]::Round(($ram | Measure-Object Capacity -Sum).Sum / 1GB)
-        $memAdvice = @()
-        $sticks = @($ram | ForEach-Object { [pscustomobject]@{ Part=([string]$_.PartNumber).Trim(); Rated=(Get-JettsRamRating ([string]$_.PartNumber)) } })
-        $ratings = @($sticks | Where-Object Rated | ForEach-Object Rated)
-        $parts = @($sticks.Part | Select-Object -Unique)
-        if ($ratings.Count) {
-            # Measured: the kit's rated speed comes from its part number, the running speed from SMBIOS.
-            $kitMax = ($ratings | Measure-Object -Maximum).Maximum
-            if ($configured -lt $kitMax - 50) { $memAdvice += "XMP/EXPO is OFF: memory runs at $configured MT/s but the kit is rated $kitMax MT/s ($(@($sticks | Where-Object Rated | ForEach-Object { "$($_.Part) = $($_.Rated)" }) -join ', ')). Turn on XMP (Intel) or EXPO (AMD) in $($menu.Xmp): often 5-15% more FPS in CPU-heavy games." }
-            else { $memAdvice += "XMP/EXPO is ON: running at $configured MT/s, the kit's rated speed." }
-            foreach ($s in @($sticks | Where-Object { $_.Rated -and $configured -gt $_.Rated + 50 })) { $memAdvice += "$($s.Part) is rated only $($s.Rated) MT/s but runs at $configured. If you get crashes or memory errors, set the speed to $($s.Rated) or replace it with a stick that matches the others." }
-        } elseif (-not $laptop) {
-            # Part number unknown: fall back to spotting typical JEDEC base speeds.
-            $baseSpeed = ($configured -lt $rated) -or ($type -eq 'DDR4' -and $configured -le 2666) -or ($type -eq 'DDR5' -and $configured -le 4800)
-            $memAdvice += if ($baseSpeed) { "Running at $configured MT/s, a base (JEDEC) speed: XMP/EXPO is probably off. Turn it on in $($menu.Xmp)." } else { "XMP/EXPO is probably on ($configured MT/s). The part number $($parts -join ', ') is not one Jetts can decode, so compare with the speed printed on the kit." }
-        }
-        if ($parts.Count -gt 1) { $memAdvice += "Mixed kits ($($parts -join ', ')): sticks from different kits often need a lower speed or looser timings to be stable." }
-        if ($cpu.Manufacturer -match 'AMD' -and $type -eq 'DDR4' -and -not $laptop -and -not @($sticks | Where-Object { $_.Rated -and $configured -gt $_.Rated + 50 }).Count) { $memAdvice += 'On Ryzen 3000/5000, DDR4-3600 is the usual sweet spot if your kit supports it.' }
-        if ($ram.Count -eq 1) { $memAdvice += 'Only one memory stick: it runs in single channel. Adding a matching second stick doubles memory bandwidth.' }
-        if ($cpu.Manufacturer -match 'AMD' -and $type -eq 'DDR5' -and -not $laptop) { $memAdvice += 'On Ryzen 7000/9000, DDR5-6000 with EXPO is the usual sweet spot.' }
-        Add-Finding 'Memory' "$totalGb GB $type, $($ram.Count) stick(s), $configured MT/s (module max reported: $rated)" ($memAdvice -join ' ')
-    }
-
-    $uefi = Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State'
-    $secure = $false
-    if ($uefi) { try { $secure = (Get-ItemPropertyValue 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State' -Name 'UEFISecureBootEnabled' -ErrorAction Stop) -eq 1 } catch { } }
-    Add-Finding 'Boot mode' $(if ($uefi) { "UEFI, Secure Boot $(if ($secure) { 'on' } else { 'off' })" } else { 'Legacy BIOS (CSM)' }) $(if (-not $uefi) { "Resizable BAR and Secure Boot need UEFI. Converting needs a GPT disk (mbr2gpt /validate first), then disable CSM in $($menu.Boot)." } else { '' })
-
-    foreach ($gpu in $gpus) {
-        $gpuAdvice = ''
-        $barState = ''
-        # Measured: with Resizable BAR the GPU's largest memory window grows from 256 MB to (nearly) all of its VRAM.
+    $micro = $null
+    try { $raw = (Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' -Name 'Update Revision' -ErrorAction Stop).'Update Revision'; $micro = [BitConverter]::ToUInt32($raw, 4) } catch { }
+    $gpus = foreach ($gpu in @(Get-CimInstance Win32_VideoController | Where-Object { $_.Name -notmatch 'Basic Display|Remote|Virtual|Parsec|Meta' })) {
+        # With Resizable BAR the GPU's largest memory window grows from 256 MB to (nearly) all of its VRAM.
         $barMb = 0
         try {
             $device = Get-CimInstance Win32_PnPEntity -Filter "PNPDeviceID='$($gpu.PNPDeviceID -replace '\\','\\' -replace "'","\'")'"
@@ -852,23 +784,235 @@ function Get-JettsHardwareReport {
             $out = (& $smi -q -d MEMORY 2>$null) -join "`n"
             if ($out -match '(?s)BAR1 Memory Usage\s+Total\s+:\s+(\d+)\s*MiB') { $barMb = [math]::Max($barMb, [int]$Matches[1]) }
         }
-        if ($barMb) { $barState = if ($barMb -gt 256) { 'on' } else { 'off' } }
-        $gpuAdvice = if ($barState -eq 'on') { "Resizable BAR is ON (GPU memory window: $barMb MB)." }
-            elseif ($gpu.Name -match 'RTX (30|40|50)\d{2}|RX (6|7|9)\d{3}|Arc') { "Resizable BAR is $(if ($barState) { "OFF (GPU memory window: $barMb MB)" } else { 'unknown' }). Turn on 'Above 4G Decoding' and 'Re-Size BAR Support' in $($menu.Bar) (needs UEFI boot and CSM off). Gains range from none to about 10% depending on the game." }
-            else { '' }
-        Add-Finding 'Graphics' "$($gpu.Name)$(if ($barState) { ", Resizable BAR $barState" })" $gpuAdvice
+        [pscustomobject]@{ Name=[string]$gpu.Name; BarMb=$barMb; BarState=$(if (-not $barMb) { 'unknown' } elseif ($barMb -gt 256) { 'on' } else { 'off' }) }
+    }
+    $uefi = Test-Path -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State'
+    $secure = $false
+    if ($uefi) { try { $secure = (Get-ItemPropertyValue 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State' -Name 'UEFISecureBootEnabled' -ErrorAction Stop) -eq 1 } catch { } }
+    $biosDate = $bios.ReleaseDate
+    [pscustomobject]@{
+        Maker=([string]$board.Manufacturer).Trim(); Board=([string]$board.Product).Trim()
+        Laptop=[bool](@($chassis | Where-Object { $_ -in 8,9,10,11,12,14,18,21,30,31,32 }).Count)
+        BiosVersion=[string]$bios.SMBIOSBIOSVersion; BiosDate=$biosDate; BiosAgeMonths=$(if ($biosDate) { [int](((Get-Date) - $biosDate).TotalDays / 30.4) } else { 0 })
+        CpuName=([string]$cpu.Name).Trim(); CpuVendor=$(if ($cpu.Manufacturer -match 'AMD') { 'AMD' } elseif ($cpu.Manufacturer -match 'Intel') { 'Intel' } else { [string]$cpu.Manufacturer }); Cores=[int]$cpu.NumberOfCores; Microcode=$micro
+        MemType=$(if ($ram.Count) { switch ([int]$ram[0].SMBIOSMemoryType) { 26 { 'DDR4' } 34 { 'DDR5' } default { 'DDR' } } } else { '' })
+        MemSpeed=$(if ($ram.Count) { [int]($ram | Measure-Object ConfiguredClockSpeed -Minimum).Minimum } else { 0 })
+        MemGb=[math]::Round(($ram | Measure-Object Capacity -Sum).Sum / 1GB)
+        Sticks=@($ram | ForEach-Object { $kit = Get-JettsRamKit ([string]$_.PartNumber); [pscustomobject]@{ Part=([string]$_.PartNumber).Trim(); Speed=$(if ($kit) { $kit.Speed }); CL=$(if ($kit) { $kit.CL }) } })
+        Gpus=@($gpus); Uefi=$uefi; SecureBoot=$secure; Virtualization=[bool]($system.HypervisorPresent -or $cpu.VirtualizationFirmwareEnabled)
+        Oem=@(Get-JettsOemBiosSettings)
+    }
+}
+
+function Get-JettsBiosGuide {
+    # Turns hardware facts into a staged BIOS tutorial. Values come from stock specs and kit labels only;
+    # Jetts never suggests raising CPU or SOC voltage or invents secondary memory timings.
+    param([Parameter(Mandatory)][object]$Facts)
+    $f = $Facts
+    $guide = New-Object System.Collections.Generic.List[object]
+    function Add-Section([string]$Title, [string[]]$Lines) { $guide.Add([pscustomobject]@{ Title=$Title; Lines=@($Lines) }) }
+    function Format-Row([string]$Setting, [string]$Value, [string]$Why) { '  {0,-34} {1,-24} {2}' -f $Setting, $Value, $Why }
+    $menu = switch -Regex ($f.Maker) {
+        'ASUS'       { @{ Xmp='Ai Tweaker > Ai Overclock Tuner'; Mem='Ai Tweaker > DRAM Timing Control'; Fclk='Ai Tweaker > FCLK Frequency'; Volt='Ai Tweaker > DRAM Voltage'; Pbo='Advanced > AMD Overclocking > Precision Boost Overdrive'; Bar='Advanced > PCI Subsystem Settings'; Boot='Boot > CSM'; Intel='Ai Tweaker > Intel Default Settings' } }
+        'Micro-Star' { @{ Xmp='OC > A-XMP / EXPO'; Mem='OC > Advanced DRAM Configuration'; Fclk='OC > FCLK Frequency'; Volt='OC > DRAM Voltage'; Pbo='OC > Advanced CPU Configuration > AMD Overclocking > Precision Boost Overdrive'; Bar='Settings > Advanced > PCI Subsystem Settings'; Boot='Settings > Advanced > Windows OS Configuration'; Intel='OC > CPU Lite Load / Intel Default Settings' } }
+        'Gigabyte'   { @{ Xmp='Tweaker > Extreme Memory Profile (X.M.P.)'; Mem='Tweaker > Advanced Memory Settings'; Fclk='Tweaker > FCLK Frequency'; Volt='Tweaker > Advanced Voltage Settings > DRAM Voltage'; Pbo='Tweaker > Advanced CPU Settings > Precision Boost Overdrive'; Bar='Settings > IO Ports'; Boot='Boot > CSM Support'; Intel='Tweaker > Advanced CPU Settings > Intel Default Settings' } }
+        'ASRock'     { @{ Xmp='OC Tweaker > DRAM Configuration > Load XMP/EXPO'; Mem='OC Tweaker > DRAM Configuration'; Fclk='OC Tweaker > Infinity Fabric Frequency'; Volt='OC Tweaker > Voltage Configuration > DRAM Voltage'; Pbo='Advanced > AMD Overclocking > Precision Boost Overdrive'; Bar='Advanced > Chipset Configuration'; Boot='Boot > CSM'; Intel='OC Tweaker > Intel Default Settings' } }
+        default      { @{ Xmp='the memory or overclocking page'; Mem='the memory timing page'; Fclk='the Infinity Fabric (FCLK) setting'; Volt='the DRAM voltage setting'; Pbo='AMD Overclocking > Precision Boost Overdrive'; Bar='the PCI settings page'; Boot='the Boot page'; Intel='the CPU power settings' } }
+    }
+    $cpu = $f.CpuName
+    $amd = $f.CpuVendor -eq 'AMD'; $intel = $f.CpuVendor -eq 'Intel'
+    $gen = 0; $model = ''; $suffix = ''
+    if ($amd -and $cpu -match 'Ryzen\s+\d\s+(?:PRO\s+)?(\d)(\d{3})(X3D|XT|X|GT|GE|G|F)?') { $gen = [int]$Matches[1]; $model = "$($Matches[1])$($Matches[2])$($Matches[3])"; $suffix = [string]$Matches[3] }
+    $am4 = $amd -and $gen -in 1,2,3,4,5; $am5 = $amd -and $gen -in 7,8,9
+    $x3d = $suffix -eq 'X3D'
+    $intelGen = 0; $intelK = $false
+    if ($intel -and $cpu -match 'i[3579]-(\d{2})(\d{3})([A-Z]*)') { $intelGen = [int]$Matches[1]; $intelK = $Matches[3] -match 'K' }
+    elseif ($intel -and $cpu -match 'Ultra\s+[579]\s+2\d{2}([A-Z]*)') { $intelGen = 15; $intelK = $Matches[1] -match 'K' }
+
+    $sticks = @($f.Sticks)
+    $decoded = @($sticks | Where-Object { $_.Speed })
+    $parts = @($sticks.Part | Select-Object -Unique)
+    $mixed = $parts.Count -gt 1
+    $target = if ($decoded.Count) { ($decoded | Measure-Object Speed -Maximum).Maximum } else { $f.MemSpeed }
+    $cl = if (@($decoded | Where-Object CL).Count) { ($decoded | Measure-Object CL -Maximum).Maximum } else { $null }
+    $overRated = @($decoded | Where-Object { $f.MemSpeed -gt $_.Speed + 50 })
+    $xmpOff = $decoded.Count -and $f.MemSpeed -lt $target - 50
+    $gpu = @($f.Gpus | Where-Object { $_.Name -match 'NVIDIA|Radeon|AMD|Arc' } | Select-Object -First 1)
+    $gpuName = if ($gpu) { $gpu[0].Name } else { '' }
+    $barOff = $gpu -and $gpu[0].BarState -ne 'on' -and $gpuName -match 'RTX (30|40|50)\d{2}|RX (6|7|9)\d{3}|Arc'
+
+    Add-Section 'Your PC' @(
+        "  $($f.Maker) $($f.Board) ($(if ($f.Laptop) { 'laptop' } else { 'desktop' })), BIOS $($f.BiosVersion) from $(if ($f.BiosDate) { $f.BiosDate.ToString('yyyy-MM-dd') } else { 'unknown date' })"
+        "  $cpu, $($f.Cores) cores$(if ($f.CpuVendor -eq 'Intel' -and $f.Microcode) { ', microcode 0x{0:X}' -f $f.Microcode })"
+        "  $($f.MemGb) GB $($f.MemType) running at $($f.MemSpeed) MT/s: $(@($sticks | ForEach-Object { if ($_.Speed) { "$($_.Part) (rated $($_.Speed) CL$($_.CL))" } else { "$($_.Part) (rating unknown)" } }) -join ', ')"
+        "  $(@($f.Gpus | ForEach-Object { "$($_.Name), Resizable BAR $($_.BarState)$(if ($_.BarMb) { " ($($_.BarMb) MB window)" })" }) -join '; ')"
+        "  $(if ($f.Uefi) { "UEFI boot, Secure Boot $(if ($f.SecureBoot) { 'on' } else { 'off' })" } else { 'Legacy BIOS boot (CSM)' }), virtualization $(if ($f.Virtualization) { 'on' } else { 'off' })"
+    )
+
+    if ($f.Laptop) {
+        Add-Section 'Laptop: firmware tuning' @('  Laptop BIOSes hide memory and CPU tuning. Use the maker''s performance mode instead (Armoury Crate, Legion Vantage, Omen Gaming Hub, MSI Center, Dell/Alienware Command Center), keep the charger plugged in while gaming, and keep the BIOS updated from the maker''s support page.')
+    } else {
+        Add-Section 'How to use this guide' @(
+            '  Do one stage, test it, then move to the next. If you change everything at once and the PC crashes, you will not know which setting caused it.'
+            '  Menu names below are typical for your board maker and vary by BIOS version; most BIOSes have a search (F3 or Ctrl+F) and an Advanced mode (F7 or F2).'
+            '  If the PC does not boot after a change, it usually retries with safe settings after three failed starts. If not, clear CMOS (jumper or button on the board) and start again.'
+            '  After each stage, click "Scan hardware": Jetts measures memory speed and Resizable BAR again so you can confirm the change was saved.'
+        )
+        $stage = 0
+        $intelDegrade = $intel -and $intelGen -in 13,14 -and $cpu -match 'i[579]-1[34]\d{3}'
+        $microBad = $intelDegrade -and ($null -eq $f.Microcode -or $f.Microcode -lt 0x12B)
+        if ($f.BiosAgeMonths -ge 18 -or $microBad) {
+            $stage++
+            Add-Section "Stage ${stage}: Update the BIOS first" @(
+                "  Your BIOS is about $($f.BiosAgeMonths) months old.$(if ($microBad) { ' 13th/14th gen Intel CPUs degrade on firmware older than microcode 0x12B: update now, before anything else.' })"
+                "  Download the newest stable BIOS for the $($f.Board) from the $($f.Maker) support page and flash it from the BIOS (Q-Flash, EZ Flash, M-Flash or Instant Flash)."
+                '  A BIOS update resets every setting, so do it before the stages below.'
+            )
+        }
+
+        if ($f.MemType -and $f.MemSpeed) {
+            $stage++
+            $rows = @()
+            $lines = @()
+            $intro = @()
+            if ($am4 -and $f.MemType -eq 'DDR4') {
+                $fclk = [int]($target / 2)
+                if ($mixed -and $decoded.Count) {
+                    $intro += "  You have sticks from different kits ($($parts -join ', ')). An XMP profile is made for one kit, so set the memory by hand:"
+                    $rows += Format-Row 'DRAM Frequency' "$target MT/s" 'The fastest kit''s rated speed'
+                    if ($cl) { $rows += Format-Row 'CAS Latency (tCL)' "$cl" 'The loosest CAS printed on your kits; leave other timings on Auto' }
+                } else {
+                    $rows += Format-Row 'Memory profile (XMP/DOCP)' $(if ($xmpOff) { 'Profile 1' } else { "Keep on ($($f.MemSpeed) MT/s)" }) "Runs the kit at its rated $target MT/s ($($menu.Xmp))"
+                }
+                if ($target -le 3800) { $rows += Format-Row 'FCLK' "$fclk MHz" "Half the memory speed (1:1), lowest latency on Ryzen ($($menu.Fclk))" }
+                if ($target -gt 2666) { $rows += Format-Row 'DRAM Voltage' '1.350 V' "Standard XMP voltage for DDR4 ($($menu.Volt))" }
+                $rows += Format-Row 'Gear Down Mode' 'Enabled' 'Stability with 1T'
+                $rows += Format-Row 'Command Rate' '1T' 'Faster than 2T, safe with Gear Down Mode'
+                $rows += Format-Row 'Power Down Enable' 'Disabled' 'Lower latency, no stability cost'
+            } elseif ($am5 -and $f.MemType -eq 'DDR5') {
+                $rows += Format-Row 'EXPO' $(if ($xmpOff) { 'Profile 1' } else { "Keep on ($($f.MemSpeed) MT/s)" }) "Runs the kit at its rated $target MT/s"
+                if ($target -le 6400) { $rows += Format-Row 'UCLK DIV1 Mode' 'UCLK=MEMCLK' 'Memory controller at full speed (1:1)' }
+                $rows += Format-Row 'FCLK' '2000 MHz' "The usual stable sweet spot on Ryzen 7000/9000 ($($menu.Fclk))"
+                $rows += Format-Row 'Memory Context Restore' 'Enabled' 'Skips memory training on every boot; set Disabled if boots become unstable'
+                if ($target -gt 6400) { $lines += "  Kits above DDR5-6400 run the controller at half speed (2:1); DDR5-6000 to 6400 at 1:1 is usually faster in games." }
+            } elseif ($intel) {
+                $rows += Format-Row 'XMP' $(if ($xmpOff) { 'Profile 1' } else { "Keep on ($($f.MemSpeed) MT/s)" }) "Runs the kit at its rated $target MT/s"
+                if ($f.MemType -eq 'DDR4' -and $intelGen -ge 11 -and $target -le 3600) { $rows += Format-Row 'Memory controller gear' 'Gear 1' 'Lower latency for DDR4 up to 3600' }
+                if ($mixed) { $lines += "  Mixed kits ($($parts -join ', ')): if XMP will not boot, set the frequency to the slower kit's rating by hand." }
+            } else {
+                $rows += Format-Row 'XMP/EXPO' $(if ($xmpOff) { 'Profile 1' } else { 'Keep on' }) 'Runs the kit at its rated speed'
+            }
+            foreach ($s in $overRated) { $lines += "  Note: $($s.Part) is rated $($s.Speed) MT/s but runs at $($f.MemSpeed). If this stage fails testing, set DRAM Frequency to $($s.Speed) MT/s$(if ($am4) { " and FCLK to $([int]($s.Speed / 2)) MHz" })." }
+            if (@($sticks).Count -eq 1) { $lines += '  Only one memory stick: it runs in single channel. A matching second stick doubles memory bandwidth, worth more than any setting here.' }
+            $gain = if ($xmpOff) { '5-15% in CPU-limited games' } elseif ($mixed -or $overRated.Count) { 'stability first; little speed gain' } else { 'small (profile already on)' }
+            Add-Section "Stage ${stage}: Memory ($gain)" (@("  Settings in $($menu.Mem):") + $intro + @('', (Format-Row 'Setting' 'Set to' 'Why'), (Format-Row '-------' '------' '---')) + $rows + @('') + $lines + @('', '  Test: MemTest86 (free, boots from USB), 4 passes with 0 errors. In Windows, TestMem5 with the anta777 profile is a faster check.'))
+        }
+
+        if ($barOff -or -not $f.Uefi) {
+            $stage++
+            $rows = @()
+            if (-not $f.Uefi) { $rows += Format-Row 'CSM' 'Disabled' "Resizable BAR needs UEFI boot. Run 'mbr2gpt /validate /allowFullOS' in Windows first; if it fails, do not disable CSM ($($menu.Boot))" }
+            $rows += Format-Row 'Above 4G Decoding' 'Enabled' "Lets the GPU map memory above 4 GB ($($menu.Bar))"
+            $rows += Format-Row 'Re-Size BAR Support' 'Auto / Enabled' 'The CPU can reach all of the graphics memory at once'
+            Add-Section "Stage ${stage}: Resizable BAR (0-10% depending on the game)" (@("  Measured now: $gpuName Resizable BAR $(if ($gpu) { $gpu[0].BarState })$(if ($gpu -and $gpu[0].BarMb) { " ($($gpu[0].BarMb) MB window)" }).", '', (Format-Row 'Setting' 'Set to' 'Why'), (Format-Row '-------' '------' '---')) + $rows + @('', '  Test: click "Scan hardware". The memory window should grow from 256 MB to about the card''s full memory. NVIDIA Control Panel > System Information should also say Resizable BAR: Yes.'))
+        }
+
+        if ($amd -and $gen -ge 2) {
+            $stage++
+            # Stock PPT/TDC/EDC (W/A/A) by model; 65 W parts get the moderate raise budget boards handle well.
+            $stock = switch -Regex ($model) {
+                '^5(600X|700X|600|500|700)$'                 { @(76,60,90); break }
+                '^(3600|3700X|3600|2600|2700|1600|1700|[345]\d00G|5700G|5600G)$' { @(88,60,90); break }
+                '^(3600X|3600XT|2600X)$'                     { @(128,80,125); break }
+                '^(3800X|3800XT|3900X|3900XT|3950X|5800X|5900X|5950X|2700X)$' { @(142,95,140); break }
+                default { $null }
+            }
+            $rows = @()
+            if ($am4 -and $x3d) {
+                $rows += Format-Row 'Precision Boost Overdrive' 'Not available' 'Ryzen 5000 X3D chips are locked'
+                $rows += Format-Row 'Curve Optimizer (if listed)' 'All Cores, Negative, 15' 'Newer BIOSes allow undervolting X3D; lower voltage = higher boost'
+            } elseif ($am4) {
+                $rows += Format-Row 'Precision Boost Overdrive' 'Advanced' 'Unlocks the manual options below'
+                if ($stock -and $stock[0] -le 90) {
+                    $rows += Format-Row 'PBO Limits' 'Manual' 'Not "Motherboard": budget boards struggle with unlimited mode'
+                    $rows += Format-Row 'PPT' '110 W' "Stock is $($stock[0]) W; a moderate raise"
+                    $rows += Format-Row 'TDC' '75 A' "Stock is $($stock[1]) A"
+                    $rows += Format-Row 'EDC' '110 A' "Stock is $($stock[2]) A"
+                } elseif ($stock) {
+                    $rows += Format-Row 'PBO Limits' 'Manual' 'Keep stock limits; this CPU is limited by cooling, not power'
+                    $rows += Format-Row 'PPT / TDC / EDC' "$($stock[0]) W / $($stock[1]) A / $($stock[2]) A" 'Stock values'
+                } else {
+                    $rows += Format-Row 'PBO Limits' 'Auto' 'Unknown model: keep the board defaults'
+                }
+                $rows += Format-Row 'PBO Scalar' 'Auto (1X)' 'Higher values add voltage for almost no gain'
+                $rows += Format-Row 'Max CPU Boost Clock Override' '0' 'Adds instability for about 1% gain'
+                if ($gen -ge 5) { $rows += Format-Row 'Curve Optimizer' 'All Cores, Negative, 10' 'Lower voltage lets the CPU boost higher for longer' }
+            } elseif ($am5) {
+                $rows += Format-Row 'Precision Boost Overdrive' $(if ($x3d -and $gen -eq 7) { 'Advanced (limits locked)' } else { 'Advanced' }) 'Unlocks Curve Optimizer'
+                $rows += Format-Row 'PBO Limits' 'Auto' 'AM5 boards handle stock limits; raising them adds heat for little gain in games'
+                if ($model -match '^9(600X|700X)$') { $rows += Format-Row 'cTDP / 105W mode' '105 W' 'AMD-supported mode for this chip, more multi-core performance' }
+                $rows += Format-Row 'Curve Optimizer' 'All Cores, Negative, 10' 'Lower voltage lets the CPU boost higher for longer'
+                $rows += Format-Row 'Max CPU Boost Clock Override' '0' 'Adds instability for about 1% gain'
+            }
+            $tempLimit = if ($am5) { '95' } else { '90' }
+            Add-Section "Stage ${stage}: CPU ($(if ($x3d) { '1-3%' } else { '3-8% in multi-core work, smaller in games' }))" (@("  Settings in $($menu.Pbo):", '', (Format-Row 'Setting' 'Set to' 'Why'), (Format-Row '-------' '------' '---')) + $rows + @(
+                '',
+                '  Test:'
+                "  1. Cinebench R23 for 10 minutes. The CPU should stay under $tempLimit C$(if ($am5) { ' (Ryzen 7000/9000 are designed to run up to 95 C)' })."
+                '  2. CoreCycler or the OCCT CPU test for about 1 hour.'
+                '  3. If it crashes or Event Viewer shows a WHEA error, change Negative 10 to Negative 5. If stable, you may try Negative 15; past that, test each core separately.'
+            ))
+        } elseif ($intel -and $intelGen -ge 12) {
+            $stage++
+            $rows = @()
+            $rows += Format-Row 'Power profile' $(if ($intelK) { 'Intel Default Settings (Performance)' } else { 'Intel Default Settings' }) "Intel's supported limits; unlimited power mostly adds heat ($($menu.Intel))"
+            if ($intelDegrade) { $rows += Format-Row 'Microcode' $(if ($microBad) { 'Update BIOS (0x12B or newer)' } else { 'OK (0x{0:X})' -f $f.Microcode }) 'Fixes the 13th/14th gen degradation bug' }
+            $rows += Format-Row 'Multi-Core Enhancement' 'Disabled / Enforce limits' 'Avoids running past Intel''s current limits'
+            if (-not $intelK) { $rows += Format-Row 'Long Duration Power Limit (PL1)' 'Board maximum, if your cooler allows' 'Non-K chips keep their clock for longer under load' }
+            Add-Section "Stage ${stage}: CPU (stability first, 0-5%)" (@((Format-Row 'Setting' 'Set to' 'Why')) + $rows + @('', '  Test: Cinebench R23 for 10 minutes under 100 C, then OCCT CPU for 1 hour. Check Event Viewer for WHEA errors.'))
+        } elseif ($intel) {
+            $stage++
+            Add-Section "Stage ${stage}: CPU" @("  Leave CPU settings at their defaults. $(if ($intelK) { 'Multi-Core Enhancement is fine with a strong cooler; otherwise keep it off.' } else { 'Non-K chips have nothing safe to tune beyond the memory profile.' })")
+        }
+
+        if ($am4 -and $f.MemType -eq 'DDR4' -and $gen -ge 3 -and $target -lt 3600) {
+            $stage++
+            Add-Section "Stage ${stage} (optional): Faster memory" @(
+                '  Only try this if the memory stage passed cleanly:'
+                (Format-Row 'DRAM Frequency' '3600 MT/s' '')
+                (Format-Row 'FCLK' '1800 MHz' 'Most Ryzen 3000/5000 chips run 1800')
+                (Format-Row 'Timings and voltage' 'Same as the memory stage' '')
+                "  If it will not boot or MemTest shows errors, go back to the memory stage settings.$(if ($mixed -or $overRated.Count) { ' With your mixed kits this may simply not work.' })"
+            )
+        }
     }
 
-    $virt = $system.HypervisorPresent -or $cpu.VirtualizationFirmwareEnabled
-    Add-Finding 'Virtualization' $(if ($virt) { 'On' } else { 'Off' }) $(if ($virt) { 'Needed for WSL, Windows Sandbox and Memory Integrity. Leave on unless you never use them; turning it off gains little.' } else { 'Off. Turn on (Intel VT-x / AMD SVM) only if you need WSL, virtual machines or Memory Integrity.' })
+    $win = @()
+    if ($amd) { $win += '  Install the latest AMD chipset driver from amd.com: it lets Windows put work on the fastest cores (CPPC).'; $win += '  Power plan: Balanced is correct for Ryzen. High performance gains nothing (skip the Jetts "high-performance" action).' }
+    else { $win += '  Install the latest Intel chipset and ME drivers from your board maker''s support page.' }
+    $win += '  Hardware-accelerated GPU scheduling on: Jetts action jetts:settings:gpu-scheduling (Settings > Display > Graphics).'
+    $win += '  Game Mode on (Settings > Gaming) and optimizations for windowed games: Jetts action windowed-games.'
+    if ($gpuName -match 'NVIDIA') { $win += '  NVIDIA Control Panel > Manage 3D settings: Power management mode = Prefer maximum performance; Low Latency Mode = On (or use NVIDIA Reflex in games that have it).' }
+    elseif ($gpuName -match 'Radeon|AMD') { $win += '  AMD Software: turn on Anti-Lag in competitive games; check that Smart Access Memory shows Enabled.' }
+    Add-Section 'Windows side (free, no risk)' $win
 
-    $oem = @(Get-JettsOemBiosSettings)
-    if ($oem.Count) { Add-Finding 'BIOS settings (read from firmware)' "$($oem.Count) relevant setting(s)" (($oem | ForEach-Object { "$($_.Name) = $($_.Value)" }) -join '; ') }
-    else { Add-Finding 'BIOS settings' 'Not readable from Windows' "$maker boards do not expose their setup options to Windows, so the memory and Resizable BAR states above are measured from what Windows sees instead. Dell, HP and Lenovo PCs show their real settings here." }
+    Add-Section 'Your call (security trade-off)' @('  Memory Integrity (Jetts action memory-integrity, or Windows Security > Device security > Core isolation): turning it off gives about 0-5% in some games, but Windows loses protection against malicious drivers. Keep it on for a PC you browse and download on.')
 
-    Add-Finding 'Not recommended' '' 'Disabling C-states, HPET, spread spectrum or other power saving in firmware raises heat and idle power with no reliable gain. Change one setting at a time and test stability (for example OCCT or a long game session); if the PC fails to boot, clear CMOS.'
-    return $report
+    $skip = @('  Turning off C-states (more heat and idle power, no gain)', '  Turning off Spread Spectrum or HPET (placebo)')
+    if ($amd) { $skip = @('  A manual all-core overclock (loses to PBO in games)', '  Raising Vcore or SOC voltage', '  PBO Scalar 10X') + $skip }
+    if ($intel) { $skip = @('  Unlimited power limits or Multi-Core Enhancement on 13th/14th gen (heat and degradation risk)', '  Raising Vcore') + $skip }
+    Add-Section 'Don''t bother' $skip
+
+    if ($f.Oem.Count) { Add-Section 'BIOS settings read from firmware' @($f.Oem | ForEach-Object { "  $($_.Name) = $($_.Value)" }) }
+
+    $total = if ($f.Laptop) { 'Laptops: mostly from the maker''s performance mode and the Windows side.' }
+        elseif ($xmpOff) { 'Realistic total: about 10-20% in CPU-limited games (esports, high-FPS 1080p), mostly from the memory stage.' }
+        else { 'Realistic total: about 3-10% in CPU-limited games (esports, high-FPS 1080p) and 5-10% in multi-core work.' }
+    Add-Section 'Realistic gain' @("  $total", "  $(if ($gpuName) { "At 1440p and up, the $gpuName is usually the limit, and these changes help less there." })")
+    return $guide
 }
+
+function Get-JettsHardwareReport { Get-JettsBiosGuide -Facts (Get-JettsHardwareFacts) }
 
 function Get-JettsActionHelp {
     # Example -ArgumentJson objects for actions that take parameters.
@@ -896,4 +1040,4 @@ function Get-JettsActionHelp {
     return @()
 }
 
-Export-ModuleMember -Function Get-JettsCatalog,Get-JettsState,Get-JettsIsAdmin,Invoke-JettsAction,Undo-JettsLatest,Undo-JettsBackup,Get-JettsHistory,Get-JettsActionHelp,Get-JettsHardwareReport,New-JettsRestorePoint,Restart-JettsExplorer,Get-JettsAtlasPlan,Install-JettsAtlas
+Export-ModuleMember -Function Get-JettsCatalog,Get-JettsState,Get-JettsIsAdmin,Invoke-JettsAction,Undo-JettsLatest,Undo-JettsBackup,Get-JettsHistory,Get-JettsActionHelp,Get-JettsHardwareReport,Get-JettsHardwareFacts,Get-JettsBiosGuide,New-JettsRestorePoint,Restart-JettsExplorer,Get-JettsAtlasPlan,Install-JettsAtlas
